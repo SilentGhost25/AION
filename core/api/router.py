@@ -15,10 +15,11 @@ import os
 import threading
 import time
 from collections import deque
-from typing import Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from .providers import APIProvider
 from .circuit_breaker import CircuitBreaker
+from .policy_gate import DataDisclosurePolicyGate
 
 
 class AllProvidersUnavailable(RuntimeError):
@@ -28,6 +29,7 @@ class AllProvidersUnavailable(RuntimeError):
 class APIRouter:
     """
     Selects the best provider for a request based on:
+        - policy gate authorization (data tier & fail-closed cloud boundary)
         - capability (vision required?)
         - API key availability (env var present)
         - circuit breaker state
@@ -42,6 +44,7 @@ class APIRouter:
         circuit_breaker: Optional[CircuitBreaker] = None,
         clock: Callable[[], float] = time.monotonic,
         env: Optional[Dict[str, str]] = None,
+        policy_gate: Optional[DataDisclosurePolicyGate] = None,
     ) -> None:
         if not providers:
             raise ValueError("APIRouter requires at least one provider")
@@ -50,6 +53,7 @@ class APIRouter:
         self._clock = clock
         self._env = env if env is not None else os.environ
         self.breaker = circuit_breaker or CircuitBreaker(clock=clock)
+        self.policy_gate = policy_gate or DataDisclosurePolicyGate(env=self._env)
         self._lock = threading.RLock()
 
         # Sliding windows per provider
@@ -66,9 +70,12 @@ class APIRouter:
         *,
         requires_vision: bool = False,
         exclude: Optional[List[str]] = None,
+        payload: Optional[Any] = None,
+        attempted_providers: Optional[Sequence[str]] = None,
     ) -> APIProvider:
         """
-        Return the best provider. Raises AllProvidersUnavailable if none qualify.
+        Return the best provider authorized by PolicyGate.
+        Raises AllProvidersUnavailable if none qualify.
         """
         exclude_set = set(exclude or [])
         now = self._clock()
@@ -90,9 +97,17 @@ class APIRouter:
                     continue
                 candidates.append(p)
 
+            # Filter candidates through PolicyGate (Tier 1 confidential, fail-closed, no cloud fallback)
+            if self.policy_gate is not None:
+                candidates = self.policy_gate.filter_eligible_providers(
+                    payload=payload,
+                    providers=candidates,
+                    attempted_providers=attempted_providers or exclude,
+                )
+
             if not candidates:
                 raise AllProvidersUnavailable(
-                    f"No provider eligible (vision={requires_vision}, "
+                    f"No provider eligible under policy gate (vision={requires_vision}, "
                     f"excluded={sorted(exclude_set)})"
                 )
 

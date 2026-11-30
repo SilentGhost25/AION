@@ -125,11 +125,17 @@ def _export_pdf_reportlab(paper_data: dict, out_path: Path):
                     img_path = sq.get("image_path") or sq.get("figure_path")
                     img_cap = sq.get("image_caption") or sq.get("figure_caption")
                     if img_path and os.path.exists(img_path):
-                        from reportlab.platypus import Image as RLImage
-                        desc_cell.append(Spacer(1, 4))
-                        desc_cell.append(RLImage(img_path, width=180, height=84))
-                        if img_cap:
-                            desc_cell.append(Paragraph(f"<b>Figure:</b> {img_cap}", ParagraphStyle("RLCap", parent=q_style, fontSize=7.5, fontName="Helvetica-Oblique")))
+                        try:
+                            from PIL import Image as PILImage
+                            with PILImage.open(img_path) as pimg:
+                                pimg.verify()
+                            from reportlab.platypus import Image as RLImage
+                            desc_cell.append(Spacer(1, 4))
+                            desc_cell.append(RLImage(img_path, width=180, height=84))
+                            if img_cap:
+                                desc_cell.append(Paragraph(f"<b>Figure:</b> {img_cap}", ParagraphStyle("RLCap", parent=q_style, fontSize=7.5, fontName="Helvetica-Oblique")))
+                        except Exception as img_err:
+                            pass
                     q_rows.append([
                         Paragraph(f"{q_num}.{let}", q_style),
                         desc_cell,
@@ -146,11 +152,17 @@ def _export_pdf_reportlab(paper_data: dict, out_path: Path):
                 img_path = q.get("image_path") or q.get("figure_path")
                 img_cap = q.get("image_caption") or q.get("figure_caption")
                 if img_path and os.path.exists(img_path):
-                    from reportlab.platypus import Image as RLImage
-                    desc_cell.append(Spacer(1, 4))
-                    desc_cell.append(RLImage(img_path, width=180, height=84))
-                    if img_cap:
-                        desc_cell.append(Paragraph(f"<b>Figure:</b> {img_cap}", ParagraphStyle("RLCap", parent=q_style, fontSize=7.5, fontName="Helvetica-Oblique")))
+                    try:
+                        from PIL import Image as PILImage
+                        with PILImage.open(img_path) as pimg:
+                            pimg.verify()
+                        from reportlab.platypus import Image as RLImage
+                        desc_cell.append(Spacer(1, 4))
+                        desc_cell.append(RLImage(img_path, width=180, height=84))
+                        if img_cap:
+                            desc_cell.append(Paragraph(f"<b>Figure:</b> {img_cap}", ParagraphStyle("RLCap", parent=q_style, fontSize=7.5, fontName="Helvetica-Oblique")))
+                    except Exception as img_err:
+                        pass
                 q_rows.append([
                     Paragraph(str(q_num), q_style),
                     desc_cell,

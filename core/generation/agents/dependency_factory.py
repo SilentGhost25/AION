@@ -259,14 +259,31 @@ def default_vlm_caller_factory():
 def default_api_caller_factory():
     """
     Construct the API caller that wraps the router with a real HTTP client.
-    Returns None if no provider keys are present.
+    Enforces DataDisclosurePolicyGate upstream.
     """
     from core.api.http_caller import HTTPAPICaller
     from core.api.circuit_breaker import get_groq_breaker
+    from core.api.policy_gate import DataDisclosurePolicyGate
 
-    router = APIRouter(providers=PROVIDERS, circuit_breaker=get_groq_breaker())
+    gate = DataDisclosurePolicyGate()
+    router = APIRouter(providers=PROVIDERS, circuit_breaker=get_groq_breaker(), policy_gate=gate)
     return HTTPAPICaller(router=router)
 
+
+def default_hybrid_provider_factory():
+    """Construct the Strategy B HybridReasoningProvider."""
+    from core.generation.hybrid_reasoning_provider import HybridReasoningProvider
+    from core.api.policy_gate import DataDisclosurePolicyGate
+    from core.numerical_engine import UniversalFormulaSolver, NumericalEngine
+
+    gate = DataDisclosurePolicyGate()
+    llm_caller = default_llm_caller_factory()
+    return HybridReasoningProvider(
+        llm_caller=llm_caller,
+        policy_gate=gate,
+        formula_solver=UniversalFormulaSolver(),
+        numerical_engine=NumericalEngine(),
+    )
 
 
 def default_sympy_verifier_factory():

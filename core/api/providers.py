@@ -45,15 +45,40 @@ class APIProvider:
 
 # -----------------------------------------------------------------------------
 # Default registry — matches the plan discussed earlier.
-# Priority ordering (lower wins when both are eligible):
-#   10  Groq            — fastest, good text, vision is limited
-#   20  NVIDIA NIM      — best vision, competitive text
-#   30  Google AI       — strongest models, lowest free-tier quota
-#   40  OpenRouter      — fallback aggregator
-#   50  Ollama (local)  — offline safety net, no rate limit
+# Local-first priority ordering (lower wins when both are eligible):
+#    5  vLLM (local)    — primary on-premise GPU inference engine
+#   10  Ollama (local)  — secondary offline safety net, no rate limit
+#   20  Groq            — fast cloud reasoning (requires external policy approval)
+#   30  NVIDIA NIM      — cloud vision & text (requires external policy approval)
+#   40  Google AI       — high capability (requires external policy approval)
+#   50  OpenRouter      — fallback aggregator (requires external policy approval)
 # -----------------------------------------------------------------------------
 
 PROVIDERS: List[APIProvider] = [
+    APIProvider(
+        name="vllm_local",
+        base_url=f"{(lambda: __import__('os').getenv('AION_LLM_HOST', 'http://localhost:8000').rstrip('/'))()}/v1",
+        api_key_env="VLLM_API_KEY",       # optional; vLLM tolerates empty/arbitrary token
+        rpm_limit=10_000,
+        rpd_limit=None,
+        text_models=[
+            (lambda: __import__('os').getenv("AION_MODEL", "Qwen/Qwen2.5-14B-Instruct-AWQ"))(),
+            "Qwen/Qwen2.5-14B-Instruct-AWQ",
+            "qwen2.5:14b",
+        ],
+        vision_models=[],
+        priority=5,
+    ),
+    APIProvider(
+        name="ollama_local",
+        base_url="http://localhost:11434/v1",
+        api_key_env="OLLAMA_API_KEY",       # may be empty; Ollama ignores it
+        rpm_limit=10_000,                    # effectively unlimited
+        rpd_limit=None,
+        text_models=["qwen2.5:14b-instruct"],
+        vision_models=["qwen2.5-vl:7b"],
+        priority=10,
+    ),
     APIProvider(
         name="groq",
         base_url="https://api.groq.com/openai/v1",
@@ -67,7 +92,7 @@ PROVIDERS: List[APIProvider] = [
         vision_models=[
             "qwen/qwen3.8-27b",
         ],
-        priority=10,
+        priority=20,
     ),
     APIProvider(
         name="nvidia_nim",
@@ -82,7 +107,7 @@ PROVIDERS: List[APIProvider] = [
         vision_models=[
             "meta/llama-3.2-11b-vision-instruct",
         ],
-        priority=20,
+        priority=30,
     ),
     APIProvider(
         name="google_ai",
@@ -97,7 +122,7 @@ PROVIDERS: List[APIProvider] = [
         vision_models=[
             "gemini-2.5-flash",
         ],
-        priority=30,
+        priority=40,
     ),
     APIProvider(
         name="openrouter",
@@ -109,30 +134,6 @@ PROVIDERS: List[APIProvider] = [
             "meta-llama/llama-3.3-70b-instruct:free",
         ],
         vision_models=[],
-        priority=40,
-    ),
-    APIProvider(
-        name="vllm_local",
-        base_url=f"{(lambda: __import__('os').getenv('AION_LLM_HOST', 'http://localhost:8000').rstrip('/'))()}/v1",
-        api_key_env="VLLM_API_KEY",       # optional; vLLM tolerates empty/arbitrary token
-        rpm_limit=10_000,
-        rpd_limit=None,
-        text_models=[
-            (lambda: __import__('os').getenv("AION_MODEL", "Qwen/Qwen2.5-14B-Instruct-AWQ"))(),
-            "Qwen/Qwen2.5-14B-Instruct-AWQ",
-            "qwen2.5:14b",
-        ],
-        vision_models=[],
-        priority=45,
-    ),
-    APIProvider(
-        name="ollama_local",
-        base_url="http://localhost:11434/v1",
-        api_key_env="OLLAMA_API_KEY",       # may be empty; Ollama ignores it
-        rpm_limit=10_000,                    # effectively unlimited
-        rpd_limit=None,
-        text_models=["qwen2.5:14b-instruct"],
-        vision_models=["qwen2.5-vl:7b"],
         priority=50,
     ),
 ]

@@ -172,11 +172,13 @@ class HTTPAPICaller:
         last_error: Optional[str] = None
 
         for attempt in range(1, self._max_attempts + 1):
-            # 1. Select provider
+            # 1. Select provider under PolicyGate verification
             try:
                 provider = self._router.select(
                     requires_vision=False,
                     exclude=excluded,
+                    payload=prompt,
+                    attempted_providers=excluded,
                 )
             except AllProvidersUnavailable as e:
                 last_error = str(e)
