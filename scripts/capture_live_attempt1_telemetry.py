@@ -393,6 +393,7 @@ def run_capture(
     temperature: float,
     seed: int,
     output_path: Path,
+    trials: int = 1,
 ) -> None:
     print("=" * 80)
     print("AION Empirical Attempt-1 Telemetry Capture")
@@ -403,6 +404,7 @@ def run_capture(
     print(f"Model       : {model}")
     print(f"Temperature : {temperature} (Attempt 1 default)")
     print(f"Seed        : {seed}")
+    print(f"Trials      : {trials}")
     print(f"Output File : {output_path}")
     print("-" * 80)
     print("Note: Single-attempt execution guaranteed by RobustLLMCaller architecture")
@@ -436,50 +438,57 @@ def run_capture(
     records: List[Dict[str, Any]] = []
     category_counts: Dict[str, int] = {}
     accepted_count = 0
+    total_probes = len(slots) * max(1, trials)
 
-    print(f"\nExecuting {len(slots)} single-attempt generation probes across 5 modules...\n")
+    print(f"\nExecuting {total_probes} single-attempt generation probes across 5 modules ({len(slots)} slots x {trials} trial(s))...\n")
 
-    for idx, (plan, sp_plan) in enumerate(slots, 1):
-        local_cap_id = f"cap_probe_{int(time.time())}_{idx:02d}_{uuid.uuid4().hex[:6]}"
+    probe_counter = 0
+    for trial_idx in range(1, max(1, trials) + 1):
+        if trials > 1:
+            print(f"--- Starting Trial {trial_idx}/{trials} ---")
+        for slot_idx, (plan, sp_plan) in enumerate(slots, 1):
+            probe_counter += 1
+            local_cap_id = f"cap_probe_{int(time.time())}_t{trial_idx}_{slot_idx:02d}_{uuid.uuid4().hex[:6]}"
 
-        status, category, parsed, elapsed = execute_probe(
-            agent=agent,
-            adapter=adapter,
-            plan=plan,
-            sp_plan=sp_plan,
-        )
+            status, category, parsed, elapsed = execute_probe(
+                agent=agent,
+                adapter=adapter,
+                plan=plan,
+                sp_plan=sp_plan,
+            )
 
-        if status == "ACCEPTED":
-            accepted_count += 1
-            print(f"[{idx:02d}/{len(slots)}] Slot {plan.slot_id} ({sp_plan.bloom}, {sp_plan.marks}M) -> ACCEPTED ({elapsed:.2f}s)")
-        else:
-            category_counts[category] = category_counts.get(category, 0) + 1
-            print(f"[{idx:02d}/{len(slots)}] Slot {plan.slot_id} ({sp_plan.bloom}, {sp_plan.marks}M) -> REJECTED: {category} ({elapsed:.2f}s)")
+            if status == "ACCEPTED":
+                accepted_count += 1
+                print(f"[{probe_counter:02d}/{total_probes}] Slot {plan.slot_id} ({sp_plan.bloom}, {sp_plan.marks}M) -> ACCEPTED ({elapsed:.2f}s)")
+            else:
+                category_counts[category] = category_counts.get(category, 0) + 1
+                print(f"[{probe_counter:02d}/{total_probes}] Slot {plan.slot_id} ({sp_plan.bloom}, {sp_plan.marks}M) -> REJECTED: {category} ({elapsed:.2f}s)")
 
-        # Recursively redact all sensitive items before recording
-        record = {
-            "local_capture_id": local_cap_id,
-            "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            "slot_id": plan.slot_id,
-            "module": plan.module_idx,
-            "co": sp_plan.co,
-            "target_marks": sp_plan.marks,
-            "target_bloom": sp_plan.bloom,
-            "target_topic": sp_plan.topic,
-            "sibling_independence": "NOT_TESTED",
-            "model": model,
-            "backend": backend,
-            "temperature": temperature,
-            "seed": seed,
-            "elapsed_sec": elapsed,
-            "status": status,
-            "rejection_category": category,
-            "prompt_used": _redact_sensitive(adapter.last_prompt or ""),
-            "raw_output": _redact_sensitive(adapter.last_raw or ""),
-            "parsed": _redact_sensitive_obj(parsed),
-            "schema_used": _redact_sensitive_obj(adapter.last_schema or {}),
-        }
-        records.append(record)
+            # Recursively redact all sensitive items before recording
+            record = {
+                "local_capture_id": local_cap_id,
+                "trial": trial_idx,
+                "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                "slot_id": plan.slot_id,
+                "module": plan.module_idx,
+                "co": sp_plan.co,
+                "target_marks": sp_plan.marks,
+                "target_bloom": sp_plan.bloom,
+                "target_topic": sp_plan.topic,
+                "sibling_independence": "NOT_TESTED",
+                "model": model,
+                "backend": backend,
+                "temperature": temperature,
+                "seed": seed,
+                "elapsed_sec": elapsed,
+                "status": status,
+                "rejection_category": category,
+                "prompt_used": _redact_sensitive(adapter.last_prompt or ""),
+                "raw_output": _redact_sensitive(adapter.last_raw or ""),
+                "parsed": _redact_sensitive_obj(parsed),
+                "schema_used": _redact_sensitive_obj(adapter.last_schema or {}),
+            }
+            records.append(record)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
@@ -487,17 +496,18 @@ def run_capture(
             {
                 "capture_metadata": {
                     "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                    "sample_type": "controlled_diagnostic_15_slots",
+                    "sample_type": f"controlled_diagnostic_{total_probes}_probes",
                     "disclaimer": "Diagnostic sample across 5 modules and VTU mark/Bloom splits; not an unbounded general production workload distribution.",
                     "sibling_independence_validation": "NOT_TESTED",
                     "sibling_independence_limitation": "Isolated single-slot probes pass sibling_questions=[]; multi-part cross-referencing is explicitly marked NOT_TESTED and is not counted as a successful validation.",
                     "single_attempt_guarantee": "WritingAgent configured with max_attempts=1; RobustLLMCaller dispatches exactly 1 HTTP POST with 0 internal retries.",
                     "validator_fidelity": "Direct invocation of WritingAgent._generate_structured_subparts(); no duplicated or mirrored validator logic.",
                     "server_metadata": _redact_sensitive_obj(server_meta),
-                    "total_probes": len(slots),
+                    "total_probes": total_probes,
+                    "trials": trials,
                     "accepted_count": accepted_count,
-                    "rejected_count": len(slots) - accepted_count,
-                    "first_attempt_pass_rate": round(accepted_count / len(slots) * 100, 2),
+                    "rejected_count": total_probes - accepted_count,
+                    "first_attempt_pass_rate": round(accepted_count / total_probes * 100, 2),
                     "model": model,
                     "backend": backend,
                     "temperature": temperature,
@@ -513,14 +523,14 @@ def run_capture(
     print("\n" + "=" * 80)
     print("EMPIRICAL ATTEMPT-1 CAPTURE SUMMARY (Controlled Diagnostic Sample)")
     print("=" * 80)
-    print(f"Total Attempt-1 Probes : {len(slots)}")
-    print(f"Accepted (First Try)   : {accepted_count} ({accepted_count / len(slots) * 100:.1f}%)")
-    print(f"Rejected (First Try)   : {len(slots) - accepted_count} ({(len(slots) - accepted_count) / len(slots) * 100:.1f}%)")
+    print(f"Total Attempt-1 Probes : {total_probes}")
+    print(f"Accepted (First Try)   : {accepted_count} ({accepted_count / total_probes * 100:.1f}%)")
+    print(f"Rejected (First Try)   : {total_probes - accepted_count} ({(total_probes - accepted_count) / total_probes * 100:.1f}%)")
     print("-" * 80)
     print("Rejection Category Breakdown:")
     if category_counts:
         for cat, cnt in sorted(category_counts.items(), key=lambda x: -x[1]):
-            print(f"  - {cat:<26}: {cnt:>2} ({cnt / len(slots) * 100:.1f}%)")
+            print(f"  - {cat:<26}: {cnt:>2} ({cnt / total_probes * 100:.1f}%)")
     else:
         print("  (None — 100% of Attempt-1 probes were accepted)")
     print("=" * 80)
@@ -531,18 +541,31 @@ def main():
     parser = argparse.ArgumentParser(description="Capture live Attempt-1 telemetry for AION")
     parser.add_argument("--backend", default="vllm", choices=["vllm"])
     parser.add_argument("--host", default=os.environ.get("AION_LLM_HOST", "http://localhost:8000"))
+    parser.add_argument("--port", type=int, default=None, help="Inference server port (e.g. 8000)")
+    parser.add_argument("--trials", type=int, default=1, help="Number of trials per slot (default: 1)")
     parser.add_argument("--model", default=os.environ.get("AION_MODEL", "Qwen/Qwen2.5-14B-Instruct-AWQ"))
     parser.add_argument("--temperature", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", default=str(REPO_ROOT / "tests" / "fixtures" / "live_attempt1_capture.json"))
     args = parser.parse_args()
 
+    host = args.host.strip()
+    if not host.startswith("http://") and not host.startswith("https://"):
+        host = f"http://{host}"
+    if args.port is not None:
+        from urllib.parse import urlparse, urlunparse
+        parsed = urlparse(host)
+        netloc = parsed.hostname or "127.0.0.1"
+        netloc = f"{netloc}:{args.port}"
+        host = urlunparse((parsed.scheme, netloc, parsed.path, parsed.params, parsed.query, parsed.fragment)).rstrip("/")
+
     run_capture(
         backend=args.backend,
-        host=args.host,
+        host=host,
         model=args.model,
         temperature=args.temperature,
         seed=args.seed,
+        trials=args.trials,
         output_path=Path(args.output),
     )
 
