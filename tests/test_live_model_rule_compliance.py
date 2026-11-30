@@ -164,7 +164,8 @@ def test_07_schema_and_temperature_forwarding_chain():
     assert gq.marks == 10
     assert captured["schema"] is not None
     assert captured["schema"]["properties"]["bloom_verb_used"]["enum"] == sorted(BLOOM_VERB_LEVEL_MAP["L2"])
-    assert captured["temperature"] == 0.1
+    # Attempt 1 enforces greedy deterministic decoding (temperature=0.0)
+    assert captured["temperature"] == 0.0
 
 
 def test_08_09_10_invalid_types_and_marking_sum_rejected():

@@ -83,6 +83,7 @@ class LLMCaller(Protocol):
         schema: Optional[dict] = None,
         image_path: Optional[str] = None,
         seed: Optional[int] = None,
+        temperature: Optional[float] = None,
     ) -> Any:
         ...
 
@@ -95,6 +96,7 @@ class VLMCaller(Protocol):
         image_path: str,
         schema: Optional[dict] = None,
         seed: Optional[int] = None,
+        temperature: Optional[float] = None,
     ) -> Any:
         ...
 
@@ -616,21 +618,40 @@ class WritingAgent(Agent):
                         rule_snapshot=rule_snapshot,
                     )
 
+                attempt_temp = 0.0 if attempt == 1 else None
                 try:
                     if use_vlm:
-                        raw = self._vlm.call(
-                            prompt,
-                            image_path=get_figure_field(sp_plan.figure, "image_path", ""),
-                            schema=subpart_schema,
-                            seed=self._seed,
-                        )
+                        try:
+                            raw = self._vlm.call(
+                                prompt,
+                                image_path=get_figure_field(sp_plan.figure, "image_path", ""),
+                                schema=subpart_schema,
+                                seed=self._seed,
+                                temperature=attempt_temp,
+                            )
+                        except TypeError:
+                            raw = self._vlm.call(
+                                prompt,
+                                image_path=get_figure_field(sp_plan.figure, "image_path", ""),
+                                schema=subpart_schema,
+                                seed=self._seed,
+                            )
                     else:
-                        raw = self._llm.call(
-                            prompt,
-                            schema=subpart_schema,
-                            image_path=None,
-                            seed=self._seed,
-                        )
+                        try:
+                            raw = self._llm.call(
+                                prompt,
+                                schema=subpart_schema,
+                                image_path=None,
+                                seed=self._seed,
+                                temperature=attempt_temp,
+                            )
+                        except TypeError:
+                            raw = self._llm.call(
+                                prompt,
+                                schema=subpart_schema,
+                                image_path=None,
+                                seed=self._seed,
+                            )
                 except Exception as e:
                     is_to = isinstance(e, TimeoutError) or "timeout" in str(e).lower() or "timed out" in str(e).lower()
                     last_category = "CALLER_TIMEOUT" if is_to else "CALLER_ERROR"
@@ -1056,8 +1077,10 @@ class WritingAgent(Agent):
 
     def _parse_response(self, raw: Any) -> Optional[dict]:
         """
-        Accept dict, JSON string, or string with code fences.
-        Returns a dict or None.
+        Accept dict, JSON string, or string with markdown code fences/preamble.
+        Safely decodes single JSON objects with json.JSONDecoder.
+        Fails closed if the extracted payload does not yield a valid dict or if
+        multiple top-level JSON objects are found.
         """
         if raw is None:
             return None
@@ -1070,21 +1093,33 @@ class WritingAgent(Agent):
 
         text = raw.strip()
 
-        # Strip markdown code fences
-        fence = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.DOTALL)
+        # Strip markdown code fences if wrapped
+        fence = re.search(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL)
         if fence:
             text = fence.group(1).strip()
 
-        # Extract first {...} block if there's surrounding prose
-        if not text.startswith("{"):
-            m = re.search(r"\{.*\}", text, re.DOTALL)
-            if m:
-                text = m.group(0)
+        # Locate first '{' character
+        first_brace = text.find("{")
+        if first_brace == -1:
+            return None
 
+        candidate = text[first_brace:]
+
+        decoder = json.JSONDecoder()
         try:
-            return json.loads(text)
+            parsed, end_idx = decoder.raw_decode(candidate)
         except (json.JSONDecodeError, ValueError):
             return None
+
+        if not isinstance(parsed, dict):
+            return None
+
+        # Fail closed if trailing non-whitespace text contains another object '{'
+        trailing = candidate[end_idx:].strip()
+        if "{" in trailing:
+            return None
+
+        return parsed
 
     def _references_figure(self, question_text: str) -> bool:
         if not question_text:

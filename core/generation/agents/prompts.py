@@ -16,6 +16,7 @@ Design notes:
 # UNTESTED — run quickstart.py on server first
 from __future__ import annotations
 
+import json
 from typing import Any, Dict, List, Optional
 
 from core.validation.bloom_validator import BLOOM_VERB_LEVEL_MAP
@@ -111,7 +112,7 @@ SUBPART_OUTPUT_SCHEMA_DESCRIPTION = """{
     "description": "string — short description of the required figure"
   },
   "references_image": false,
-  "bloom_verb_used": "string — the first verb of the text"
+  "bloom_verb_used": "string — the primary operative cognitive verb of the instruction (e.g. 'explain', 'design', 'calculate'), matching the required Bloom level"
 }
 
 FIELD REQUIREMENTS:
@@ -119,7 +120,7 @@ FIELD REQUIREMENTS:
   - OPTIONAL/CONDITIONAL keys:
       * "diagram_request": include if a figure is provided or a diagram is requested.
       * "references_image": boolean, include (true) if referencing a provided figure.
-      * "bloom_verb_used": string, include the first verb of the text.
+      * "bloom_verb_used": string, include the primary operative cognitive verb matching the designated Bloom level.
 
 CRITICAL: marking_scheme rules
   - Provide 1 to 4 entries.
@@ -573,6 +574,59 @@ def build_critical_rules_header(sp_plan, rule_snapshot: Any = None) -> str:
     )
 
 
+def _generate_pedagogical_marking_scheme(marks: int, bloom: str = "L2") -> List[Dict[str, Any]]:
+    """
+    Synthesize a pedagogically sound marking scheme reflecting authentic VTU rubric distributions.
+    Preserves meaningful weights rather than blind scaling.
+    """
+    if marks <= 1:
+        return [{"criterion": "Accurate definition / term identification", "marks": 1}]
+    elif marks == 2:
+        return [{"criterion": "Accurate definition / core statement", "marks": 2}]
+    elif marks <= 4:
+        m1 = max(2, marks // 2)
+        m2 = marks - m1
+        return [
+            {"criterion": "Core definition and principle", "marks": m1},
+            {"criterion": "Explanation with relevant parameters", "marks": m2},
+        ]
+    elif marks <= 6:
+        # Typical VTU 6M: 4M main concept + 2M detail/sketch
+        return [
+            {"criterion": "Detailed explanation / derivation", "marks": 4},
+            {"criterion": "Key characteristics and practical significance", "marks": marks - 4},
+        ]
+    elif marks <= 8:
+        # Typical VTU 8M: 4M concept + 2M working + 2M diagram (or 3+3+2 if marks < 8)
+        if marks == 8:
+            return [
+                {"criterion": "Fundamental principle and mathematical formulation", "marks": 4},
+                {"criterion": "Step-by-step operation or algorithmic working", "marks": 2},
+                {"criterion": "System diagram or architectural illustration", "marks": 2},
+            ]
+        return [
+            {"criterion": "Fundamental principle and mathematical formulation", "marks": 3},
+            {"criterion": "Step-by-step operation or algorithmic working", "marks": 3},
+            {"criterion": "System diagram or architectural illustration", "marks": marks - 6},
+        ]
+    elif marks <= 10:
+        # Typical VTU 10M: 4M theory + 4M detailed analysis/derivation + 2M application/comparison
+        return [
+            {"criterion": "Theoretical foundation and core derivation", "marks": 4},
+            {"criterion": "Comprehensive analysis with structural diagram", "marks": 4},
+            {"criterion": "Practical applications, advantages, and limitations", "marks": marks - 8},
+        ]
+    else:
+        # Arbitrary > 10M
+        base = marks // 3
+        rem = marks - (base * 2)
+        return [
+            {"criterion": "Theoretical foundation and modeling", "marks": base},
+            {"criterion": "Detailed operation and methodology", "marks": base},
+            {"criterion": "Verification, analysis, and trade-offs", "marks": rem},
+        ]
+
+
 def build_dynamic_exemplar_section(sp_plan, rule_snapshot: Any = None) -> str:
     """
     Generate compliant and forbidden examples dynamically from the active rule snapshot,
@@ -581,9 +635,9 @@ def build_dynamic_exemplar_section(sp_plan, rule_snapshot: Any = None) -> str:
     verbs = get_active_bloom_verbs(sp_plan.bloom, rule_snapshot=rule_snapshot)
     v1 = verbs[0]
     marks = int(getattr(sp_plan, "marks", 5))
-    m1 = max(1, marks // 2)
-    m2 = marks - m1
-    scheme_str = f'[{{"criterion": "Core concept", "marks": {m1}}}, {{"criterion": "Technical detail", "marks": {m2}}}]' if m2 > 0 else f'[{{"criterion": "Complete answer", "marks": {marks}}}]'
+    bloom = str(getattr(sp_plan, "bloom", "L2") or "L2")
+    scheme_entries = _generate_pedagogical_marking_scheme(marks, bloom)
+    scheme_str = json.dumps(scheme_entries)
     topic = (getattr(sp_plan, "topic", "") or "the assigned topic").strip()
 
     if getattr(sp_plan, "visual_required", False):
@@ -653,6 +707,10 @@ def build_subpart_constraints_section(marks: int) -> str:
         "  - Do not reveal the answer in the question text.\n"
         "  - If the topic is mathematical or numerical, provide concrete givens.\n"
         f"  - The marking_scheme MUST sum to exactly {marks}.\n"
+        "  - MANDATORY OUTPUT FORMAT: Return ONLY a valid, raw JSON object adhering strictly to the schema.\n"
+        "    Do not include any conversational preamble, commentary, or markdown fences (```).\n"
+        "  - OPERATIVE VERB RULE: The question instruction MUST be centered on the designated 'bloom_verb_used'. "
+        "If an introductory context clause is used (e.g., 'With reference to...'), the operative Bloom verb must immediately govern the task directive.\n"
         "  - Return ONLY valid JSON. Mandatory keys: \"text\", \"solution\", \"marking_scheme\". "
         "Optional/conditional keys: \"diagram_request\", \"references_image\", \"bloom_verb_used\". "
         "No commentary, no code fences, no preamble."

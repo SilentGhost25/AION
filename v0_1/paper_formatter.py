@@ -121,9 +121,18 @@ def _export_pdf_reportlab(paper_data: dict, out_path: Path):
                     marks = sq.get("marks", 0)
                     co = sq.get("co", "CO1")
                     bloom = sq.get("bloom", "L2")
+                    desc_cell = [Paragraph(txt, q_style)]
+                    img_path = sq.get("image_path") or sq.get("figure_path")
+                    img_cap = sq.get("image_caption") or sq.get("figure_caption")
+                    if img_path and os.path.exists(img_path):
+                        from reportlab.platypus import Image as RLImage
+                        desc_cell.append(Spacer(1, 4))
+                        desc_cell.append(RLImage(img_path, width=180, height=84))
+                        if img_cap:
+                            desc_cell.append(Paragraph(f"<b>Figure:</b> {img_cap}", ParagraphStyle("RLCap", parent=q_style, fontSize=7.5, fontName="Helvetica-Oblique")))
                     q_rows.append([
                         Paragraph(f"{q_num}.{let}", q_style),
-                        Paragraph(txt, q_style),
+                        desc_cell,
                         Paragraph(str(marks), q_style),
                         Paragraph(str(co), q_style),
                         Paragraph(str(bloom), q_style),
@@ -133,9 +142,18 @@ def _export_pdf_reportlab(paper_data: dict, out_path: Path):
                 marks = q.get("marks", 10)
                 co = q.get("co", "CO1")
                 bloom = q.get("bloom", "L2")
+                desc_cell = [Paragraph(txt, q_style)]
+                img_path = q.get("image_path") or q.get("figure_path")
+                img_cap = q.get("image_caption") or q.get("figure_caption")
+                if img_path and os.path.exists(img_path):
+                    from reportlab.platypus import Image as RLImage
+                    desc_cell.append(Spacer(1, 4))
+                    desc_cell.append(RLImage(img_path, width=180, height=84))
+                    if img_cap:
+                        desc_cell.append(Paragraph(f"<b>Figure:</b> {img_cap}", ParagraphStyle("RLCap", parent=q_style, fontSize=7.5, fontName="Helvetica-Oblique")))
                 q_rows.append([
                     Paragraph(str(q_num), q_style),
-                    Paragraph(txt, q_style),
+                    desc_cell,
                     Paragraph(str(marks), q_style),
                     Paragraph(str(co), q_style),
                     Paragraph(str(bloom), q_style),

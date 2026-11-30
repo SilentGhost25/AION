@@ -49,3 +49,7 @@ original.md
 
 # Graphify Output
 graphify-out/
+
+# Generated Papers & Extracted Visual Samples
+generated_papers/
+workspace/extracted_figures/
