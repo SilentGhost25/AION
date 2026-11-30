@@ -100,7 +100,9 @@ class RobustLLMCaller:
         if host:
             self.host = host.rstrip("/")
         else:
-            if self.backend == "vllm":
+            if self.backend in ("api", "groq", "nim", "nvidia_nim"):
+                self.host = "api"
+            elif self.backend == "vllm":
                 self.host = (os.environ.get("AION_LLM_HOST") or os.environ.get("LLM_BASE_URL") or os.environ.get("LLM_HOST") or os.environ.get("VLLM_URL") or "http://localhost:8000").rstrip("/")
             else:
                 raw_host = (os.environ.get("OLLAMA_URL") or os.environ.get("OLLAMA_HOST") or os.environ.get("AION_LLM_HOST") or "http://localhost:11434").strip()
@@ -119,7 +121,9 @@ class RobustLLMCaller:
         from core.config.production_model import get_production_model
         model = os.environ.get("AION_MODEL") or get_production_model()
 
-        if self.backend == "vllm":
+        if self.backend in ("api", "groq", "nim", "nvidia_nim"):
+            return True
+        elif self.backend == "vllm":
             last_err = None
             for attempt in range(1, 4):
                 try:
@@ -188,7 +192,9 @@ class RobustLLMCaller:
     def call(self, request: LLMRequest) -> LLMResponse:
         start = time.monotonic()
         try:
-            if self.backend == "ollama":
+            if self.backend in ("api", "groq", "nim", "nvidia_nim"):
+                return self._call_api(request, start)
+            elif self.backend == "ollama":
                 return self._call_ollama(request, start)
             elif self.backend == "vllm":
                 return self._call_vllm(request, start)
@@ -208,6 +214,24 @@ class RobustLLMCaller:
                 success=False, text=None, parsed=None,
                 elapsed_sec=elapsed, error=str(e)
             )
+
+    def _call_api(self, request: LLMRequest, start: float) -> LLMResponse:
+        from core.generation.agents.dependency_factory import default_api_caller_factory
+        caller = default_api_caller_factory()
+        if caller is None:
+            raise RuntimeError("API backend requested but no API caller could be constructed")
+        raw = caller.call(prompt=request.prompt, schema=request.schema)
+        elapsed = time.monotonic() - start
+        if isinstance(raw, dict):
+            import json
+            return LLMResponse(success=True, text=json.dumps(raw), parsed=raw, elapsed_sec=elapsed)
+        elif isinstance(raw, str):
+            try:
+                parsed = _parse_json_response(raw)
+            except Exception:
+                parsed = None
+            return LLMResponse(success=True, text=raw, parsed=parsed, elapsed_sec=elapsed)
+        return LLMResponse(success=False, text=str(raw), parsed=None, elapsed_sec=elapsed, error="Unknown API response format")
 
     def _call_ollama(self, request: LLMRequest, start: float) -> LLMResponse:
         import requests as req

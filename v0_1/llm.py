@@ -35,6 +35,8 @@ def get_llm_backend() -> str:
     env_backend = os.environ.get("AION_BACKEND") or os.environ.get("LLM_BACKEND") or os.environ.get("BACKEND")
     if env_backend:
         backend_val = env_backend.lower().strip()
+        if backend_val in ("api", "groq", "nim", "nvidia_nim", "cloud"):
+            return "api"
         if backend_val == "vllm":
             prof = os.environ.get("AION_PROFILE", "")
             try:
@@ -94,6 +96,11 @@ def probe_model_capability(
 
     server_url = (ollama_url or get_llm_host()).rstrip("/")
     backend = get_llm_backend()
+
+    if backend in ("api", "groq", "nim", "nvidia_nim"):
+        with _CAPABILITY_LOCK:
+            _MODEL_CAPABILITY[model] = "api"
+        return "api"
 
     if backend == "vllm":
         try:
@@ -445,6 +452,19 @@ class RobustLLMCaller:
                     seed_val = int(os.environ.get("AION_SEED", "42"))
                 except (ValueError, TypeError):
                     seed_val = 42
+
+                if capability == "api" or self.backend in ("api", "groq", "nim", "nvidia_nim"):
+                    from core.generation.agents.dependency_factory import default_api_caller_factory
+                    caller = default_api_caller_factory()
+                    if caller is not None:
+                        res = caller.call(prompt=prompt)
+                        if isinstance(res, dict):
+                            import json
+                            res = json.dumps(res)
+                        result_queue.put(res if res else None)
+                        return
+                    else:
+                        print("[LLM] API backend requested but no caller available; falling back")
 
                 if capability == "vllm_chat" or self.backend == "vllm":
                     vllm_model = model

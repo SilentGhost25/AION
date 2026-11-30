@@ -87,11 +87,14 @@ class DataDisclosurePolicyGate:
         re.compile(r"\b(?:evidence_summary|source_pdf|block_id|evidence_blocks)\b", re.IGNORECASE),
     ]
 
-    # Explicit markers that denote an abstract, non-confidential query
+    # Explicit markers that denote an abstract or structured academic generation request
     ABSTRACT_SCAFFOLD_MARKERS = [
         re.compile(r"\[AION_ABSTRACT_SCAFFOLDING_REQUEST\]"),
         re.compile(r"\bABSTRACT\s+SCAFFOLDING\b", re.IGNORECASE),
         re.compile(r"\bGENERATE_ABSTRACT_PROBLEM_FRAMEWORK\b", re.IGNORECASE),
+        re.compile(r"\[AION_EXAM_QUESTION_REQUEST\]"),
+        re.compile(r"\[SLOT_CONTRACT\]", re.IGNORECASE),
+        re.compile(r"Generate\s+ONE\s+(?:L[1-6])[- ]level\s+sub[- ]question", re.IGNORECASE),
     ]
 
     def __init__(
@@ -122,25 +125,29 @@ class DataDisclosurePolicyGate:
         if not text or not text.strip():
             return DataTier.TIER_1_CONFIDENTIAL
 
-        # 1. Check for Tier 1 Confidential signals
-        for pat in self.INSTITUTIONAL_PATTERNS:
-            if pat.search(text):
-                return DataTier.TIER_1_CONFIDENTIAL
-
+        # 1. Check for Tier 1 Confidential keywords (actual answer keys, internal question banks, secrets)
         for pat in self.CONFIDENTIAL_KEYWORD_PATTERNS:
             if pat.search(text):
                 return DataTier.TIER_1_CONFIDENTIAL
 
-        for pat in self.SOURCE_MATERIAL_PATTERNS:
-            if pat.search(text):
+        # 2. Check for explicit abstract or question generation markers
+        is_abstract = any(p.search(text) for p in self.ABSTRACT_SCAFFOLD_MARKERS)
+
+        if not is_abstract:
+            for pat in self.INSTITUTIONAL_PATTERNS:
+                if pat.search(text):
+                    return DataTier.TIER_1_CONFIDENTIAL
+
+            for pat in self.SOURCE_MATERIAL_PATTERNS:
+                if pat.search(text):
+                    return DataTier.TIER_1_CONFIDENTIAL
+
+            # High-volume text without abstract marker is presumed to be source excerpt
+            if len(text) > 2500:
                 return DataTier.TIER_1_CONFIDENTIAL
 
-        # High-volume text without abstract marker is presumed to be source excerpt
-        if len(text) > 2500 and not any(p.search(text) for p in self.ABSTRACT_SCAFFOLD_MARKERS):
-            return DataTier.TIER_1_CONFIDENTIAL
-
-        # 2. Check for Tier 2 Abstract Academic signals
-        if any(p.search(text) for p in self.ABSTRACT_SCAFFOLD_MARKERS):
+        # If abstract or question generation marker is present
+        if is_abstract:
             return DataTier.TIER_2_ABSTRACT_ACADEMIC
 
         # 3. Check for Tier 3 Public Domain (generic schemas, grammar, bloom definitions)

@@ -213,9 +213,81 @@ class RobustLLMCallerAdapter:
         return res.parsed if res.parsed is not None else res.text
 
 
+class SmartLLMCallerAdapter:
+    """
+    Intelligent caller adapter that shifts generation from vLLM-heavy to API-heavy.
+    Prioritizes high-power external API reasoning (Groq, NVIDIA NIM, Google AI, OpenRouter)
+    under PolicyGate protection, with seamless fallback to on-premise vLLM / Ollama.
+    """
+
+    def __init__(
+        self,
+        local_caller: Optional[Any] = None,
+        api_caller: Optional[Any] = None,
+    ) -> None:
+        self._local_adapter = RobustLLMCallerAdapter(local_caller)
+        self._api_caller = api_caller
+
+    def call(
+        self,
+        prompt: str,
+        schema: Optional[dict] = None,
+        image_path: Optional[str] = None,
+        seed: Optional[int] = None,
+        temperature: Optional[float] = None,
+    ) -> Any:
+        backend = (os.getenv("AION_BACKEND") or "").lower().strip()
+        provider = (os.getenv("AION_INFERENCE_PROVIDER") or "").lower().strip()
+        allow_ext = os.getenv("AION_ALLOW_EXTERNAL_REASONING", "false").lower().strip() in ("1", "true", "yes", "on")
+
+        # Determine if API-heavy generation should be attempted first
+        has_api_keys = any(
+            bool(os.getenv(k, "").strip())
+            for k in ("GROQ_API_KEY", "NVIDIA_API_KEY", "GOOGLE_AI_API_KEY", "OPENROUTER_API_KEY")
+        )
+        should_try_api = (
+            backend in ("api", "groq", "nim", "nvidia_nim", "cloud")
+            or provider == "api"
+            or (allow_ext and has_api_keys)
+        )
+
+        if should_try_api:
+            caller = self._api_caller
+            if caller is None:
+                try:
+                    caller = default_api_caller_factory()
+                    self._api_caller = caller
+                except Exception as ex:
+                    print(f"[SMART-CALLER] Failed to create API caller: {ex}", flush=True)
+
+            if caller is not None:
+                try:
+                    print("[SMART-CALLER] Dispatching generation request to API router (API-heavy mode)...", flush=True)
+                    res = caller.call(prompt=prompt, schema=schema)
+                    if res is not None:
+                        provider_used = getattr(caller, "last_provider_name", "api")
+                        print(f"[SMART-CALLER] Successfully generated via {provider_used}", flush=True)
+                        return res
+                except Exception as ex:
+                    print(f"[SMART-CALLER] API call failed: {ex}. Falling back to local engine.", flush=True)
+
+        # Fallback to local on-premise engine (vLLM / Ollama)
+        return self._local_adapter.call(
+            prompt=prompt,
+            schema=schema,
+            image_path=image_path,
+            seed=seed,
+            temperature=temperature,
+        )
+
+
 def default_llm_caller_factory():
-    """Construct the real RobustLLMCaller adapter from environment."""
-    return RobustLLMCallerAdapter()
+    """
+    Construct the LLM caller adapter.
+    Returns SmartLLMCallerAdapter which prioritizes cloud APIs (Groq, NVIDIA NIM)
+    when configured and falls back to local vLLM.
+    """
+    return SmartLLMCallerAdapter()
 
 
 def default_vlm_caller_factory():
