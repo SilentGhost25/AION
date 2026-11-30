@@ -135,8 +135,8 @@ class APIRouter:
     # ---------------------------------------------------------------- Internals
 
     def _has_api_key(self, provider: APIProvider) -> bool:
-        # Local Ollama tolerates a missing key.
-        if provider.name == "ollama_local":
+        # Local providers (vLLM and Ollama) tolerate a missing key.
+        if provider.name in ("vllm_local", "ollama_local"):
             return True
         return bool(self._env.get(provider.api_key_env, "").strip())
 

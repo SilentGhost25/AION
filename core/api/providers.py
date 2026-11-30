@@ -112,6 +112,20 @@ PROVIDERS: List[APIProvider] = [
         priority=40,
     ),
     APIProvider(
+        name="vllm_local",
+        base_url=f"{(lambda: __import__('os').getenv('AION_LLM_HOST', 'http://localhost:8000').rstrip('/'))()}/v1",
+        api_key_env="VLLM_API_KEY",       # optional; vLLM tolerates empty/arbitrary token
+        rpm_limit=10_000,
+        rpd_limit=None,
+        text_models=[
+            (lambda: __import__('os').getenv("AION_MODEL", "Qwen/Qwen2.5-14B-Instruct-AWQ"))(),
+            "Qwen/Qwen2.5-14B-Instruct-AWQ",
+            "qwen2.5:14b",
+        ],
+        vision_models=[],
+        priority=45,
+    ),
+    APIProvider(
         name="ollama_local",
         base_url="http://localhost:11434/v1",
         api_key_env="OLLAMA_API_KEY",       # may be empty; Ollama ignores it

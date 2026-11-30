@@ -435,9 +435,21 @@ for module_path in ["v0_1.llm", "core.generation.robust_llm_caller"]:
                     opts["top_p"] = 0.95
                     kwargs["options"] = opts
 
-                    topic_m = re.search(r'(?i)\btopic\s*:\s*([^\n]+)', prompt_str)
+                    # Extract explicit assigned topic, avoiding rule instructions like 'SINGLE TOPIC: ...'
+                    topic_m = re.search(r'(?im)^(?:\s*-\s*)?Topic\s*:\s*([^\n]+)', prompt_str)
+                    if not topic_m:
+                        for pline in prompt_str.splitlines():
+                            if "topic:" in pline.lower() and not any(kw in pline.upper() for kw in ("SINGLE TOPIC", "REQUIRED TOPIC", "STRICTLY ABOUT")):
+                                sub_m = re.search(r'(?i)topic\s*:\s*([^\n]+)', pline)
+                                if sub_m:
+                                    topic_m = sub_m
+                                    break
                     topic_text = topic_m.group(1).strip() if topic_m else ""
                     subject_name = kwargs.get("subject", "") or kwargs.get("subject_code", "") or getattr(sys.modules.get(__name__), "ACTIVE_SUBJECT", "")
+                    if not subject_name:
+                        subj_m = re.search(r'(?im)^(?:\s*-\s*)?(?:Course|Subject)(?:\s+Name)?\s*:\s*([^\n]+)', prompt_str)
+                        if subj_m:
+                            subject_name = subj_m.group(1).strip()
                     
                     matched_arch = resolve_subject_archetype(subject_name, topic_text)
                     matched_directives = get_subject_directives(subject_name, topic_text)
@@ -917,9 +929,20 @@ def _build_augmented_prompt(prompt, kwargs: Optional[dict] = None) -> str:
             header += f"{i}. {eq}\n"
         header += "If these equations are relevant, create NUMERICAL/DERIVATION questions using them. Put the key equations in 'math_blocks' with proper LaTeX and reference via [MATH:...] in question_text.\n"
 
-    topic_m = re.search(r'(?i)\btopic\s*:\s*([^\n]+)', prompt_text)
+    topic_m = re.search(r'(?im)^(?:\s*-\s*)?Topic\s*:\s*([^\n]+)', prompt_text)
+    if not topic_m:
+        for pline in prompt_text.splitlines():
+            if "topic:" in pline.lower() and not any(kw in pline.upper() for kw in ("SINGLE TOPIC", "REQUIRED TOPIC", "STRICTLY ABOUT")):
+                sub_m = re.search(r'(?i)topic\s*:\s*([^\n]+)', pline)
+                if sub_m:
+                    topic_m = sub_m
+                    break
     topic_text = topic_m.group(1).strip() if topic_m else ""
     subject_name = kwargs.get("subject", "") or getattr(prompt, "subject", "") or kwargs.get("subject_code", "") or getattr(sys.modules.get(__name__), "ACTIVE_SUBJECT", "")
+    if not subject_name:
+        subj_m = re.search(r'(?im)^(?:\s*-\s*)?(?:Course|Subject)(?:\s+Name)?\s*:\s*([^\n]+)', prompt_text)
+        if subj_m:
+            subject_name = subj_m.group(1).strip()
 
     
     matched_arch = resolve_subject_archetype(subject_name, topic_text)
