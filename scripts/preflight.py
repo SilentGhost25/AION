@@ -39,15 +39,43 @@ def warn(name: str, fn: Callable[[], None]) -> None:
         print(f"  [WARN] {name}: {e}")
 
 
+API_BACKENDS = {"api", "groq", "nim", "nvidia_nim", "cloud"}
+
+
+def _is_api_mode() -> bool:
+    return os.environ.get("AION_BACKEND", "").lower().strip() in API_BACKENDS
+
+
 # ---- Phase 0: env & ports ----
 def env_required() -> None:
-    required = ["AION_BACKEND", "AION_LLM_HOST", "AION_MODEL"]
+    backend = os.environ.get("AION_BACKEND", "").lower().strip()
+    if not backend:
+        raise RuntimeError("missing required env var: AION_BACKEND")
+
+    if backend in API_BACKENDS:
+        allow_ext = os.environ.get("AION_ALLOW_EXTERNAL_REASONING", "false").lower().strip()
+        if allow_ext not in ("1", "true", "yes", "on"):
+            raise RuntimeError(
+                f"AION_BACKEND={backend} requires AION_ALLOW_EXTERNAL_REASONING=true"
+            )
+        has_key = any(
+            bool(os.environ.get(k, "").strip())
+            for k in ("GROQ_API_KEY", "NVIDIA_API_KEY", "GOOGLE_AI_API_KEY", "OPENROUTER_API_KEY")
+        )
+        if not has_key:
+            raise RuntimeError(
+                f"AION_BACKEND={backend} requires at least one cloud API key "
+                "(GROQ_API_KEY, NVIDIA_API_KEY, GOOGLE_AI_API_KEY, or OPENROUTER_API_KEY)"
+            )
+        return
+
+    if backend != "vllm":
+        raise RuntimeError(f"AION_BACKEND={backend} (expected 'vllm' or 'api')")
+
+    required = ["AION_LLM_HOST", "AION_MODEL"]
     missing = [k for k in required if not os.environ.get(k)]
     if missing:
         raise RuntimeError(f"missing required env vars: {missing}")
-    backend = os.environ["AION_BACKEND"].lower().strip()
-    if backend != "vllm":
-        raise RuntimeError(f"AION_BACKEND={backend} (expected 'vllm')")
 
 
 def port_free(port: int, allow_listening: bool = False) -> None:
@@ -159,7 +187,37 @@ def sample_pdf_extractable() -> None:
         WARNS.append("PyMuPDF (fitz) not importable in current python environment")
 
 
-# ---- Phase 3: Groq ----
+# ---- Phase 3: Cloud APIs ----
+def cloud_api_reachable() -> None:
+    checked = 0
+    if os.environ.get("GROQ_API_KEY", "").strip():
+        checked += 1
+        groq_reachable()
+    if os.environ.get("NVIDIA_API_KEY", "").strip():
+        checked += 1
+        key = os.environ["NVIDIA_API_KEY"].strip()
+        req = urllib.request.Request(
+            "https://integrate.api.nvidia.com/v1/models",
+            headers={"Authorization": f"Bearer {key}"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=8) as r:
+                if r.status != 200:
+                    WARNS.append(f"NVIDIA NIM returned HTTP {r.status}")
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                WARNS.append("NVIDIA NIM rate-limited (429) right now")
+            elif e.code == 401:
+                raise RuntimeError("NVIDIA_API_KEY is invalid / unauthorized (401)")
+            else:
+                raise
+    if checked == 0:
+        if os.environ.get("GOOGLE_AI_API_KEY", "").strip() or os.environ.get("OPENROUTER_API_KEY", "").strip():
+            print("         Configured Google AI / OpenRouter key present")
+        else:
+            raise RuntimeError("No cloud API keys configured")
+
+
 def groq_reachable() -> None:
     key = os.environ.get("GROQ_API_KEY")
     if not key:
@@ -187,21 +245,33 @@ def main() -> int:
     print("==================================================")
     print("\n[Phase 0: Environment & Ports]")
     check("env vars", env_required)
-    check("GPU VRAM", gpu_available)
-    check("port 8000 has vLLM engine", lambda: port_free(8000, allow_listening=True))
+    api_mode = _is_api_mode()
+    if api_mode:
+        warn("GPU VRAM (optional fallback)", gpu_available)
+        warn("port 8000 has vLLM fallback engine", lambda: port_free(8000, allow_listening=True))
+    else:
+        check("GPU VRAM", gpu_available)
+        check("port 8000 has vLLM engine", lambda: port_free(8000, allow_listening=True))
     check("port 8100 free for backend", lambda: port_free(8100, allow_listening=False))
     check("port 5174 free for frontend", lambda: port_free(5174, allow_listening=False))
 
-    print("\n[Phase 1: vLLM & Model Resolution]")
-    check("vLLM alive + model exact", vllm_alive)
-    warn("vLLM json_schema guided decoding", vllm_schema_support)
+    print("\n[Phase 1: Engine & Model Resolution]")
+    if api_mode:
+        warn("vLLM fallback alive + model exact", vllm_alive)
+        warn("vLLM json_schema guided decoding", vllm_schema_support)
+    else:
+        check("vLLM alive + model exact", vllm_alive)
+        warn("vLLM json_schema guided decoding", vllm_schema_support)
 
     print("\n[Phase 2: Uploads & Document Extraction]")
     check("uploads present", uploads_present)
     warn("sample PDF extractable", sample_pdf_extractable)
 
-    print("\n[Phase 3: External Auditor Reachability]")
-    warn("Groq API reachable", groq_reachable)
+    print("\n[Phase 3: External Cloud APIs]")
+    if api_mode:
+        check("Cloud API reachable", cloud_api_reachable)
+    else:
+        warn("Groq API reachable", groq_reachable)
 
     print("\n--------------------------------------------------")
     if FAILS:

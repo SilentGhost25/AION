@@ -220,7 +220,15 @@ class RobustLLMCaller:
         caller = default_api_caller_factory()
         if caller is None:
             raise RuntimeError("API backend requested but no API caller could be constructed")
-        raw = caller.call(prompt=request.prompt, schema=request.schema)
+        try:
+            raw = caller.call(
+                prompt=request.prompt,
+                schema=request.schema,
+                temperature=request.temperature,
+                seed=request.seed,
+            )
+        except TypeError:
+            raw = caller.call(prompt=request.prompt, schema=request.schema)
         elapsed = time.monotonic() - start
         if isinstance(raw, dict):
             import json

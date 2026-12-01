@@ -40,6 +40,7 @@ from .dependency_factory import (
     DependencyFactory,
     FactoryResult,
     default_api_caller_factory,
+    default_hybrid_provider_factory,
     default_llm_caller_factory,
     default_sympy_verifier_factory,
     default_vlm_caller_factory,
@@ -2751,6 +2752,7 @@ def run_v3_pipeline(
                     vlm_caller_factory=default_vlm_caller_factory,
                     api_caller_factory=default_api_caller_factory,
                     sympy_verifier_factory=default_sympy_verifier_factory,
+                    hybrid_provider_factory=default_hybrid_provider_factory,
                 )
             except Exception as exc:
                 return _handle_initialization_exception(

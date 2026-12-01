@@ -18,7 +18,7 @@ from .providers import APIProvider, PROVIDERS
 from .circuit_breaker import CircuitBreaker, CircuitState, get_groq_breaker, reset_groq_breaker
 from .router import APIRouter, AllProvidersUnavailable
 from .http_caller import HTTPAPICaller, APIUnavailable
-from .vlm_caller import VLMCaller
+from .vlm_caller import VLMCaller, RouterVLMCaller
 from .policy_gate import (
     DataTier,
     DisclosureDecision,
@@ -38,6 +38,7 @@ __all__ = [
     "HTTPAPICaller",
     "APIUnavailable",
     "VLMCaller",
+    "RouterVLMCaller",
     "DataTier",
     "DisclosureDecision",
     "DataDisclosurePolicyGate",

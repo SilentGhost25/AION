@@ -357,3 +357,157 @@ class VLMCaller:
             f"[VLM-API] attempt={attempt} model={self._model} status={status}",
             flush=True,
         )
+
+
+class RouterVLMCaller:
+    """
+    Vision-language caller routed via APIRouter + DataDisclosurePolicyGate.
+    Used in API-heavy mode when AION_VLM_URL is not set, rotating across
+    vision-capable providers (NVIDIA NIM, Google AI, Groq, local Ollama VLM).
+    """
+
+    def __init__(
+        self,
+        router: Any,
+        timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+        max_attempts: int = DEFAULT_MAX_ATTEMPTS,
+        temperature: float = DEFAULT_TEMPERATURE,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
+        seed: Optional[int] = 42,
+        max_image_dimension: int = DEFAULT_MAX_IMAGE_DIMENSION,
+        env: Optional[Dict[str, str]] = None,
+        session: Optional[requests.Session] = None,
+    ) -> None:
+        if router is None:
+            raise ValueError("router is required")
+        self._router = router
+        self._timeout = timeout_seconds
+        self._max_attempts = max_attempts
+        self._temperature = temperature
+        self._max_tokens = max_tokens
+        self._seed = seed
+        self._max_image_dimension = max_image_dimension
+        self._env = env if env is not None else os.environ
+        self._session = session or requests.Session()
+        self._last_provider_name: Optional[str] = None
+        self._last_usage: Optional[Dict[str, Any]] = None
+        # Helper instance for image encoding / response parsing
+        self._helper = VLMCaller(
+            base_url="http://localhost",
+            model="helper",
+            max_image_dimension=max_image_dimension,
+            session=self._session,
+        )
+
+    @property
+    def last_provider_name(self) -> Optional[str]:
+        return self._last_provider_name
+
+    @property
+    def last_usage(self) -> Optional[Dict[str, Any]]:
+        return self._last_usage
+
+    def call(
+        self,
+        prompt: str,
+        image_path: str,
+        schema: Optional[dict] = None,
+        seed: Optional[int] = None,
+        temperature: Optional[float] = None,
+    ) -> Any:
+        if not prompt or not prompt.strip():
+            raise ValueError("prompt must be non-empty")
+        if not image_path:
+            raise ValueError("image_path is required")
+
+        from .router import AllProvidersUnavailable
+
+        image_data_url = self._helper._encode_image(image_path)
+        excluded = []
+        last_error: Optional[str] = None
+
+        for attempt in range(1, self._max_attempts + 1):
+            decision = None
+            try:
+                if hasattr(self._router, "select_with_decision"):
+                    provider, decision = self._router.select_with_decision(
+                        requires_vision=True,
+                        exclude=excluded,
+                        payload=prompt,
+                        attempted_providers=excluded,
+                    )
+                else:
+                    provider = self._router.select(
+                        requires_vision=True,
+                        exclude=excluded,
+                        payload=prompt,
+                        attempted_providers=excluded,
+                    )
+            except AllProvidersUnavailable as e:
+                last_error = str(e)
+                break
+
+            effective_prompt = (
+                decision.sanitized_payload
+                if decision is not None and decision.sanitized_payload is not None
+                else prompt
+            )
+            self._router.record_request(provider.name)
+
+            url = provider.base_url.rstrip("/") + "/chat/completions"
+            api_key = self._env.get(provider.api_key_env, "").strip()
+            headers = {"Content-Type": "application/json", "Accept": "application/json"}
+            if api_key:
+                headers["Authorization"] = f"Bearer {api_key}"
+
+            eff_temp = self._temperature if temperature is None else float(temperature)
+            eff_seed = self._seed if seed is None else seed
+            body: Dict[str, Any] = {
+                "model": provider.best_vision_model(),
+                "messages": [{
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": effective_prompt},
+                        {"type": "image_url", "image_url": {"url": image_data_url}},
+                    ],
+                }],
+                "temperature": eff_temp,
+                "max_tokens": self._max_tokens,
+            }
+            if eff_seed is not None:
+                body["seed"] = eff_seed
+            if schema is not None:
+                body["response_format"] = {"type": "json_object"}
+
+            try:
+                response = self._session.post(
+                    url, headers=headers, json=body, timeout=self._timeout
+                )
+            except requests.RequestException as e:
+                self._router.record_failure(provider.name)
+                excluded.append(provider.name)
+                last_error = f"{provider.name}: {e}"
+                if attempt < self._max_attempts:
+                    time.sleep(RETRY_DELAY_SECONDS)
+                continue
+
+            if response.status_code == 200:
+                try:
+                    content, usage = self._helper._parse_response(response)
+                except requests.RequestException as e:
+                    self._router.record_failure(provider.name)
+                    excluded.append(provider.name)
+                    last_error = f"{provider.name}: {e}"
+                    continue
+                self._router.record_success(provider.name)
+                self._last_provider_name = provider.name
+                self._last_usage = usage
+                return self._helper._maybe_parse_json(content)
+
+            self._router.record_failure(provider.name)
+            excluded.append(provider.name)
+            last_error = f"{provider.name}: HTTP {response.status_code} ({response.text[:200]})"
+            if attempt < self._max_attempts and response.status_code in (429, 500, 502, 503, 504):
+                time.sleep(RETRY_DELAY_SECONDS)
+
+        raise APIUnavailable(f"Routed VLM endpoints failed: {last_error}")

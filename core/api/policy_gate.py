@@ -72,12 +72,14 @@ class DataDisclosurePolicyGate:
         re.compile(r"\b(?:Course\s*Code|Subject\s*Code)\s*:\s*[A-Z0-9_-]+", re.IGNORECASE),
         # VTU / Academic course code patterns like 21CS51, BCS303, 18EC71, MAT101
         re.compile(r"\b(?:1[5-9]|2[0-5])[A-Z]{2,4}[0-9]{2,4}[A-Z]?\b"),
-        re.compile(r"\b[A-Z]{2,4}[0-9]{3,4}\b"),
+        re.compile(
+            r"\b(?!(?:SHA|AES|RSA|MD|CRC|RFC|ISO|IEEE|RS|HTTP|IPV|SQL|ECC|LDPC|UTF|ASCII|ICMP|TCP|UDP|GSM|LTE|GPRS|CDMA|TDMA|FDMA|OFDM|QPSK|QAM|BPSK)[0-9])[A-Z]{2,4}[0-9]{3,4}\b"
+        ),
     ]
 
     CONFIDENTIAL_KEYWORD_PATTERNS = [
         re.compile(r"\b(?:question\s*bank|confidential|proprietary|internal\s*use\s*only|secret)\b", re.IGNORECASE),
-        re.compile(r"\b(?:answer\s*key|master\s*solution|marking\s*scheme|scheme\s*of\s*valuation)\b", re.IGNORECASE),
+        re.compile(r"\b(?:answer\s*key|master\s*solution|(?:master|official|confidential|exam|vtu)\s+marking\s*scheme|scheme\s*of\s*valuation)\b", re.IGNORECASE),
         re.compile(r"\b(?:solution\s*manual|instructor\s*guide)\b", re.IGNORECASE),
     ]
 
@@ -87,14 +89,16 @@ class DataDisclosurePolicyGate:
         re.compile(r"\b(?:evidence_summary|source_pdf|block_id|evidence_blocks)\b", re.IGNORECASE),
     ]
 
-    # Explicit markers that denote an abstract or structured academic generation request
+    # Explicit markers that denote an abstract or structured academic pipeline request
     ABSTRACT_SCAFFOLD_MARKERS = [
         re.compile(r"\[AION_ABSTRACT_SCAFFOLDING_REQUEST\]"),
         re.compile(r"\bABSTRACT\s+SCAFFOLDING\b", re.IGNORECASE),
         re.compile(r"\bGENERATE_ABSTRACT_PROBLEM_FRAMEWORK\b", re.IGNORECASE),
         re.compile(r"\[AION_EXAM_QUESTION_REQUEST\]"),
-        re.compile(r"\[SLOT_CONTRACT\]", re.IGNORECASE),
-        re.compile(r"Generate\s+ONE\s+(?:L[1-6])[- ]level\s+sub[- ]question", re.IGNORECASE),
+        re.compile(r"\[(?:SLOT|SUBPART)[_ ]CONTRACT\]", re.IGNORECASE),
+        re.compile(r"Generate\s+ONE\s+(?:L[1-6])[- ]level\s+(?:sub[- ])?question", re.IGNORECASE),
+        re.compile(r"\[QUESTIONS\s+TO\s+EVALUATE\]", re.IGNORECASE),
+        re.compile(r"\[(?:SUBPART\s+)?REPAIR\s+(?:TASK|INSTRUCTIONS)\]", re.IGNORECASE),
     ]
 
     def __init__(

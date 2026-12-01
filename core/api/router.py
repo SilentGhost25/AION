@@ -15,11 +15,11 @@ import os
 import threading
 import time
 from collections import deque
-from typing import Any, Callable, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from .providers import APIProvider
 from .circuit_breaker import CircuitBreaker
-from .policy_gate import DataDisclosurePolicyGate
+from .policy_gate import DataDisclosurePolicyGate, DisclosureDecision
 
 
 class AllProvidersUnavailable(RuntimeError):
@@ -65,16 +65,17 @@ class APIRouter:
 
     # ------------------------------------------------------------------ API
 
-    def select(
+    def select_with_decision(
         self,
         *,
         requires_vision: bool = False,
         exclude: Optional[List[str]] = None,
         payload: Optional[Any] = None,
         attempted_providers: Optional[Sequence[str]] = None,
-    ) -> APIProvider:
+    ) -> Tuple[APIProvider, Optional[DisclosureDecision]]:
         """
-        Return the best provider authorized by PolicyGate.
+        Return the best provider authorized by PolicyGate along with its
+        DisclosureDecision (including any sanitized payload).
         Raises AllProvidersUnavailable if none qualify.
         """
         exclude_set = set(exclude or [])
@@ -97,13 +98,19 @@ class APIRouter:
                     continue
                 candidates.append(p)
 
-            # Filter candidates through PolicyGate (Tier 1 confidential, fail-closed, no cloud fallback)
+            decisions_by_provider: Dict[str, DisclosureDecision] = {}
             if self.policy_gate is not None:
-                candidates = self.policy_gate.filter_eligible_providers(
-                    payload=payload,
-                    providers=candidates,
-                    attempted_providers=attempted_providers or exclude,
-                )
+                authorized: List[APIProvider] = []
+                for p in candidates:
+                    decision = self.policy_gate.authorize(
+                        payload=payload,
+                        provider_name=p.name,
+                        attempted_providers=attempted_providers or exclude,
+                    )
+                    if decision.allowed:
+                        authorized.append(p)
+                        decisions_by_provider[p.name] = decision
+                candidates = authorized
 
             if not candidates:
                 raise AllProvidersUnavailable(
@@ -113,7 +120,28 @@ class APIRouter:
 
             # Sort: priority (lower wins), then least recent usage
             candidates.sort(key=lambda p: (p.priority, self._last_request_time(p.name)))
-            return candidates[0]
+            chosen = candidates[0]
+            return chosen, decisions_by_provider.get(chosen.name)
+
+    def select(
+        self,
+        *,
+        requires_vision: bool = False,
+        exclude: Optional[List[str]] = None,
+        payload: Optional[Any] = None,
+        attempted_providers: Optional[Sequence[str]] = None,
+    ) -> APIProvider:
+        """
+        Return the best provider authorized by PolicyGate.
+        Raises AllProvidersUnavailable if none qualify.
+        """
+        chosen, _ = self.select_with_decision(
+            requires_vision=requires_vision,
+            exclude=exclude,
+            payload=payload,
+            attempted_providers=attempted_providers,
+        )
+        return chosen
 
     def record_success(self, provider_name: str) -> None:
         with self._lock:

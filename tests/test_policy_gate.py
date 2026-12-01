@@ -238,3 +238,85 @@ def test_router_blocks_tier_1_to_cloud_even_if_external_enabled():
     # Even if local is excluded, Tier 1 is NEVER sent to groq
     with pytest.raises(AllProvidersUnavailable):
         router.select(payload=tier_1_payload, exclude=["vllm_local"])
+
+
+# -----------------------------------------------------------------------------
+# 7. Pipeline Prompt Compatibility & Sanitized Wire Dispatch
+# -----------------------------------------------------------------------------
+
+def test_writing_evaluation_and_refinement_prompts_allowed_when_external_enabled(policy_gate_external_enabled):
+    writing_prompt = (
+        "[SUBPART CONTRACT]\nSubpart: (a)\nMarks: 6\nBloom level: L4\n"
+        "[TOPIC]\nSHA256 Hashing in VTU BCS303\n"
+        "[TASK]\nGenerate ONE L4-level sub-question (a) worth 6 marks aligned with CO1.\n"
+        "Provide a complete solution and a marking scheme totaling exactly 6 marks.\n"
+        "Return ONLY valid JSON."
+    )
+    eval_prompt = (
+        "You are an exam question auditor.\n[QUESTIONS TO EVALUATE]\n"
+        "slot_id: module_1_Q1\nevidence_summary: Link budget analysis\n"
+    )
+    repair_prompt = (
+        "[SUBPART REPAIR TASK]\nTarget subpart: (a)\n"
+        "[REPAIR INSTRUCTIONS]\nThe criteria in 'marking_scheme' MUST sum exactly to 6 marks."
+    )
+
+    for prompt in (writing_prompt, eval_prompt, repair_prompt):
+        decision = policy_gate_external_enabled.authorize(prompt, "groq")
+        assert decision.allowed is True, f"Prompt unexpectedly blocked: {decision.reason}"
+        assert decision.tier == DataTier.TIER_2_ABSTRACT_ACADEMIC
+
+
+def test_sanitize_preserves_technical_codes_and_redacts_course_codes(policy_gate_default):
+    text = "Analyze SHA256 and AES128 encryption for VTU course BCS303 and 21CS51."
+    sanitized = policy_gate_default.sanitize_abstract_payload(text)
+    assert "SHA256" in sanitized
+    assert "AES128" in sanitized
+    assert "VTU" not in sanitized
+    assert "BCS303" not in sanitized
+    assert "21CS51" not in sanitized
+
+
+def test_http_caller_dispatches_sanitized_payload_and_overrides():
+    from unittest.mock import MagicMock
+    from core.api.http_caller import HTTPAPICaller
+
+    cloud_p = APIProvider(
+        name="groq",
+        base_url="https://api.groq.com/openai/v1",
+        api_key_env="GROQ_API_KEY",
+        rpm_limit=30,
+        rpd_limit=None,
+        text_models=["llama-3.3-70b-versatile"],
+        priority=10,
+    )
+    env = {"AION_ALLOW_EXTERNAL_REASONING": "true", "GROQ_API_KEY": "fake_key"}
+    router = APIRouter(providers=[cloud_p], env=env)
+
+    mock_session = MagicMock()
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.json.return_value = {
+        "choices": [{"message": {"content": '{"text": "Analyze Dijkstra", "solution": "Steps", "marking_scheme": [{"criterion": "All", "marks": 6}]}'}}],
+        "usage": {"total_tokens": 50},
+    }
+    mock_session.post.return_value = mock_resp
+
+    caller = HTTPAPICaller(router=router, env=env, session=mock_session)
+    prompt = (
+        "[SUBPART CONTRACT]\nModule: module_1\n"
+        "[TOPIC]\nVTU BCS303 Link State Routing\n"
+        "Generate ONE L4-level sub-question (a) worth 6 marks.\n"
+        "Provide a complete solution and a marking scheme totaling exactly 6 marks."
+    )
+    res = caller.call(prompt, schema={"type": "object"}, temperature=0.0, seed=99)
+
+    assert isinstance(res, dict)
+    assert caller.last_provider_name == "groq"
+    sent_json = mock_session.post.call_args.kwargs["json"]
+    sent_prompt = sent_json["messages"][0]["content"]
+    assert "VTU" not in sent_prompt
+    assert "BCS303" not in sent_prompt
+    assert "[REDACTED_INSTITUTIONAL_ID]" in sent_prompt
+    assert sent_json["temperature"] == 0.0
+    assert sent_json["seed"] == 99

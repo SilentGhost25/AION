@@ -156,6 +156,8 @@ class HTTPAPICaller:
         self,
         prompt: str,
         schema: Optional[dict] = None,
+        temperature: Optional[float] = None,
+        seed: Optional[int] = None,
     ) -> Any:
         """
         Send `prompt` to the best available provider.
@@ -173,16 +175,31 @@ class HTTPAPICaller:
 
         for attempt in range(1, self._max_attempts + 1):
             # 1. Select provider under PolicyGate verification
+            decision = None
             try:
-                provider = self._router.select(
-                    requires_vision=False,
-                    exclude=excluded,
-                    payload=prompt,
-                    attempted_providers=excluded,
-                )
+                if hasattr(self._router, "select_with_decision"):
+                    provider, decision = self._router.select_with_decision(
+                        requires_vision=False,
+                        exclude=excluded,
+                        payload=prompt,
+                        attempted_providers=excluded,
+                    )
+                else:
+                    provider = self._router.select(
+                        requires_vision=False,
+                        exclude=excluded,
+                        payload=prompt,
+                        attempted_providers=excluded,
+                    )
             except AllProvidersUnavailable as e:
                 last_error = str(e)
                 break
+
+            effective_prompt = (
+                decision.sanitized_payload
+                if decision is not None and decision.sanitized_payload is not None
+                else prompt
+            )
 
             # 2. Record request for rate-limit windows
             self._router.record_request(provider.name)
@@ -191,8 +208,10 @@ class HTTPAPICaller:
             try:
                 response = self._post_to_provider(
                     provider=provider,
-                    prompt=prompt,
+                    prompt=effective_prompt,
                     schema=schema,
+                    temperature=temperature,
+                    seed=seed,
                 )
             except requests.Timeout:
                 self._router.record_failure(provider.name)
@@ -287,6 +306,8 @@ class HTTPAPICaller:
         provider: APIProvider,
         prompt: str,
         schema: Optional[dict],
+        temperature: Optional[float] = None,
+        seed: Optional[int] = None,
     ) -> requests.Response:
         """Build the OpenAI-compatible request and POST it."""
         url = provider.base_url.rstrip("/") + "/chat/completions"
@@ -301,16 +322,19 @@ class HTTPAPICaller:
         if provider.name == "openrouter":
             headers["HTTP-Referer"] = OPENROUTER_REFERER
 
+        eff_temp = self._temperature if temperature is None else float(temperature)
+        eff_seed = self._seed if seed is None else seed
+
         body: Dict[str, Any] = {
             "model": provider.best_text_model(),
             "messages": [{"role": "user", "content": prompt}],
-            "temperature": self._temperature,
+            "temperature": eff_temp,
             "max_tokens": self._max_tokens,
         }
 
         # Optional: seed for reproducibility (OpenAI-compatible)
-        if self._seed is not None:
-            body["seed"] = self._seed
+        if eff_seed is not None:
+            body["seed"] = eff_seed
 
         # Optional: structured output. Use json_object universally for
         # compatibility; the schema itself lives in the prompt.

@@ -211,8 +211,12 @@ class HybridReasoningProvider:
         if local_evidence_units:
             topic_lower = scaffold.topic.lower()
             for unit in local_evidence_units:
-                u_text = getattr(unit, "text", "") or getattr(unit, "content", "") or ""
-                u_id = getattr(unit, "id", "") or getattr(unit, "block_id", "")
+                if isinstance(unit, dict):
+                    u_text = unit.get("text") or unit.get("content") or ""
+                    u_id = unit.get("id") or unit.get("block_id") or ""
+                else:
+                    u_text = getattr(unit, "text", "") or getattr(unit, "content", "") or ""
+                    u_id = getattr(unit, "id", "") or getattr(unit, "block_id", "")
                 if topic_lower in u_text.lower():
                     if u_id and u_id not in bound_evidence_ids:
                         bound_evidence_ids.append(str(u_id))
@@ -269,8 +273,8 @@ class HybridReasoningProvider:
         else:
             param_desc = ", ".join(f"{k} = {v}" for k, v in params.items())
             full_question_text = (
-                f"{scaffold.canonical_verb} the performance of {scaffold.topic} where {param_desc}. "
-                f"Determine the resulting {target_name} ({target_unit}) and justify the derivation."
+                f"{scaffold.canonical_verb} the resulting {target_name} ({target_unit}) "
+                f"for {scaffold.topic} under operating conditions where {param_desc}."
             )
             full_solution = (
                 f"1. Governing Relation: ${formula_expr}$\n"

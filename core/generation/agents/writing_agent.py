@@ -158,6 +158,7 @@ class WritingAgent(Agent):
         irt_calibrator: Optional[IRTCalibrator] = None,
         difficulty_bands: Optional[Dict[str, Tuple[float, float]]] = None,
         enable_irt: bool = True,
+        hybrid_provider: Optional[Any] = None,
     ) -> None:
         if llm_caller is None:
             raise ValueError("llm_caller is required")
@@ -165,6 +166,7 @@ class WritingAgent(Agent):
             raise ValueError("max_attempts must be >= 1")
         self._llm = llm_caller
         self._vlm = vlm_caller
+        self._hybrid_provider = hybrid_provider
         self._seed = seed
         self._max_attempts = max_attempts
         self._clock = clock or time.monotonic
@@ -858,6 +860,59 @@ class WritingAgent(Agent):
                 subpart_succeeded = True
                 break
 
+            if (
+                not subpart_succeeded
+                and self._hybrid_provider is not None
+                and not getattr(sp_plan, "visual_required", False)
+                and os.getenv("AION_ENABLE_HYBRID_SCAFFOLDING", "false").lower().strip() in ("1", "true", "yes")
+                and (sp_plan.bloom or "").upper() in ("L3", "L4", "L5", "L6")
+            ):
+                try:
+                    verbs = get_canonical_verbs((sp_plan.bloom or "L3").upper())
+                    canon_verb = sorted(verbs)[0].capitalize() if verbs else "Analyze"
+                    scaffold = self._hybrid_provider.request_abstract_scaffold(
+                        domain="Engineering",
+                        topic=sp_plan.topic or plan.topic or "Core Concept",
+                        bloom_level=(sp_plan.bloom or "L3").upper(),
+                        canonical_verb=canon_verb,
+                        marks=sp_plan.marks,
+                        partition=[sp_plan.marks],
+                    )
+                    hybrid_gq = self._hybrid_provider.solve_and_bind_locally(
+                        scaffold=scaffold,
+                        slot_id=f"{plan.slot_id}_{sp_plan.label}",
+                        module_id=plan.module_id,
+                        global_q_idx=plan.global_q_idx,
+                        partition=[sp_plan.marks],
+                        local_evidence_units=getattr(sp_plan, "evidence_blocks", None) or getattr(plan, "evidence_blocks", None),
+                        seed=self._seed,
+                    )
+                    bloom_check = self._validate_subpart_bloom(
+                        hybrid_gq.question_text,
+                        sp_plan.bloom,
+                        sp_plan.marks,
+                        label=sp_plan.label,
+                        rule_snapshot=rule_snapshot,
+                    )
+                    if bloom_check is None:
+                        hybrid_sp = SubPart(
+                            label=sp_plan.label,
+                            marks=sp_plan.marks,
+                            text=hybrid_gq.question_text,
+                            topic=sp_plan.topic or plan.topic,
+                            solution=hybrid_gq.solution,
+                            marking_scheme=hybrid_gq.marking_scheme,
+                            bloom=sp_plan.bloom,
+                            co=sp_plan.co,
+                            evidence_block_ids=tuple(getattr(sp_plan, "evidence_block_ids", ()) or ()),
+                        )
+                        subparts.append(hybrid_sp)
+                        subpart_attempts[sp_plan.label] = self._max_attempts
+                        subpart_bloom_verbs[sp_plan.label] = canon_verb.lower()
+                        subpart_succeeded = True
+                except Exception as he:
+                    print(f"[HYBRID-SCAFFOLD] Strategy B rescue skipped for {plan.slot_id}({sp_plan.label}): {he}", flush=True)
+
             if not subpart_succeeded:
                 failure_code = "TIMEOUT" if ("timeout" in last_error.lower() or "timed out" in last_error.lower()) else "SUBPART_GENERATION_FAILED"
                 raise GenerationFailed(
@@ -939,11 +994,19 @@ class WritingAgent(Agent):
                 or list(subpart_diagram_requests.values())[0]
             )
 
-        source = "local_vlm" if vlm_used else "local_llm"
+        source, provider_used = self._resolve_generation_source(vlm_used)
         parent_attempts = max(subpart_attempts.values()) if subpart_attempts else 1
 
         # Build evidence summary
         evidence_summary = self._build_evidence_summary(plan)
+        telemetry_dict = {
+            "subpart_attempts": subpart_attempts,
+            "bloom_verb_used": subpart_bloom_verbs.get("a", ""),
+            "subpart_bloom_verbs": subpart_bloom_verbs,
+            "subpart_diagram_requests": subpart_diagram_requests,
+        }
+        if provider_used:
+            telemetry_dict["provider"] = provider_used
 
         gq = GeneratedQuestion(
             slot_id=plan.slot_id,
@@ -964,12 +1027,7 @@ class WritingAgent(Agent):
             diagram_request=primary_diagram_request,
             generation_source=source,
             attempts=parent_attempts,
-            telemetry={
-                "subpart_attempts": subpart_attempts,
-                "bloom_verb_used": subpart_bloom_verbs.get("a", ""),
-                "subpart_bloom_verbs": subpart_bloom_verbs,
-                "subpart_diagram_requests": subpart_diagram_requests,
-            },
+            telemetry=telemetry_dict,
             sub_parts=subparts,
             figure_id=figure_id,
             image_sha256=image_sha256,
@@ -1009,7 +1067,7 @@ class WritingAgent(Agent):
             and plan.figure is not None
             and self._vlm is not None
         )
-        source = "local_vlm" if use_vlm else "local_llm"
+        source, _ = self._resolve_generation_source(use_vlm)
 
         last_error = ""
         for attempt in range(1, self._max_attempts + 1):
@@ -1074,6 +1132,24 @@ class WritingAgent(Agent):
             code=failure_code,
             detail=f"failed after {self._max_attempts} attempts: {last_error}",
         )
+
+    def _resolve_generation_source(self, used_vlm: bool) -> Tuple[str, Optional[str]]:
+        """
+        Determine generation_source ('api' | 'local_vlm' | 'local_llm') and provider name
+        from the caller's last_provider_name telemetry, preserving mock defaults.
+        """
+        caller = self._vlm if used_vlm else self._llm
+        prov = getattr(caller, "last_provider_name", None)
+        if isinstance(prov, str) and prov.strip():
+            norm = prov.strip().lower()
+            is_local = (
+                norm in ("vllm_local", "ollama_local", "vllm", "ollama", "local_llm", "local_vlm")
+                or "local" in norm
+            )
+            if not is_local:
+                return "api", prov.strip()
+            return ("local_vlm" if used_vlm else "local_llm"), prov.strip()
+        return ("local_vlm" if used_vlm else "local_llm"), None
 
     def _parse_response(self, raw: Any) -> Optional[dict]:
         """

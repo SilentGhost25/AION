@@ -65,12 +65,14 @@ class DependencyFactory:
         api_caller_factory: Optional[Callable[[], Any]] = None,
         sympy_verifier_factory: Optional[Callable[[], Any]] = None,
         knowledge_graph_builder_factory: Optional[Callable[[], Any]] = None,
+        hybrid_provider_factory: Optional[Callable[[], Any]] = None,
     ) -> None:
         self._make_llm = llm_caller_factory
         self._make_vlm = vlm_caller_factory
         self._make_api = api_caller_factory
         self._make_sympy = sympy_verifier_factory
         self._make_kg_builder = knowledge_graph_builder_factory or KnowledgeGraphBuilder
+        self._make_hybrid = hybrid_provider_factory
 
     def build(self) -> FactoryResult:
         notes: list = []
@@ -125,6 +127,14 @@ class DependencyFactory:
         else:
             notes.append("no sympy_verifier_factory provided; numerical repairs unverified")
 
+        # --- Hybrid reasoning provider (optional Strategy B) ---
+        hybrid_provider = None
+        if self._make_hybrid is not None:
+            try:
+                hybrid_provider = self._make_hybrid()
+            except Exception as e:
+                notes.append(f"hybrid_provider unavailable: {e}")
+
         # --- Build agents ---
         env_max_vis = os.getenv("AION_MAX_VISUAL_SLOTS_PER_MODULE")
         if env_max_vis is not None and env_max_vis.strip().isdigit():
@@ -133,7 +143,11 @@ class DependencyFactory:
             max_visual = 1 if vlm_caller is not None else 0
 
         planning = PlanningAgent(max_visual_slots_per_module=max_visual)
-        writing = WritingAgent(llm_caller=llm_caller, vlm_caller=vlm_caller)
+        writing = (
+            WritingAgent(llm_caller=llm_caller, vlm_caller=vlm_caller, hybrid_provider=hybrid_provider)
+            if hybrid_provider is not None
+            else WritingAgent(llm_caller=llm_caller, vlm_caller=vlm_caller)
+        )
         evaluation = EvaluationAgent(api_caller=api_caller) if api_caller else None
         refinement = RefinementAgent(
             llm_caller=llm_caller if (evaluation is not None) else None,
@@ -163,6 +177,11 @@ class RobustLLMCallerAdapter:
     def __init__(self, caller: Optional[Any] = None) -> None:
         from core.generation.robust_llm_caller import RobustLLMCaller
         self._caller = caller or RobustLLMCaller()
+        self._last_provider_name: Optional[str] = getattr(self._caller, "backend", "local_llm")
+
+    @property
+    def last_provider_name(self) -> Optional[str]:
+        return self._last_provider_name
 
     def call(
         self,
@@ -175,7 +194,7 @@ class RobustLLMCallerAdapter:
         from core.generation.robust_llm_caller import LLMRequest
         from core.config.production_model import get_production_model
         model = os.getenv("AION_MODEL") or get_production_model()
-        backend = (os.getenv("AION_BACKEND") or getattr(self._caller, "backend", "") or "").lower().strip()
+        backend = (getattr(self._caller, "backend", "") or os.getenv("AION_BACKEND") or "").lower().strip()
         if backend == "vllm" and (not model or model == "qwen2.5:14b" or ":" in model):
             model = os.getenv("AION_VLLM_MODEL") or "Qwen/Qwen2.5-14B-Instruct-AWQ"
         timeout = int(os.getenv("AION_LLM_TIMEOUT", "180"))
@@ -206,11 +225,30 @@ class RobustLLMCallerAdapter:
             timeout_sec=timeout,
         )
         res = self._caller.call(req)
+        self._last_provider_name = f"{backend}_local" if backend in ("vllm", "ollama") else (backend or "local_llm")
         if not res.success:
             if res.text:
                 return res.text
             raise RuntimeError(res.error or "LLM call failed")
         return res.parsed if res.parsed is not None else res.text
+
+
+def _resolve_strictly_local_backend() -> str:
+    """Resolve an on-premise local backend ('vllm' or 'ollama'), never 'api'."""
+    explicit = (os.getenv("AION_LOCAL_BACKEND") or "").lower().strip()
+    if explicit in ("vllm", "ollama"):
+        return explicit
+    env_backend = (os.getenv("AION_BACKEND") or "").lower().strip()
+    if env_backend in ("vllm", "ollama"):
+        return env_backend
+    try:
+        import requests as req
+        host = (os.getenv("AION_LLM_HOST") or "http://localhost:8000").rstrip("/")
+        if req.get(f"{host}/v1/models", timeout=0.3).status_code == 200:
+            return "vllm"
+    except Exception:
+        pass
+    return "ollama"
 
 
 class SmartLLMCallerAdapter:
@@ -225,8 +263,16 @@ class SmartLLMCallerAdapter:
         local_caller: Optional[Any] = None,
         api_caller: Optional[Any] = None,
     ) -> None:
+        if local_caller is None:
+            from core.generation.robust_llm_caller import RobustLLMCaller
+            local_caller = RobustLLMCaller(backend=_resolve_strictly_local_backend())
         self._local_adapter = RobustLLMCallerAdapter(local_caller)
         self._api_caller = api_caller
+        self._last_provider_name: Optional[str] = None
+
+    @property
+    def last_provider_name(self) -> Optional[str]:
+        return self._last_provider_name
 
     def call(
         self,
@@ -255,7 +301,7 @@ class SmartLLMCallerAdapter:
             caller = self._api_caller
             if caller is None:
                 try:
-                    caller = default_api_caller_factory()
+                    caller = default_api_caller_factory(exclude_local=True)
                     self._api_caller = caller
                 except Exception as ex:
                     print(f"[SMART-CALLER] Failed to create API caller: {ex}", flush=True)
@@ -263,22 +309,33 @@ class SmartLLMCallerAdapter:
             if caller is not None:
                 try:
                     print("[SMART-CALLER] Dispatching generation request to API router (API-heavy mode)...", flush=True)
-                    res = caller.call(prompt=prompt, schema=schema)
+                    try:
+                        res = caller.call(
+                            prompt=prompt,
+                            schema=schema,
+                            temperature=temperature,
+                            seed=seed,
+                        )
+                    except TypeError:
+                        res = caller.call(prompt=prompt, schema=schema)
                     if res is not None:
-                        provider_used = getattr(caller, "last_provider_name", "api")
+                        provider_used = getattr(caller, "last_provider_name", None) or "api"
+                        self._last_provider_name = provider_used
                         print(f"[SMART-CALLER] Successfully generated via {provider_used}", flush=True)
                         return res
                 except Exception as ex:
                     print(f"[SMART-CALLER] API call failed: {ex}. Falling back to local engine.", flush=True)
 
-        # Fallback to local on-premise engine (vLLM / Ollama)
-        return self._local_adapter.call(
+        # Fallback to strictly local on-premise engine (vLLM / Ollama)
+        res = self._local_adapter.call(
             prompt=prompt,
             schema=schema,
             image_path=image_path,
             seed=seed,
             temperature=temperature,
         )
+        self._last_provider_name = self._local_adapter.last_provider_name or "local_llm"
+        return res
 
 
 def default_llm_caller_factory():
@@ -292,43 +349,63 @@ def default_llm_caller_factory():
 
 def default_vlm_caller_factory():
     """
-    Construct the VLM caller if AION_VLM_URL is set.
+    Construct the VLM caller if AION_VLM_URL is set, or fall back to
+    RouterVLMCaller when external reasoning + cloud vision keys are active.
 
-    Returns None if:
-        - AION_VLM_URL is unset (no VLM endpoint configured)
-        - The configured URL is unreachable at construction time
-
-    When None, the Writing Agent routes visual slots to the text LLM.
-    The visual directive is still in the prompt, but the model cannot
-    see the figure — it will produce a question that references the
-    figure by caption, not by content.
+    Returns None if neither explicit VLM URL nor authorized cloud vision
+    providers are available.
     """
-    from core.api import VLMCaller
+    from core.api import VLMCaller, RouterVLMCaller
+    from core.api.circuit_breaker import get_groq_breaker
+    from core.api.policy_gate import DataDisclosurePolicyGate
 
     vlm_url = os.getenv("AION_VLM_URL", "").strip()
-    if not vlm_url:
-        return None
+    if vlm_url:
+        vlm_model = os.getenv(
+            "AION_VLM_MODEL",
+            "Qwen/Qwen2.5-VL-72B-Instruct-AWQ",
+        ).strip()
+        try:
+            return VLMCaller(
+                base_url=vlm_url,
+                model=vlm_model,
+                api_key=os.getenv("AION_VLM_API_KEY", "").strip() or None,
+                timeout_seconds=float(os.getenv("AION_VLM_TIMEOUT", "60")),
+                max_attempts=int(os.getenv("AION_VLM_MAX_ATTEMPTS", "3")),
+                seed=int(os.getenv("AION_SEED", "42")),
+            )
+        except Exception as e:
+            print(f"[DEP-FACTORY] VLM caller construction failed: {e}", flush=True)
+            return None
 
-    vlm_model = os.getenv(
-        "AION_VLM_MODEL",
-        "Qwen/Qwen2.5-VL-72B-Instruct-AWQ",
-    ).strip()
+    gate = DataDisclosurePolicyGate()
+    if gate.allow_external_reasoning:
+        vision_cloud_providers = [
+            p for p in PROVIDERS
+            if p.supports_vision
+            and not gate.is_local_provider(p.name)
+            and bool(os.getenv(p.api_key_env, "").strip())
+        ]
+        if vision_cloud_providers:
+            try:
+                router = APIRouter(
+                    providers=vision_cloud_providers,
+                    circuit_breaker=get_groq_breaker(),
+                    policy_gate=gate,
+                )
+                return RouterVLMCaller(
+                    router=router,
+                    timeout_seconds=float(os.getenv("AION_VLM_TIMEOUT", "60")),
+                    max_attempts=int(os.getenv("AION_VLM_MAX_ATTEMPTS", "3")),
+                    seed=int(os.getenv("AION_SEED", "42")),
+                )
+            except Exception as e:
+                print(f"[DEP-FACTORY] Routed cloud VLM construction failed: {e}", flush=True)
 
-    try:
-        return VLMCaller(
-            base_url=vlm_url,
-            model=vlm_model,
-            api_key=os.getenv("AION_VLM_API_KEY", "").strip() or None,
-            timeout_seconds=float(os.getenv("AION_VLM_TIMEOUT", "60")),
-            max_attempts=int(os.getenv("AION_VLM_MAX_ATTEMPTS", "3")),
-            seed=int(os.getenv("AION_SEED", "42")),
-        )
-    except Exception as e:
-        print(f"[DEP-FACTORY] VLM caller construction failed: {e}", flush=True)
-        return None
+    return None
 
 
-def default_api_caller_factory():
+def default_api_caller_factory(exclude_local: bool = False):
     """
     Construct the API caller that wraps the router with a real HTTP client.
     Enforces DataDisclosurePolicyGate upstream.
@@ -338,8 +415,16 @@ def default_api_caller_factory():
     from core.api.policy_gate import DataDisclosurePolicyGate
 
     gate = DataDisclosurePolicyGate()
-    router = APIRouter(providers=PROVIDERS, circuit_breaker=get_groq_breaker(), policy_gate=gate)
-    return HTTPAPICaller(router=router)
+    providers = (
+        [p for p in PROVIDERS if not gate.is_local_provider(p.name)]
+        if exclude_local
+        else list(PROVIDERS)
+    )
+    if not providers:
+        return None
+    timeout = float(os.getenv("AION_API_TIMEOUT", os.getenv("AION_LLM_TIMEOUT", "60")))
+    router = APIRouter(providers=providers, circuit_breaker=get_groq_breaker(), policy_gate=gate)
+    return HTTPAPICaller(router=router, timeout_seconds=timeout)
 
 
 def default_hybrid_provider_factory():
