@@ -667,7 +667,7 @@ def build_subpart_task_section(
         "[TASK]",
         f"Generate ONE {sp_plan.bloom}-level sub-question ({sp_plan.label}) worth {sp_plan.marks} marks aligned with {sp_plan.co}.",
         f"Start with ONE approved {sp_plan.bloom} verb: {verb_list}.",
-        "SINGULAR DIRECTIVE: Use ONE and only ONE directive verb (e.g. only define, OR only describe, OR only explain, OR only implement). NEVER combine multiple directives (e.g. 'define X and explain Y').",
+        "SINGULAR DIRECTIVE: Use ONE and only ONE directive verb (e.g. only define, OR only describe, OR only explain, OR only calculate/determine). NEVER combine multiple directives (e.g. 'define X and explain Y', OR 'apply X to determine/calculate Y' — instead write 'Determine Y using X' or 'Calculate Y given X').",
         "SINGLE TOPIC: Ask strictly about the ONE assigned topic below; do NOT bundle multiple unrelated topics.",
         f"Target completion time: ~{minutes} minutes.",
         f"Provide a complete solution and a marking scheme totaling exactly {sp_plan.marks} marks.",
@@ -675,12 +675,27 @@ def build_subpart_task_section(
     ]
 
     lvl_upper = (sp_plan.bloom or "").strip().upper()
-    if lvl_upper == "L4":
-        lines.append("COGNITIVE DEPTH (L4 - Analyze): Examine relationships, causes, components, or system/mathematical behavior (e.g., diagnose why behavior differs under two conditions), not mere recall.")
+    if lvl_upper == "L3":
+        lines.append(
+            "COGNITIVE DEPTH (L3 - Apply): Present a concrete application problem with explicit scenario givens, "
+            "numerical values/parameters (e.g., 'Given ...', 'Using ...', specific numbers, dataset, matrix, or algorithm trace), "
+            "never a generic conceptual explanation."
+        )
+    elif lvl_upper == "L4":
+        lines.append(
+            "COGNITIVE DEPTH (L4 - Analyze): Explicitly compare/contrast two mechanisms, analyze trade-offs, "
+            "or examine structural relationships, performance impacts, and system behavior under varying conditions—never mere description."
+        )
     elif lvl_upper == "L5":
-        lines.append("COGNITIVE DEPTH (L5 - Evaluate): Apply explicit criteria, compare alternatives, and justify a judgment.")
+        lines.append(
+            "COGNITIVE DEPTH (L5 - Evaluate): Judge suitability, effectiveness, or merits/limitations "
+            "against explicit evaluation criteria, operational requirements, or engineering trade-offs, and justify the conclusion."
+        )
     elif lvl_upper == "L6":
-        lines.append("COGNITIVE DEPTH (L6 - Create): Design, construct, or develop a solution satisfying explicit constraints.")
+        lines.append(
+            "COGNITIVE DEPTH (L6 - Create): Design, formulate, or construct a custom system, model, or architecture "
+            "explicitly satisfying stated constraints, technical specifications, or system requirements."
+        )
 
     if difficulty_feedback:
         lines.append("")

@@ -462,8 +462,9 @@ class RouterVLMCaller:
 
             eff_temp = self._temperature if temperature is None else float(temperature)
             eff_seed = self._seed if seed is None else seed
+            vis_model = provider.best_vision_model()
             body: Dict[str, Any] = {
-                "model": provider.best_vision_model(),
+                "model": vis_model,
                 "messages": [{
                     "role": "user",
                     "content": [
@@ -474,6 +475,8 @@ class RouterVLMCaller:
                 "temperature": eff_temp,
                 "max_tokens": self._max_tokens,
             }
+            if provider.name == "nvidia_nim" and "nemotron-3.5" in vis_model:
+                body["chat_template_kwargs"] = {"enable_thinking": False}
             if eff_seed is not None:
                 body["seed"] = eff_seed
             if schema is not None:

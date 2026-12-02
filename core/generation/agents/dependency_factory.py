@@ -144,9 +144,9 @@ class DependencyFactory:
 
         planning = PlanningAgent(max_visual_slots_per_module=max_visual)
         writing = (
-            WritingAgent(llm_caller=llm_caller, vlm_caller=vlm_caller, hybrid_provider=hybrid_provider)
+            WritingAgent(llm_caller=llm_caller, vlm_caller=vlm_caller, max_attempts=5, hybrid_provider=hybrid_provider)
             if hybrid_provider is not None
-            else WritingAgent(llm_caller=llm_caller, vlm_caller=vlm_caller)
+            else WritingAgent(llm_caller=llm_caller, vlm_caller=vlm_caller, max_attempts=5)
         )
         evaluation = EvaluationAgent(api_caller=api_caller) if api_caller else None
         refinement = RefinementAgent(

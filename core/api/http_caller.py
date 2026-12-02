@@ -65,10 +65,10 @@ OPENROUTER_REFERER = "https://github.com/Tarun-J/AION"
 # against another provider.
 TRANSIENT_STATUSES = frozenset({408, 429, 500, 502, 503, 504})
 
-# Statuses that indicate a config problem (bad model name, bad key)
+# Statuses that indicate a config problem (bad model name, bad key, deprecated model)
 # — retrying against another provider may still work, but not against
 # the same one.
-CONFIG_STATUSES = frozenset({400, 401, 403, 404})
+CONFIG_STATUSES = frozenset({400, 401, 403, 404, 410})
 
 
 # -----------------------------------------------------------------------------
@@ -325,12 +325,15 @@ class HTTPAPICaller:
         eff_temp = self._temperature if temperature is None else float(temperature)
         eff_seed = self._seed if seed is None else seed
 
+        model_id = provider.best_text_model()
         body: Dict[str, Any] = {
-            "model": provider.best_text_model(),
+            "model": model_id,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": eff_temp,
             "max_tokens": self._max_tokens,
         }
+        if provider.name == "nvidia_nim" and "nemotron-3.5" in model_id:
+            body["chat_template_kwargs"] = {"enable_thinking": False}
 
         # Optional: seed for reproducibility (OpenAI-compatible)
         if eff_seed is not None:

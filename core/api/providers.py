@@ -42,7 +42,7 @@ class APIProvider:
             custom = (os.getenv("AION_NIM_MODEL") or os.getenv("NVIDIA_MODEL") or "").strip()
             if custom:
                 return custom
-            return "meta/llama-3.3-70b-instruct"
+            return self.text_models[0] if self.text_models else "nvidia/nemotron-3.5-super-vl-120b-a12b"
         if self.name == "vllm_local":
             custom = (os.getenv("AION_MODEL") or os.getenv("AION_VLLM_MODEL") or "").strip()
             if custom and custom != "AUTO":
@@ -89,12 +89,12 @@ PROVIDERS: List[APIProvider] = [
         rpm_limit=40,
         rpd_limit=None,
         text_models=[
-            "meta/llama-3.3-70b-instruct",
-            "nvidia/llama-3.1-nemotron-70b-instruct",
-            "mistralai/mistral-large-2407",
+            "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "nvidia/nemotron-3.5-bolt-e4b",
         ],
         vision_models=[
-            "meta/llama-3.2-11b-vision-instruct",
+            "nvidia/nemotron-3.5-super-vl-120b-a12b",
         ],
         priority=20,
     ),

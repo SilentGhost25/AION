@@ -1634,9 +1634,9 @@ def v3_direct_generate():
                 auto_segs = ModuleSegmenter.segment(artifact)
                 if auto_segs:
                     setattr(artifact, "module_segments", auto_segs)
-                    logger.info(f"[API] Auto-segmented artifact into {len(auto_segs)} module segments")
+                    print(f"[API] Auto-segmented artifact into {len(auto_segs)} module segments")
             except Exception as _se:
-                logger.warning(f"[API] Auto-segmentation failed: {_se}")
+                print(f"[API] Auto-segmentation failed: {_se}")
 
         spec = PaperSpecResolver.resolve(exam_type)
         raw_splits = body.get("marks_split") or body.get("marksDistribution") or STANDARD_MARKS_SPLITS.get(exam_type)
