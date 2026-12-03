@@ -909,6 +909,7 @@ class PlanningAgent(Agent):
         t = t.rstrip(",;:.- ")
         t = re.sub(r"^(?:executed\s+by|where|which|that|by|when|and|or|for|during|using)\s+", "", t, flags=re.IGNORECASE).strip()
         t = re.sub(r"\s+in\s+detail$", "", t, flags=re.IGNORECASE).strip()
+        t = re.sub(r"(?<=[A-Za-z]{4})\d{1,4}$", "", t).strip()
         if t.lower().startswith("the "):
             t = t[4:].strip()
         return t
@@ -927,6 +928,15 @@ class PlanningAgent(Agent):
         if first in disallowed:
             return False
         if any(marker in concept for marker in ["▪", "•", "→", "◆", "■"]):
+            return False
+        lower_full = concept.strip().lower().rstrip(".,;:!?")
+        non_technical = {
+            "further reading", "glossary", "references", "bibliography",
+            "appendix", "index", "table of contents", "contents",
+            "alternative solution", "review questions", "exercises",
+            "practice problems", "summary", "preface", "acknowledgements",
+        }
+        if lower_full in non_technical:
             return False
         return True
 

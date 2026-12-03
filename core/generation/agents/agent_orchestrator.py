@@ -126,7 +126,11 @@ class AgentOrchestrator:
                     if f.slot_id not in context.unresolved_slots:
                         context.unresolved_slots.append(f.slot_id)
                 context.telemetry["writing_failures"] = [
-                    {"slot_id": f.slot_id, "failure_code": f.failure_code}
+                    {
+                        "slot_id": f.slot_id,
+                        "failure_code": f.failure_code,
+                        "failure_detail": getattr(f, "failure_detail", None),
+                    }
                     for f in writing_output.failures
                 ]
 

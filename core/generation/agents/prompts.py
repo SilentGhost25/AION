@@ -672,6 +672,7 @@ def build_subpart_task_section(
         f"Target completion time: ~{minutes} minutes.",
         f"Provide a complete solution and a marking scheme totaling exactly {sp_plan.marks} marks.",
         "INDEPENDENCE: This sub-question must be completely self-contained and independently answerable. Do not reference other sub-parts.",
+        "NO SOURCE CITATIONS: NEVER cite textbook figure, table, chapter, section, unit, or module numbers (e.g., 'Figure 3.31', 'Table 2.1', 'Section 4').",
     ]
 
     lvl_upper = (sp_plan.bloom or "").strip().upper()
@@ -688,8 +689,8 @@ def build_subpart_task_section(
         )
     elif lvl_upper == "L5":
         lines.append(
-            "COGNITIVE DEPTH (L5 - Evaluate): Judge suitability, effectiveness, or merits/limitations "
-            "against explicit evaluation criteria, operational requirements, or engineering trade-offs, and justify the conclusion."
+            "COGNITIVE DEPTH (L5 - Evaluate): Judge suitability, effectiveness, or merits and limitations "
+            "against explicit evaluation criteria, operational requirements, or trade-offs (include phrases like 'using criteria such as ...' or 'against ... requirements'); use ONE singular verb (do NOT combine 'evaluate' with 'justify')."
         )
     elif lvl_upper == "L6":
         lines.append(
