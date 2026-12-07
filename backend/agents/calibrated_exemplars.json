@@ -1,0 +1,140 @@
+{
+  "L1": [
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 4,
+      "word_count": 63,
+      "text": "State Kepler’s First Law of planetary motion as applied to an artificial satellite orbiting Earth. Your answer must identify the shape of the orbit, the location of Earth’s centre relative to that orbit, and define the semi-major axis and eccentricity as the two parameters that characterize the ellipse, including the physical meaning of eccentricity in terms of the centre-to-focus distance and semi-major axis."
+    },
+    {
+      "course": "BAD602",
+      "subject": "Training Supervised Deep Learning Networks",
+      "marks": 6,
+      "word_count": 48,
+      "text": "Define the essential elements and operational significance of gradient‑descent optimisation when training a convolutional neural network (CNN). In your answer, state the role of the loss function, describe how the learning rate and weight‑update rule influence parameter search, and explain the criteria used to assess convergence during back‑propagation."
+    },
+    {
+      "course": "BAD601",
+      "subject": "Deep Learning and Reinforcement Learning",
+      "marks": 6,
+      "word_count": 41,
+      "text": "Define supervised learning, stating its fundamental principle, the form of training data (input‑label tuples), the typical objective of empirical risk minimisation, the key parameters (hypothesis hθ, loss L, regularisation λ), and the operational significance of generalising to unseen inputs in practice."
+    }
+  ],
+  "L2": [
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 6,
+      "word_count": 44,
+      "text": "Explain how Kepler’s second law, which states that the line joining a satellite to Earth’s centre sweeps out equal areas in equal times, arises from the conservation of angular momentum, and discuss its significance for the satellite’s orbital speed variation along an elliptical path."
+    },
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 4,
+      "word_count": 59,
+      "text": "Explain how Kepler’s third law determines the orbital period of a satellite in an elliptical orbit. In your answer, derive the relationship T² ∝ a³ by equating gravitational force to the required centripetal force for a circular orbit and then generalising to the semi‑major axis a, and discuss why the semi‑major axis is the key parameter for mission design."
+    },
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 5,
+      "word_count": 47,
+      "text": "Explain why, when the semi-major axis of an Earth-centred elliptical orbit is 25 000 km, a perigee distance of 8 000 km is impossible, and discuss the resulting eccentricity, the calculated apogee distance, and the physical significance of these parameters for satellite mission design and ground-track coverage."
+    }
+  ],
+  "L3": [
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 5,
+      "word_count": 49,
+      "text": "Determine the eccentricity of an Earth‑centred elliptical orbit whose semi‑major axis is 25 000 km and whose perigee distance is specified as 8 000 km. Using the result, state the corresponding apogee distance and comment on whether a perigee of 8 000 km is physically possible for this orbit."
+    },
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 3,
+      "word_count": 48,
+      "text": "Determine the magnitude of the impulsive thrust and its direction relative to the instantaneous velocity required to circularize a satellite’s orbit at the perigee radius of 7000 km. The satellite’s current elliptical orbit has apogee 15000 km and perigee 7000 km. Use μ = 3.98 × 10^14 m^3/s^2."
+    },
+    {
+      "course": "BAD602",
+      "subject": "Training Supervised Deep Learning Networks",
+      "marks": 5,
+      "word_count": 66,
+      "text": "Determine the cross‑entropy loss for a single training example where the network outputs logits [2.0, 0.5, −1.0] for three classes. The true class label is class 1 (the first class). Assume natural logarithm is used in the loss definition. Using the standard cross‑entropy formula L = -∑_c y_c log(p_c), where y_c is the one‑hot ground‑truth vector and p_c are the softmax probabilities derived from the logits."
+    }
+  ],
+  "L4": [
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 7,
+      "word_count": 45,
+      "text": "Examine the relationship between the 14‑revolution ground‑track repeat and the 251‑revolution same‑point cycle for a Landsat‑type sun‑synchronous satellite, and calculate the satellite’s mean orbital period in minutes. Use the fact that the 251 revolutions correspond to an 18‑day orbital cycle (18 days = 18×24 h)."
+    },
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 3,
+      "word_count": 36,
+      "text": "Analyse the relationship between the required velocity thrust magnitude and its direction for circularizing an elliptical orbit at perigee, given apogee distance 15 000 km, perigee distance 7000 km, and μ = 39.8 × 10^13 m^3/s^2."
+    },
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 6,
+      "word_count": 65,
+      "text": "Analyse how the 28.5° inclination of the parking orbit, established after launch from Cape Canaveral, influences the Δv required to move the satellite from the parking orbit (≈300 km altitude) to the drift orbit at 36 000 km altitude. Assume circular orbits for both stages and use the standard vis‑viva equation. State the relationship qualitatively and indicate whether the Δv increases, decreases or remains unchanged."
+    }
+  ],
+  "L5": [
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 4,
+      "word_count": 49,
+      "text": "Assess the suitability of a 36 000 km circular drift orbit with an inclination of 28.5° for maintaining a geostationary‑type satellite’s north‑south position within ±0.5° over a 30‑day period, given perturbations from J2 (Earth’s oblateness) and solar radiation pressure. State the primary limitation that would require additional station‑keeping manoeuvres."
+    },
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 6,
+      "word_count": 46,
+      "text": "Evaluate the operational merits of performing the combined apogee circularization and inclination change from 28.5° to 0° in a single manoeuvre at apogee versus executing them as separate sequential manoeuvres for a geostationary transfer orbit with perigee altitude 300 km and apogee altitude 36 000 km."
+    },
+    {
+      "course": "BAD601",
+      "subject": "Deep Learning and Reinforcement Learning",
+      "marks": 10,
+      "word_count": 52,
+      "text": "Evaluate the trade‑off between computational efficiency and gradient variance when selecting a minibatch size for training a deep neural network on a dataset of 100 000 examples, assuming a fixed total number of parameter updates and a learning rate that must be scaled inversely with the square root of the batch size."
+    }
+  ],
+  "L6": [
+    {
+      "course": "BEC714A",
+      "subject": "Satellite Communication",
+      "marks": 10,
+      "word_count": 82,
+      "text": "Design a dual‑satellite formation‑flying system that maintains the inter‑satellite distance d within ±5 % of a nominal 200 km. Each satellite must stay on a circular orbit of radius r = 7 200 km with longitudinal separation ˇ ≤ 2°, using onboard thrusters limited to Δv_max = 0.15 km s⁻¹ and satisfying line‑of‑sight angle θ ≤ 30°. Derive the geometric expression for d in terms of r, ˇ, d_A and d_B and outline an algorithm to compute d that meets these constraints."
+    },
+    {
+      "course": "BAD602",
+      "subject": "Training Supervised Deep Learning Networks",
+      "marks": 10,
+      "word_count": 67,
+      "text": "Design a convolutional layer for the first stage of a LeNet-5-style network that produces six 28x28 feature maps from a 32x32 grayscale input using 5x5 kernels, stride 1, and zero padding such that the output spatial size is 28x28, while satisfying the constraints that the total number of trainable parameters does not exceed 1500 and the layer must be implementable on hardware with maximum kernel size 5x5."
+    },
+    {
+      "course": "BAD601",
+      "subject": "Deep Learning and Reinforcement Learning",
+      "marks": 10,
+      "word_count": 67,
+      "text": "Design a two-pass minibatch training procedure for a deep neural network that computes an unbiased estimate of generalization error on the first pass and a biased estimate on the second pass by reusing previously sampled values, satisfying the constraint that no new samples are drawn from the data generating distribution during the second pass and meeting the requirement that each minibatch remains statistically independent within a pass."
+    }
+  ]
+}

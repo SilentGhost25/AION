@@ -1,0 +1,17 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+pool_config.json
+frontend/.env
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend dependencies (dist/ is kept for standalone server deployment)
+frontend/node_modules/
+
+# Runtime workspace data & PDFs
+workspace/

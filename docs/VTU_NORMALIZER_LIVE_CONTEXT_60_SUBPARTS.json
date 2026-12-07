@@ -1,0 +1,4198 @@
+{
+  "phase": "Phase 8 \u2014 Live AgentContext Normalizer Validation (READ-ONLY)",
+  "generated_at": "2026-12-04T21:48:15.461089",
+  "enable_rewrite": false,
+  "always_semantic_assess": true,
+  "phase7_flagged_cross_provider_recheck": [
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_2_Q3(a)",
+      "question_text": "With reference to the given diagram, explain how the velocity of satellite A at points X and Y is determined using the vis-viva equation.",
+      "contracted_bloom": "L2",
+      "generation_context_status": "INSUFFICIENT_EVIDENCE (exported PDF lacks original SubPartPlan.evidence_texts and SubPart.solution)",
+      "nvidia_nim": {
+        "verified_bloom": "L2",
+        "difficulty": "D2",
+        "normalization_required": false,
+        "confidence": 0.85,
+        "issues": []
+      },
+      "groq": {
+        "verified_bloom": "L2",
+        "difficulty": "D2",
+        "normalization_required": false,
+        "confidence": 0.92,
+        "issues": []
+      },
+      "provider_disagreement": false,
+      "reliability_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_2_Q3(b)",
+      "question_text": "Explain how the velocity of a satellite at any point in an elliptical orbit is determined using the vis-viva equation.",
+      "contracted_bloom": "L2",
+      "generation_context_status": "INSUFFICIENT_EVIDENCE (exported PDF lacks original SubPartPlan.evidence_texts and SubPart.solution)",
+      "nvidia_nim": {
+        "verified_bloom": "L2",
+        "difficulty": "D2",
+        "normalization_required": false,
+        "confidence": 0.9,
+        "issues": []
+      },
+      "groq": {
+        "verified_bloom": "L2",
+        "difficulty": "D2",
+        "normalization_required": false,
+        "confidence": 0.92,
+        "issues": []
+      },
+      "provider_disagreement": false,
+      "reliability_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_5_Q10(a)",
+      "question_text": "Design a link-budget model for a geostationary satellite downlink that explicitly accounts for atmospheric attenuation during a solar eclipse, satisfying a minimum carrier-to-noise ratio of 12 dB at the Earth station receiver.",
+      "contracted_bloom": "L6",
+      "generation_context_status": "INSUFFICIENT_EVIDENCE (exported PDF lacks original SubPartPlan.evidence_texts and SubPart.solution)",
+      "nvidia_nim": {
+        "verified_bloom": "L6",
+        "difficulty": "D4",
+        "normalization_required": true,
+        "confidence": 0.85,
+        "issues": [
+          "Solar eclipse atmospheric attenuation is not a standard link-budget parameter",
+          "6 marks insufficient for complete model design with all constraints",
+          "No prescribed syllabus evidence provided to verify topic coverage"
+        ]
+      },
+      "groq": {
+        "verified_bloom": "L5",
+        "difficulty": "D4",
+        "normalization_required": true,
+        "confidence": 0.92,
+        "issues": []
+      },
+      "provider_disagreement": true,
+      "reliability_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_5_Q10(b)",
+      "question_text": "Formulate a closed-form expression for the slant range from an Earth station to a geostationary satellite using Earth radius, satellite orbital radius, and central angle, satisfying the spherical-Earth assumption and requiring no iterative solution.",
+      "contracted_bloom": "L6",
+      "generation_context_status": "INSUFFICIENT_EVIDENCE (exported PDF lacks original SubPartPlan.evidence_texts and SubPart.solution)",
+      "nvidia_nim": {
+        "verified_bloom": "L6",
+        "difficulty": "D2",
+        "normalization_required": false,
+        "confidence": 0.92,
+        "issues": []
+      },
+      "groq": {
+        "verified_bloom": "L6",
+        "difficulty": "D3",
+        "normalization_required": false,
+        "confidence": 0.93,
+        "issues": []
+      },
+      "provider_disagreement": true,
+      "reliability_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "paper": "BAD601",
+      "subpart_id": "module_5_Q10(a)",
+      "question_text": "Design a minibatch sizing policy for training a deep convolutional neural network on a dataset of 500,000 images, satisfying a GPU memory limit of 8 GB and achieving a convergence time of \u22645 epochs, while explicitly accounting for variance reduction, computational efficiency, and generalisation stability as driving factors of minibatch size.",
+      "contracted_bloom": "L6",
+      "generation_context_status": "INSUFFICIENT_EVIDENCE (exported PDF lacks original SubPartPlan.evidence_texts and SubPart.solution)",
+      "nvidia_nim": {
+        "verified_bloom": "L6",
+        "difficulty": "D4",
+        "normalization_required": false,
+        "confidence": 0.85,
+        "issues": [
+          "6 marks is insufficient for designing a complete minibatch sizing policy with multiple constraints and driving factors; requires synthesis, evaluation, and justification beyond typical short-answer depth"
+        ]
+      },
+      "groq": {
+        "verified_bloom": "L6",
+        "difficulty": "D4",
+        "normalization_required": false,
+        "confidence": 0.93,
+        "issues": []
+      },
+      "provider_disagreement": false,
+      "reliability_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "paper": "BAD601",
+      "subpart_id": "module_5_Q10(b)",
+      "question_text": "Design a minibatch stochastic gradient descent training procedure for a deep neural network with 10 million parameters on a fixed dataset of 500,000 examples, satisfying a GPU memory constraint of 16 examples per minibatch and meeting a requirement of exactly 50 complete passes over the dataset.",
+      "contracted_bloom": "L6",
+      "generation_context_status": "INSUFFICIENT_EVIDENCE (exported PDF lacks original SubPartPlan.evidence_texts and SubPart.solution)",
+      "nvidia_nim": {
+        "verified_bloom": "L6",
+        "difficulty": "D2",
+        "normalization_required": false,
+        "confidence": 0.85,
+        "issues": []
+      },
+      "groq": {
+        "verified_bloom": "L6",
+        "difficulty": "D3",
+        "normalization_required": false,
+        "confidence": 0.96,
+        "issues": []
+      },
+      "provider_disagreement": true,
+      "reliability_status": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "course_summaries": {
+    "BEC714A": {
+      "paper_status": "OK",
+      "planned_slots": 10,
+      "generated_questions": 10,
+      "writing_failures": [],
+      "qa_blocked_reasons": [],
+      "normalization_telemetry": {
+        "mode": "shadow",
+        "assessed": 10,
+        "by_status": {
+          "ACCEPT_UNCHANGED": 9,
+          "NORMALIZATION_REQUIRED": 1
+        },
+        "by_original_difficulty": {
+          "D1": 1,
+          "D2": 6,
+          "D3": 3
+        },
+        "llm_calls": 20,
+        "elapsed_seconds": 33.489
+      },
+      "generation_llm_calls": 25,
+      "normalizer_llm_calls": 20
+    },
+    "BAD402": {
+      "paper_status": "OK",
+      "planned_slots": 10,
+      "generated_questions": 10,
+      "writing_failures": [],
+      "qa_blocked_reasons": [],
+      "normalization_telemetry": {
+        "mode": "shadow",
+        "assessed": 10,
+        "by_status": {
+          "ACCEPT_UNCHANGED": 10
+        },
+        "by_original_difficulty": {
+          "D1": 1,
+          "D2": 6,
+          "D3": 3
+        },
+        "llm_calls": 20,
+        "elapsed_seconds": 28.463
+      },
+      "generation_llm_calls": 26,
+      "normalizer_llm_calls": 20
+    },
+    "BAD601": {
+      "paper_status": "OK",
+      "planned_slots": 10,
+      "generated_questions": 10,
+      "writing_failures": [],
+      "qa_blocked_reasons": [],
+      "normalization_telemetry": {
+        "mode": "shadow",
+        "assessed": 10,
+        "by_status": {
+          "ACCEPT_UNCHANGED": 9,
+          "NORMALIZATION_REQUIRED": 1
+        },
+        "by_original_difficulty": {
+          "D1": 2,
+          "D2": 5,
+          "D3": 2,
+          "D4": 1
+        },
+        "llm_calls": 20,
+        "elapsed_seconds": 29.217
+      },
+      "generation_llm_calls": 31,
+      "normalizer_llm_calls": 20
+    }
+  },
+  "live_questions": [
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q1",
+      "module_idx": 1,
+      "marks": 10,
+      "co": "CO1",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q2",
+      "module_idx": 1,
+      "marks": 10,
+      "co": "CO1",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "confidence": 0.94,
+      "status": "NORMALIZATION_REQUIRED",
+      "normalization_required": true,
+      "issues": [
+        "Model solution appears truncated/incomplete"
+      ]
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q3",
+      "module_idx": 2,
+      "marks": 10,
+      "co": "CO2",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "confidence": 0.94,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q4",
+      "module_idx": 2,
+      "marks": 10,
+      "co": "CO2",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "confidence": 0.97,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q5",
+      "module_idx": 3,
+      "marks": 10,
+      "co": "CO3",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "confidence": 0.94,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q6",
+      "module_idx": 3,
+      "marks": 10,
+      "co": "CO3",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q7",
+      "module_idx": 4,
+      "marks": 10,
+      "co": "CO4",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "confidence": 0.91,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q8",
+      "module_idx": 4,
+      "marks": 10,
+      "co": "CO4",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "confidence": 0.94,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "model solution text appears truncated"
+      ]
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q9",
+      "module_idx": 5,
+      "marks": 10,
+      "co": "CO5",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "confidence": 0.94,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q10",
+      "module_idx": 5,
+      "marks": 10,
+      "co": "CO5",
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D3",
+      "confidence": 0.93,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q1",
+      "module_idx": 1,
+      "marks": 10,
+      "co": "CO1",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q2",
+      "module_idx": 1,
+      "marks": 10,
+      "co": "CO1",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q3",
+      "module_idx": 2,
+      "marks": 10,
+      "co": "CO2",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q4",
+      "module_idx": 2,
+      "marks": 10,
+      "co": "CO2",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D3",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q5",
+      "module_idx": 3,
+      "marks": 10,
+      "co": "CO3",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "confidence": 0.9,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q6",
+      "module_idx": 3,
+      "marks": 10,
+      "co": "CO3",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "confidence": 0.93,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q7",
+      "module_idx": 4,
+      "marks": 10,
+      "co": "CO4",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "confidence": 0.94,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q8",
+      "module_idx": 4,
+      "marks": 10,
+      "co": "CO4",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "confidence": 0.92,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q9",
+      "module_idx": 5,
+      "marks": 10,
+      "co": "CO5",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q10",
+      "module_idx": 5,
+      "marks": 10,
+      "co": "CO5",
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D3",
+      "confidence": 0.91,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q1",
+      "module_idx": 1,
+      "marks": 10,
+      "co": "CO1",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q2",
+      "module_idx": 1,
+      "marks": 10,
+      "co": "CO1",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q3",
+      "module_idx": 2,
+      "marks": 10,
+      "co": "CO2",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "confidence": 0.92,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q4",
+      "module_idx": 2,
+      "marks": 10,
+      "co": "CO2",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "confidence": 0.97,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q5",
+      "module_idx": 3,
+      "marks": 10,
+      "co": "CO3",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D1",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q6",
+      "module_idx": 3,
+      "marks": 10,
+      "co": "CO3",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D3",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q7",
+      "module_idx": 4,
+      "marks": 10,
+      "co": "CO4",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "confidence": 0.92,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q8",
+      "module_idx": 4,
+      "marks": 10,
+      "co": "CO4",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q9",
+      "module_idx": 5,
+      "marks": 10,
+      "co": "CO5",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "confidence": 0.92,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q10",
+      "module_idx": 5,
+      "marks": 10,
+      "co": "CO5",
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D4",
+      "confidence": 0.93,
+      "status": "NORMALIZATION_REQUIRED",
+      "normalization_required": true,
+      "issues": []
+    }
+  ],
+  "live_subparts": [
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(a)",
+      "label": "a",
+      "module_idx": 1,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "With reference to the given diagram, state the difference between an orbit and a trajectory.",
+      "has_model_solution": true,
+      "solution_preview": "A trajectory is the path traced by any moving body, whereas an orbit is a trajectory that is periodically repeated. For example, the path of an artificial satellite around Earth is",
+      "figure_ref": "fig_1",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "The study of orbits and trajectories of satellites and satellite launch vehicles is the most funda-\nmental topic of the subject of satellite technology and perhaps also the most important one. It\nis i"
+        },
+        {
+          "block_id": "tb_154",
+          "page": 13,
+          "role": "BODY",
+          "text_preview": "Acquisition of the correct angle of right ascension of the ascending node (\u0005) is important\nto ensure that the satellite orbits in the given plane. This can be achieved by choosing an\nappropriate injec"
+        },
+        {
+          "block_id": "tb_5",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "While a trajectory is a path traced by a moving body, an orbit is a trajectory that is periodically\nrepeated. While the path followed by the motion of an arti\ufb01cial satellite around Earth is an\norbit, "
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0001-847a68e6",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(b)",
+      "label": "b",
+      "module_idx": 1,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "State Kepler\u2019s third law of planetary motion for a satellite orbiting Earth.",
+      "has_model_solution": true,
+      "solution_preview": "The square of the orbital period of a satellite is directly proportional to the cube of the semi-major axis of its orbit, i.e., T\u00b2 \u221d a\u00b3 or T\u00b2/a\u00b3 = constant.",
+      "figure_ref": null,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_36",
+          "page": 4,
+          "role": "BODY",
+          "text_preview": "where\nm1 = mass of Earth\nm2 = mass of the satellite\n\u03bc = Gm1 = 3.986 013 \u00d7 105 km3/s2 = 3.986 013 \u00d7 1014 N m2/kg"
+        },
+        {
+          "block_id": "tb_47",
+          "page": 5,
+          "role": "BODY",
+          "text_preview": "where\na = semi-major axis of the elliptical orbit"
+        },
+        {
+          "block_id": "tb_58",
+          "page": 6,
+          "role": "BODY",
+          "text_preview": "case of an elliptical orbit where the foci merge together to give a single central point and the\neccentricity becomes zero. Other important parameters of an elliptical satellite orbit include\nits apog"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.98,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0002-fcae2fb0",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(a)",
+      "label": "a",
+      "module_idx": 1,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "Explain how the orbital period of a satellite in an elliptical orbit is determined using Kepler\u2019s third law and the semi\u2011major axis.",
+      "has_model_solution": true,
+      "solution_preview": "Kepler\u2019s third law states that the square of the orbital period T of a satellite is proportional to the cube of the semi\u2011major axis a of its elliptical orbit: \n\\[ T^{2}=\\frac{4\\pi^",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_37",
+          "page": 4,
+          "role": "BODY",
+          "text_preview": "The orbital period in such a case can be computed from"
+        },
+        {
+          "block_id": "tb_48",
+          "page": 5,
+          "role": "BODY",
+          "text_preview": "The orbital period in the case of an elliptical orbit is given by"
+        },
+        {
+          "block_id": "tb_93",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "According to the Kepler\u2019s third law, also known as the law of periods, the square of the time\nperiod of any satellite is proportional to the cube of the semi-major axis of its elliptical orbit.\nThe ex"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0003-6b827411",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(b)",
+      "label": "b",
+      "module_idx": 1,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Illustrate the derivation of the orbital period expression for a satellite in an elliptical orbit in terms of the semi\u2011major axis, starting from the equality of gravitational and centripetal forces.",
+      "has_model_solution": true,
+      "solution_preview": "For a satellite of mass\u202fm at distance\u202fa (the semi\u2011major axis) from Earth, the gravitational force is (F_g=\\frac{GMm}{a^{2}}=\\frac{\\mu m}{a^{2}}) where \\(\\mu=GM\\). The required cent",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "MISMATCH(L3!=contracted:L2)",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_48",
+          "page": 5,
+          "role": "BODY",
+          "text_preview": "The orbital period in the case of an elliptical orbit is given by"
+        },
+        {
+          "block_id": "tb_41",
+          "page": 5,
+          "role": "BODY",
+          "text_preview": "In the case of an elliptical orbit, the forces governing the motion of the satellite are the same.\nThe velocity at any point on an elliptical orbit at a distance d from the centre of the Earth is\ngive"
+        },
+        {
+          "block_id": "tb_93",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "According to the Kepler\u2019s third law, also known as the law of periods, the square of the time\nperiod of any satellite is proportional to the cube of the semi-major axis of its elliptical orbit.\nThe ex"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": true,
+      "decision": "NORMALIZATION_REQUIRED",
+      "issues": [
+        "Model solution appears truncated/incomplete"
+      ],
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0004-bad6206f",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(a)",
+      "label": "a",
+      "module_idx": 2,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "With reference to the given diagram, explain how the velocity of Satellite-A at point X is determined using the vis-viva equation for an elliptical orbit.",
+      "has_model_solution": true,
+      "solution_preview": "The vis-viva equation gives the satellite speed at any point in an elliptical orbit as v = sqrt(\u03bc(2/r \u2212 1/a)), where \u03bc is Earth\u2019s gravitational parameter, r is the geocentric dista",
+      "figure_ref": "fig_23",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_227",
+          "page": 18,
+          "role": "BODY",
+          "text_preview": "The velocity of the satellite at any point in an elliptical orbit is given by"
+        },
+        {
+          "block_id": "tb_361",
+          "page": 25,
+          "role": "BODY",
+          "text_preview": "The horizontal velocity with which a satellite is injected into space by the launch vehicle\nwith the intention of imparting a speci\ufb01c trajectory to the satellite has a direct bearing on the\nsatellite "
+        },
+        {
+          "block_id": "tb_283",
+          "page": 20,
+          "role": "BODY",
+          "text_preview": "Please note: In Problems 2.6, 2.7 and 2.8, three different cases of satellites moving in\ncircular and elliptical orbits have been considered. Note that the velocity of the satellite at\na point in the "
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0005-7faaf23b",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(b)",
+      "label": "b",
+      "module_idx": 2,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Explain how the apogee and perigee distances of a satellite in an elliptical orbit are determined from the semi-major axis and eccentricity.",
+      "has_model_solution": true,
+      "solution_preview": "For an elliptical orbit, the apogee distance is given by r_a = a(1 + e) and the perigee distance by r_p = a(1 \u2212 e), where a is the semi-major axis and e is the eccentricity. Substi",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_318",
+          "page": 22,
+          "role": "BODY",
+          "text_preview": "Solving this quadratic equation gives two solutions:"
+        },
+        {
+          "block_id": "tb_328",
+          "page": 22,
+          "role": "BODY",
+          "text_preview": "This gives\nApogee distance = a(1 + e) = 25 000 \u00d7 1.68 = 42000 km\nand Perigee distance = a(1 \u2212e) = 25 000 \u00d7 0.32 = 8000 km\nTherefore, from both the methods,\nApogee distance = 42 000 km and Perigee dist"
+        },
+        {
+          "block_id": "tb_312",
+          "page": 22,
+          "role": "BODY",
+          "text_preview": "Now (ra + rp)/2 = 25 000, which gives ra + rp = 50 000"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0006-ae4b8895",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(a)",
+      "label": "a",
+      "module_idx": 2,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "Calculate the altitude above Earth\u2019s surface of satellite\u202f2, given that satellite\u202f1 is in a circular orbit 500\u202fkm above the surface, the Earth\u2019s radius is 6378\u202fkm, the gravitational parameter \u03bc=3.986\u00d710\u2075\u202fkm\u00b3\u202fs\u207b\u00b2, and the orbital period of satellite\u202f2 is 1.54\u202ftimes that of satellite\u202f1.",
+      "has_model_solution": true,
+      "solution_preview": "1. Radius of satellite\u202f1:\u202fr\u2081=R_E+ h\u2081 = 6378\u202fkm + 500\u202fkm = 6878\u202fkm.\n2. Orbital period of satellite\u202f1 (circular orbit):\n   \\[T\u2081 = 2\u03c0\\sqrt{\\frac{r\u2081\u00b3}{\u03bc}}\\]\n   r\u2081\u00b3 = 6\u202f878\u00b3\u202fkm\u00b3 \u2248 3.254",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_304",
+          "page": 21,
+          "role": "BODY",
+          "text_preview": "The orbital period of satellite 2 is 1.54 times that of satellite 1."
+        },
+        {
+          "block_id": "tb_374",
+          "page": 25,
+          "role": "BODY",
+          "text_preview": "Thus, irrespective of the distance r of the satellite from the centre of the Earth, if the injection\nvelocity is equal to the \ufb01rst cosmic velocity, also sometimes called the \ufb01rst orbital velocity,\nthe"
+        },
+        {
+          "block_id": "tb_504",
+          "page": 36,
+          "role": "BODY",
+          "text_preview": "1. It must have a constant latitude, which is possible only at 0\u25e6latitude.\n2. The orbit inclination should be zero.\n3. It should have a constant longitude and thus have a uniform angular velocity, whi"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0007-df986179",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(b)",
+      "label": "b",
+      "module_idx": 2,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Calculate the apogee and perigee distances of a satellite whose elliptical orbit has a semi\u2011major axis a = 25\u202f000\u202fkm and eccentricity e = 0.68.",
+      "has_model_solution": true,
+      "solution_preview": "The apogee distance (ra) and perigee distance (rp) are obtained from:\nra = a(1+e)\nrp = a(1\u2212e)\nSubstituting the given values:\nra = 25\u202f000\u202fkm \u00d7 (1+0.68) = 25\u202f000\u202fkm \u00d7 1.68 = 42\u202f000\u202fk",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_314",
+          "page": 22,
+          "role": "BODY",
+          "text_preview": "Substituting the value of rp from these equations gives"
+        },
+        {
+          "block_id": "tb_328",
+          "page": 22,
+          "role": "BODY",
+          "text_preview": "This gives\nApogee distance = a(1 + e) = 25 000 \u00d7 1.68 = 42000 km\nand Perigee distance = a(1 \u2212e) = 25 000 \u00d7 0.32 = 8000 km\nTherefore, from both the methods,\nApogee distance = 42 000 km and Perigee dist"
+        },
+        {
+          "block_id": "tb_497",
+          "page": 34,
+          "role": "BODY",
+          "text_preview": "Again depending upon the intended mission, satellites may be placed in orbits at varying\ndistances from the surface of the Earth. Depending upon the distance, these are classi\ufb01ed as\nlow Earth orbits ("
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.99,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0008-081ebae7",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(a)",
+      "label": "a",
+      "module_idx": 3,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "With reference to the given diagram, calculate the orbital period of a sun-synchronous satellite in a circular orbit at an altitude of 700 km above Earth's surface, given Earth's radius R_E = 6378 km and Earth's gravitational parameter \u03bc = 3.986 \u00d7 10^14 m^3/s^2.",
+      "has_model_solution": true,
+      "solution_preview": "Convert altitude to meters: h = 700 km = 700,000 m. Orbital radius r = R_E + h = 6,378,000 m + 700,000 m = 7,078,000 m. Apply Kepler's third law: T = 2\u03c0 \u221a(r\u00b3/\u03bc) = 2\u03c0 \u221a((7.078 \u00d7 10^",
+      "figure_ref": "fig_42",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_524",
+          "page": 39,
+          "role": "BODY",
+          "text_preview": "Solution: The orbital period of a satellite in elliptical orbit is given by"
+        },
+        {
+          "block_id": "tb_520",
+          "page": 39,
+          "role": "BODY",
+          "text_preview": "Solution:\nThe orbital period of a satellite in circular orbit is given by T = 2\u0003r 3/2/\u221a\u0002\nOrbital period of a geostationary satellite is equal to 23 hours, 56 minutes, which is equal\nto 86 160 seconds."
+        },
+        {
+          "block_id": "tb_551",
+          "page": 43,
+          "role": "BODY",
+          "text_preview": "In order to ensure that the satellite acquires the desired orbit, i.e. the orbit with desired values\nof orbital elements/parameters such as orbital plane, apogee and perigee distances, etc., it is\nimp"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0009-eb4962b7",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(b)",
+      "label": "b",
+      "module_idx": 3,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Calculate the tracking interval between successive ground tracks of a sun-synchronous satellite at an altitude of 800 km, given Earth's equatorial radius is 6378 km, Earth's rotational angular velocity is 7.292 \u00d7 10\u207b\u2075 rad/s, and the satellite's orbital period is 100.7 minutes.",
+      "has_model_solution": true,
+      "solution_preview": "Convert orbital period to seconds: T = 100.7 min \u00d7 60 = 6,042 s. Earth's rotational period T_E = 2\u03c0 / \u03c9_E = 2\u03c0 / (7.292 \u00d7 10\u207b\u2075 rad/s) \u2248 86,164 s. Tracking interval \u0394t = T_E \u00d7 T / (",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_569",
+          "page": 45,
+          "role": "BODY",
+          "text_preview": "Thus it can be concluded that the satellite will tend to orbit in a plane which will be inclined\nto the equatorial plane at an angle equal to or greater than the latitude of the injection point.\nThis "
+        },
+        {
+          "block_id": "tb_515",
+          "page": 38,
+          "role": "BODY",
+          "text_preview": "Figure 2.42\nEarth coverage of sun-synchronous satellites"
+        },
+        {
+          "block_id": "tb_516",
+          "page": 38,
+          "role": "BODY",
+          "text_preview": "shifted westwards and the process of shift continues with successive revolutions, as shown\nin Figure 2.42. Depending upon the orbital parameters and speed of rotation of Earth, after\nmaking a certain "
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0010-2c2ffebf",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(a)",
+      "label": "a",
+      "module_idx": 3,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "Compare the use of classical Keplerian orbital elements with Cartesian state vectors for completely specifying a satellite\u2019s orbit, highlighting the advantages and limitations of each approach in mission planning.",
+      "has_model_solution": true,
+      "solution_preview": "**Keplerian orbital elements**\n- Six parameters: semi\u2011major axis\u202fa, eccentricity\u202fe, inclination\u202fi, right\u2011ascension of the ascending node\u202f\u03a9, argument of perigee\u202f\u03c9, and true anomaly\u202f",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_553",
+          "page": 43,
+          "role": "BODY",
+          "text_preview": "The satellite orbit is completely de\ufb01ned or speci\ufb01ed by the following parameters:"
+        },
+        {
+          "block_id": "tb_551",
+          "page": 43,
+          "role": "BODY",
+          "text_preview": "In order to ensure that the satellite acquires the desired orbit, i.e. the orbit with desired values\nof orbital elements/parameters such as orbital plane, apogee and perigee distances, etc., it is\nimp"
+        },
+        {
+          "block_id": "tb_540",
+          "page": 41,
+          "role": "BODY",
+          "text_preview": "Injection velocity: This is the horizontal velocity with which a satellite is injected into space by the\nlaunch vehicle with the intention of imparting a speci\ufb01c trajectory to the satellite\nKepler\u2019s \ufb01"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0011-64d30821",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(b)",
+      "label": "b",
+      "module_idx": 3,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Analyse the structural relationship between the right ascension of the ascending node \u03a9 and the angles \u03b81 and \u03b82 used to determine it from the injection-point geometry at launch.",
+      "has_model_solution": true,
+      "solution_preview": "The right ascension of the ascending node \u03a9 is obtained as the difference between two geometric angles measured at the instant of launch: \u03b81, the angle between the vernal-equinox d",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_558",
+          "page": 44,
+          "role": "BODY",
+          "text_preview": "1. Right ascension of the ascending node.\nThe angle \u0002 de\ufb01ning the right ascension of the\nascending node is basically the difference between two angles, \u03b81 and \u03b82, where \u03b81 is the\nangle made by the lon"
+        },
+        {
+          "block_id": "tb_582",
+          "page": 46,
+          "role": "BODY",
+          "text_preview": "4. Shape of the elliptical orbit.\nThe shape of the orbit is de\ufb01ned by the orbit eccentricity e,\nthe semi-major axis a, the apogee distance ra and the perigee distance rp. The elliptical orbit\ncan be c"
+        },
+        {
+          "block_id": "tb_625",
+          "page": 51,
+          "role": "BODY",
+          "text_preview": "In the case of a circular orbit, ra = rp and e = 0. In order to affect an intentional change\n(\b\u03c9), a thrust \bv is applied at a point in the orbit where the line joining this point and the\ncentre of th"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0012-d7cb852b",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(a)",
+      "label": "a",
+      "module_idx": 4,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "With reference to the given diagram, analyse the structural relationship between the original apogee and lowered apogee in terms of the semi-major axis change \u0394ra = 8000 km and the perigee distance rp, and determine how the thrust direction at perigee affects the specific orbital energy and angular momentum of the satellite.",
+      "has_model_solution": true,
+      "solution_preview": "The original apogee distance is ra1 and the lowered apogee distance is ra2 = ra1 \u2212 \u0394ra = ra1 \u2212 8000 km. The semi-major axis changes from a1 = (rp + ra1)/2 to a2 = (rp + ra2)/2 = a1",
+      "figure_ref": "fig_59",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_723",
+          "page": 57,
+          "role": "BODY",
+          "text_preview": "Required change in perigee distance = 1000 km\nAlso velocity at the perigee point can be computed from:\nVp = \u221a[{2\u0003/(Perigee distance)} \u2212{2\u0003/(Perigee distance + Apogee distance)}]\n= \u221a[{2\u0003/(7 000 000)} \u2212"
+        },
+        {
+          "block_id": "tb_717",
+          "page": 57,
+          "role": "HEADING",
+          "text_preview": "8805 \u00d7 (15 000 000 + 7 000 000)2 = 747.1 m/s"
+        },
+        {
+          "block_id": "tb_718",
+          "page": 57,
+          "role": "BODY",
+          "text_preview": "The thrust will be applied at the perigee point and in the direction opposite to the motion\nof the satellite, as illustrated in Figure 3.16."
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0013-88beb2d2",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(b)",
+      "label": "b",
+      "module_idx": 4,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "compare the two thrust\u2011application strategies for raising a satellite from a 500\u202fkm circular orbit to an 800\u202fkm circular orbit, focusing on the required \u0394V and the practical implications of a single impulsive burn versus the two\u2011impulse Hohmann transfer.",
+      "has_model_solution": true,
+      "solution_preview": "First compute the orbital radii (in metres):\n\\(r_{1}=R_{E}+500\\,\\text{km}=6.378\\times10^{6}+5.0\\times10^{5}=6.878\\times10^{6}\\,\\text{m}\\)\n\\(r_{2}=R_{E}+800\\,\\text{km}=6.378\\times10",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_770",
+          "page": 59,
+          "role": "BODY",
+          "text_preview": "Figure 3.17 shows the point and direction of application of the two thrusts."
+        },
+        {
+          "block_id": "tb_718",
+          "page": 57,
+          "role": "BODY",
+          "text_preview": "The thrust will be applied at the perigee point and in the direction opposite to the motion\nof the satellite, as illustrated in Figure 3.16."
+        },
+        {
+          "block_id": "tb_725",
+          "page": 58,
+          "role": "BODY",
+          "text_preview": "Problem 3.6\nA certain satellite is moving in a circular orbit with an altitude of 500 km. The orbit altitude is\nintended to be increased to 800 km. Suggest a suitable manoeuvre to do this and calculat"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0014-42a3d108",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(a)",
+      "label": "a",
+      "module_idx": 4,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of launching geostationary satellites from Kourou in French Guiana compared with other major launch sites, considering Earth\u2019s rotational velocity advantage, launch azimuth constraints, and inclination-change requirements for geostationary transfer orbit insertion.",
+      "has_model_solution": true,
+      "solution_preview": "Kourou lies at approximately 5\u00b0 N latitude, close to the equator, so the Earth\u2019s rotational velocity contributes about 460 m/s eastward to the launch vehicle, reducing required pro",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_781",
+          "page": 61,
+          "role": "BODY",
+          "text_preview": "In the following paragraphs, we will discuss some typical launch sequences observed\nin the case of various launch vehicles used to deploy geostationary satellites from some\nof the prominent launch sit"
+        },
+        {
+          "block_id": "tb_783",
+          "page": 61,
+          "role": "BODY",
+          "text_preview": "A typical Ariane launch of a geostationary satellite from Kourou in French Guiana will be\nillustrated. Different steps involved in the entire process are:"
+        },
+        {
+          "block_id": "tb_785",
+          "page": 61,
+          "role": "BODY",
+          "text_preview": "Figure 3.20\nTypical launch of a geostationary satellite from Kourou"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0015-18ca3cfb",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(b)",
+      "label": "b",
+      "module_idx": 4,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of launching geostationary satellites from Cape Canaveral against the operational requirement of minimizing inclination-change \u0394V.",
+      "has_model_solution": true,
+      "solution_preview": "Cape Canaveral lies at approximately 28.5\u00b0 N latitude, so a direct launch into a geostationary equatorial orbit (0\u00b0 inclination) requires a plane-change maneuver. The inclination-c",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_781",
+          "page": 61,
+          "role": "BODY",
+          "text_preview": "In the following paragraphs, we will discuss some typical launch sequences observed\nin the case of various launch vehicles used to deploy geostationary satellites from some\nof the prominent launch sit"
+        },
+        {
+          "block_id": "tb_789",
+          "page": 62,
+          "role": "BODY",
+          "text_preview": "Different steps involved in the process of the launch of a geostationary satellite from Cape\nCanaveral are:"
+        },
+        {
+          "block_id": "tb_803",
+          "page": 62,
+          "role": "BODY",
+          "text_preview": "Figure 3.21\nTypical launch of a geostationary satellite from Cape Canaveral"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "model solution text appears truncated"
+      ],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0016-1f46fb30",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(a)",
+      "label": "a",
+      "module_idx": 5,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "With reference to the given diagram, evaluate the suitability of a geostationary satellite link for an Earth station located in the southern hemisphere against the operational requirement of maintaining a minimum elevation angle of 10\u00b0 for reliable communication.",
+      "has_model_solution": true,
+      "solution_preview": "For an Earth station in the southern hemisphere, the geostationary satellite appears toward the northern sky, so the antenna azimuth is measured from north toward the east or west ",
+      "figure_ref": "fig_78",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_913",
+          "page": 77,
+          "role": "BODY",
+          "text_preview": "Earth station in the southern hemisphere:"
+        },
+        {
+          "block_id": "tb_981",
+          "page": 82,
+          "role": "BODY",
+          "text_preview": "Solution: Since the Earth station is in the northern hemisphere and is located towards\neast of the satellite, the azimuth angle A is given by (180\u25e6+ A\u2032), where A\u2032 can be computed"
+        },
+        {
+          "block_id": "tb_904",
+          "page": 75,
+          "role": "BODY",
+          "text_preview": "The look angles of a satellite refer to the coordinates to which an Earth station must be\npointed in order to communicate with the satellite and are expressed in terms of azimuth and\nelevation angles."
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0017-d796d167",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(b)",
+      "label": "b",
+      "module_idx": 5,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Evaluate the method for computing A\u2032 from the Earth\u2011station elevation angle E and satellite range versus the method using the line\u2011of\u2011sight distance formula, against the criteria of (i) required input parameters, (ii) computational complexity, and (iii) accuracy for elevation angles >10\u00b0.",
+      "has_model_solution": true,
+      "solution_preview": "The A\u2032 value can be obtained either by (a) using the elevation\u2011angle relation A\u2032=R\u00b7sin\u202fE where R is the slant range computed from the Earth\u2011station\u2011satellite geometry, or (b) by ap",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_922",
+          "page": 77,
+          "role": "BODY",
+          "text_preview": "The Earth station elevation angle E is the angle between the line of intersection of the local\nhorizontal plane and the plane passing through the Earth station, the satellite and the centre of\nthe Ear"
+        },
+        {
+          "block_id": "tb_946",
+          "page": 80,
+          "role": "BODY",
+          "text_preview": "Refer to Figure 3.42. The line-of-sight distance between two satellites placed in the same\ncircular orbit can be computed from triangle ABC formed by the points of location of two\nsatellites and the c"
+        },
+        {
+          "block_id": "tb_963",
+          "page": 81,
+          "role": "BODY",
+          "text_preview": "Solution:\nMaximum line-of-sight distance can be computed from"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0018-5c3a92cf",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(a)",
+      "label": "a",
+      "module_idx": 5,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "Design a satellite link geometry model to compute the Earth-station elevation angle E using the station latitude \u03b8l, satellite sub-point latitude \u03b8s, satellite longitude difference |\u03b8s \u2212 \u03b8L|, Earth radius R, and satellite altitude H, satisfying the constraint that the central angle \u03b3 = cos\u207b\u00b9(cos \u03b8l cos |\u03b8s \u2212 \u03b8L|) must remain within the visible horizon, and meeting the requirement that the derived expression reduces to E = tan\u207b\u00b9((cos \u03b3 \u2212 R/(R+H)) / sin \u03b3).",
+      "has_model_solution": true,
+      "solution_preview": "The elevation angle is obtained from the triangle formed by the Earth\u2019s centre, the Earth station, and the satellite. With \u03b3 = cos\u207b\u00b9(cos \u03b8l cos |\u03b8s \u2212 \u03b8L|), the slant range d satisf",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_923",
+          "page": 77,
+          "role": "BODY",
+          "text_preview": "E = tan\u22121\n\u0007\nr \u2212R cos \u03b8l cos |\u03b8s \u2212\u03b8L|\nR sin{cos\u22121(cos \u03b8l cos |\u03b8s \u2212\u03b8L|)}"
+        },
+        {
+          "block_id": "tb_936",
+          "page": 79,
+          "role": "BODY",
+          "text_preview": "R2 + (R + H)2 \u22122R(R + H) sin\n\u0007\nE + sin\u22121\n\f\u0002\nR\nR + H"
+        },
+        {
+          "block_id": "tb_959",
+          "page": 81,
+          "role": "BODY",
+          "text_preview": "Maximum line-of-sight distance = 2(R + H) sin\n\u0007\ncos\u22121\n\u0002\nR\nR + H"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0019-720a9588",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(b)",
+      "label": "b",
+      "module_idx": 5,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Design a closed-form expression for the slant range d from an Earth station to a geostationary satellite using only the Earth\u2019s radius R_E, the geostationary orbital radius r_s, and the Earth-station elevation angle E, satisfying the constraint that the expression must be valid for any E > 0\u00b0 without requiring the central angle or sub-satellite longitude as an input.",
+      "has_model_solution": true,
+      "solution_preview": "Apply the cosine rule to the triangle formed by the Earth\u2019s centre O, the Earth station S, and the satellite Sat: r_s^2 = R_E^2 + d^2 - 2 R_E d cos(90\u00b0 + E). Since cos(90\u00b0 + E) = -",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_1045",
+          "page": 84,
+          "role": "BODY",
+          "text_preview": "In the next step, the slant range of the two Earth stations will be determined. Refer to\nFigure 3.45. The slant range (dX) of the Earth station X can be computed from"
+        },
+        {
+          "block_id": "tb_1061",
+          "page": 85,
+          "role": "BODY",
+          "text_preview": "The Slant range dY for the Earth station Y can computed from"
+        },
+        {
+          "block_id": "tb_922",
+          "page": 77,
+          "role": "BODY",
+          "text_preview": "The Earth station elevation angle E is the angle between the line of intersection of the local\nhorizontal plane and the plane passing through the Earth station, the satellite and the centre of\nthe Ear"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.94,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0020-d876456a",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(a)",
+      "label": "a",
+      "module_idx": 1,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "With reference to the given diagram, list the four categories of views of artificial intelligence.",
+      "has_model_solution": true,
+      "solution_preview": "The four categories of views of artificial intelligence are: (1) Thinking humanly, (2) Thinking rationally, (3) Acting humanly, and (4) Acting rationally.",
+      "figure_ref": "fig_1",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_13",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "Figure 1.1 Some definitions of artificial intelligence, organized into four categories."
+        },
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "Module 1 \nIntroduction to Artificial Intelligence \n\u2022 \nHomo Sapiens : The name is Latin for \"wise man\u201c \n\u2022 \nPhilosophy of AI - \u201cCan a machine think and behave like humans do?\u201d \n\u2022 \nIn Simple Words - Arti"
+        },
+        {
+          "block_id": "tb_6",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "i. \nThinking humanly \nii. \nThinking rationally \niii. \nActing humanly \niv. \nActing rationally \nThinking Humanly \nThinking Rationally \n\u201cThe exciting new effort to make comput- ers \nthink . .. machines w"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.98,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0001-7ffbe2ea",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(b)",
+      "label": "b",
+      "module_idx": 1,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Define machine learning in the context of artificial intelligence.",
+      "has_model_solution": true,
+      "solution_preview": "Machine learning is a branch of artificial intelligence that enables computer systems to automatically learn and improve from experience without being explicitly programmed. It foc",
+      "figure_ref": null,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_8",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "\u201c[The automation of] activities that we \nassociate with human thinking, activities such \nas decision-making, \nproblem solv- ing, \nlearning .. .\u201d (Bellman, 1978)"
+        },
+        {
+          "block_id": "tb_20",
+          "page": 2,
+          "role": "BODY",
+          "text_preview": "\u2022 \nNatural Language Processing: To enable it to communicate successfully in English. \n\u2022 \nKnowledge representation: To store what it knows or hear. \n\u2022 \nAutomated reasoning: To use the stored informatio"
+        },
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "Module 1 \nIntroduction to Artificial Intelligence \n\u2022 \nHomo Sapiens : The name is Latin for \"wise man\u201c \n\u2022 \nPhilosophy of AI - \u201cCan a machine think and behave like humans do?\u201d \n\u2022 \nIn Simple Words - Arti"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0002-f37c7cae",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(a)",
+      "label": "a",
+      "module_idx": 1,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "Describe the capabilities a computer would need to possess in order to exhibit intelligent behaviour as envisaged in artificial intelligence.",
+      "has_model_solution": true,
+      "solution_preview": "A computer that can be regarded as intelligent should be able to: (i) perceive its environment through sensors and process raw data (perception); (ii) represent knowledge in suitab",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_19",
+          "page": 2,
+          "role": "BODY",
+          "text_preview": "The computer would need to posses the following capabilities:"
+        },
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "Module 1 \nIntroduction to Artificial Intelligence \n\u2022 \nHomo Sapiens : The name is Latin for \"wise man\u201c \n\u2022 \nPhilosophy of AI - \u201cCan a machine think and behave like humans do?\u201d \n\u2022 \nIn Simple Words - Arti"
+        },
+        {
+          "block_id": "tb_14",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "i. \nActing humanly: The Turing Test approach \n\uf0b7 Turing (1950) developed \"Computing machinery and intelligence\": \n\uf0b7 \"Can machines think?\" or \"Can machines behave intelligently?\" \n\uf0b7 Operational test for"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0003-32155de2",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(b)",
+      "label": "b",
+      "module_idx": 1,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Explain how introspection can be employed to model human mental faculties in artificial intelligence systems.",
+      "has_model_solution": true,
+      "solution_preview": "Introspection is the process of examining one\u2019s own thoughts and mental states. In AI, it can be used as a modelling technique by: (1) defining a formal representation of internal ",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_7",
+          "page": 1,
+          "role": "BODY",
+          "text_preview": "\u201cThe study of mental faculties through the \nuse of computational models.\u201d \n(Charniak and McDermott, 1985)"
+        },
+        {
+          "block_id": "tb_24",
+          "page": 2,
+          "role": "BODY",
+          "text_preview": "Trying to catch our own thoughts as they go \nii. Through psychological experiments"
+        },
+        {
+          "block_id": "tb_25",
+          "page": 2,
+          "role": "BODY",
+          "text_preview": "Observing a person in action \niii. Through brain imaging"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0004-a762a9d2",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(a)",
+      "label": "a",
+      "module_idx": 2,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "Describe the evolution of artificial intelligence from 1952 to 1979, highlighting the shift from early enthusiasm to knowledge-based systems.",
+      "has_model_solution": true,
+      "solution_preview": "From 1952 to 1969, AI was characterized by early enthusiasm and great expectations, with researchers optimistic about creating machines with human-like intelligence. From 1966 to 1",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_80",
+          "page": 6,
+          "role": "BODY",
+          "text_preview": "The period from 1952 to 1969 in the history of artificial intelligence (AI) was \ncharacterized by early enthusiasm and great expectations. Researchers during this time \nwere optimistic about the poten"
+        },
+        {
+          "block_id": "tb_82",
+          "page": 6,
+          "role": "BODY",
+          "text_preview": "The period from 1966 to 1973 in the history of artificial intelligence (AI) is often \nreferred to as \"A Dose of Reality.\" During this time, researchers faced challenges and \nsetbacks that led to a ree"
+        },
+        {
+          "block_id": "tb_84",
+          "page": 6,
+          "role": "BODY",
+          "text_preview": "The period from 1969 to 1979 in the history of artificial intelligence (AI) is \ncharacterized by a focus on knowledge-based systems, with researchers exploring the \nuse of symbolic representation of k"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0005-78a8bbdd",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(b)",
+      "label": "b",
+      "module_idx": 2,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Explain how expert systems commercialized artificial intelligence during the 1980s.",
+      "has_model_solution": true,
+      "solution_preview": "Expert systems encoded human expertise into rule-based knowledge bases and inference engines, enabling reliable decision support in narrow domains such as medical diagnosis (MYCIN)",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_85",
+          "page": 6,
+          "role": "HEADING",
+          "text_preview": "6. AI becomes an industry (1980\u2013present)"
+        },
+        {
+          "block_id": "tb_86",
+          "page": 6,
+          "role": "BODY",
+          "text_preview": "The period from 1980 to the present marks the evolution of artificial intelligence (AI) \ninto an industry, witnessing significant advancements, increased commercialization, \nand widespread application"
+        },
+        {
+          "block_id": "tb_63",
+          "page": 4,
+          "role": "BODY",
+          "text_preview": "\u2022 \nBehaviorism movement, led by John Watson(1878-1958). Behaviorists insisted on \nstudying only objective measures of the percepts(stimulus) given to an animal and its \nresulting actions(or response)."
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0006-fe9efd45",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(a)",
+      "label": "a",
+      "module_idx": 2,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "Calculate the minimum number of independent test runs required to demonstrate, with 95% confidence (\u03b1=0.05) and 80% power, that a new convolutional neural network achieves an average classification accuracy of 88% on CIFAR-10, which is at least 2% higher than the baseline model's average accuracy of 86%, assuming the standard deviation of accuracy across runs is \u03c3=1.5%.",
+      "has_model_solution": true,
+      "solution_preview": "Effect size d = \u0394/\u03c3 = 2/1.5 \u2248 1.333. For a one-sample z-test with \u03b1=0.05 (z_{1-\u03b1}=1.645) and power=0.80 (z_{1-\u03b2}=0.842): n = [(z_{1-\u03b1}+z_{1-\u03b2})\u00b7\u03c3/\u0394]^2 = [(1.645+0.842)\u00b71.5/2]^2 \u2248 4",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_88",
+          "page": 6,
+          "role": "HEADING",
+          "text_preview": "7. AI adopts the scientific method (1987\u2013present)"
+        },
+        {
+          "block_id": "tb_89",
+          "page": 6,
+          "role": "BODY",
+          "text_preview": "The period from 1987 to the present has seen the adoption of the scientific method in \nthe field of artificial intelligence (AI), reflecting a more rigorous and empirical \napproach to research. This s"
+        },
+        {
+          "block_id": "tb_86",
+          "page": 6,
+          "role": "BODY",
+          "text_preview": "The period from 1980 to the present marks the evolution of artificial intelligence (AI) \ninto an industry, witnessing significant advancements, increased commercialization, \nand widespread application"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0007-bb55974b",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(b)",
+      "label": "b",
+      "module_idx": 2,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Calculate the expected utility of each action for a rational delivery agent in a 4\u00d74 grid world at cell (2,2) using expected utility maximization. Each intended move succeeds with probability 0.8; with probability 0.2 the agent slips and remains in the current cell. Moving into cell (2,3) yields reward +10, moving into cell (3,2) yields reward \u22125, and all other moves yield 0. The discount factor is \u03b3=0.9, and the value of all adjacent cells is assumed to be zero for this single-step decision. Identify the action the rational agent should select.",
+      "has_model_solution": true,
+      "solution_preview": "EU(North) = 0.8\u00b7(0 + 0.9\u00b70) + 0.2\u00b7(0 + 0.9\u00b7V(2,2)) = 0.18\u00b7V(2,2). EU(South) = 0.8\u00b7(\u22125 + 0.9\u00b70) + 0.2\u00b7(0 + 0.9\u00b7V(2,2)) = \u22124 + 0.18\u00b7V(2,2). EU(East) = 0.8\u00b7(10 + 0.9\u00b70) + 0.2\u00b7(0 + 0.9",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_90",
+          "page": 6,
+          "role": "HEADING",
+          "text_preview": "8. The emergence of intelligent agents (1995\u2013present)"
+        },
+        {
+          "block_id": "tb_91",
+          "page": 6,
+          "role": "BODY",
+          "text_preview": "The period from 1995 to the present has been marked by the emergence and evolution \nof intelligent agents in the field of artificial intelligence (AI). Intelligent agents are \nautonomous entities that"
+        },
+        {
+          "block_id": "tb_85",
+          "page": 6,
+          "role": "HEADING",
+          "text_preview": "6. AI becomes an industry (1980\u2013present)"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0008-f4d5ba5c",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(a)",
+      "label": "a",
+      "module_idx": 3,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "With reference to the given diagram, construct the complete agent function table for a rational vacuum-cleaner agent operating in a two-room environment (Room A and Room B) where each room can be either Clean or Dirty, and the agent's current location is either A or B, given the performance measure of +1 for each Clean room at each time step and -1 for each movement action (Suck, Left, Right, NoOp), assuming the agent starts in Room A with both rooms Dirty and the percept sequence history includes [A, Dirty], [A, Clean], [B, Dirty].",
+      "has_model_solution": true,
+      "solution_preview": "The agent function table maps percept sequences to actions. Given the history [A, Dirty], [A, Clean], [B, Dirty]:\n\n| Percept Sequence | Action |\n|---|---|\n| [A, Dirty] | Suck |\n| [",
+      "figure_ref": "fig_2",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_119",
+          "page": 9,
+          "role": "BODY",
+          "text_preview": "Task environments, which are essentially the \u201cproblems\u201d to which rational agents are \nthe \u201csolutions.\u201d"
+        },
+        {
+          "block_id": "tb_100",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "An agent is anything that can be viewed as perceiving its environment through sensors \nand acting upon that environment through actuators. simple idea is illustrated in Figure \n2.1"
+        },
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Function \u2212 It is a map from the precept sequen"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0009-86c50e98",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(b)",
+      "label": "b",
+      "module_idx": 3,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Determine the expected performance measure of a simple reflex vacuum-cleaner agent operating in a two-room environment over a horizon of three time steps, assuming the agent starts in Room A. Each room is initially dirty with probability 0.6. The agent's sensor correctly detects dirt with probability 0.9, and the actuator moves the agent to the other room with probability 0.95. The performance measure awards +1 for each cleaned square and -0.5 for each movement action. The agent follows the rule: if the current square is dirty, clean it; otherwise move to the other square.",
+      "has_model_solution": true,
+      "solution_preview": "Let D be the event a room is dirty (P(D)=0.6) and C be clean (P(C)=0.4).\n\nTime Step 1 (Room A):\n- P(A dirty) = 0.6. Agent cleans A. Reward = +1. Cost = 0.\n- P(A clean) = 0.4. Agent",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_100",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "An agent is anything that can be viewed as perceiving its environment through sensors \nand acting upon that environment through actuators. simple idea is illustrated in Figure \n2.1"
+        },
+        {
+          "block_id": "tb_113",
+          "page": 9,
+          "role": "BODY",
+          "text_preview": "\u2022 \nThe performance measure that defines the criterion of success. \n\u2022 \nThe agent's prior knowledge of the environment. \n\u2022 \nThe actions that the agent can perform. \n\u2022 \nThe agent's percept sequence to da"
+        },
+        {
+          "block_id": "tb_114",
+          "page": 9,
+          "role": "BODY",
+          "text_preview": "Consider the simple vacuum-cleaner agent that cleans a square if it is dirty and moves to the \nother square if not; this is the agent function tabulated in Figure 2.3. Is this a rational agent? \nThat "
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0010-1e1755a9",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(a)",
+      "label": "a",
+      "module_idx": 3,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "Analyse the rationality of a simple reflex vacuum\u2011cleaner agent compared with a model\u2011based vacuum\u2011cleaner agent in a two\u2011room environment. Discuss how each agent\u2019s performance measure is affected by its use of percept history.",
+      "has_model_solution": true,
+      "solution_preview": "A simple reflex agent selects actions solely on the current percept (e.g., if the current square is dirty, Suck; otherwise move). It does not consider past percepts, so it may repe",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_100",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "An agent is anything that can be viewed as perceiving its environment through sensors \nand acting upon that environment through actuators. simple idea is illustrated in Figure \n2.1"
+        },
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Function \u2212 It is a map from the precept sequen"
+        },
+        {
+          "block_id": "tb_103",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "[A, Clean ] \nRight \n[A, Dirty] \nSuck \n[B, Clean ] \nLeft \n[B, Dirty] \nSuck \n[A, Clean ], [A, Clean] \nRight \n[A, Clean], [A, Dirty] \nSuck"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0011-20973d88",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(b)",
+      "label": "b",
+      "module_idx": 3,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Analyse the structural relationship between a rational agent and an omniscient agent with respect to the agent function, percept sequence, and performance measure.",
+      "has_model_solution": true,
+      "solution_preview": "A rational agent selects, for each percept sequence, the action expected to maximise its performance measure given the evidence provided by the percept sequence and its built-in kn",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_100",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "An agent is anything that can be viewed as perceiving its environment through sensors \nand acting upon that environment through actuators. simple idea is illustrated in Figure \n2.1"
+        },
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Function \u2212 It is a map from the precept sequen"
+        },
+        {
+          "block_id": "tb_103",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "[A, Clean ] \nRight \n[A, Dirty] \nSuck \n[B, Clean ] \nLeft \n[B, Dirty] \nSuck \n[A, Clean ], [A, Clean] \nRight \n[A, Clean], [A, Dirty] \nSuck"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0012-b4c38ac2",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(a)",
+      "label": "a",
+      "module_idx": 4,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "With reference to the given diagram, analyse the structural relationship between stochastic and deterministic task environments by comparing their next-state determination, observability, and agent count across the listed environments.",
+      "has_model_solution": true,
+      "solution_preview": "Deterministic environments: the next state is fully determined by the current state and the agent's action; observability may be full or partial; agent count may be single or multi",
+      "figure_ref": "fig_5",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_137",
+          "page": 11,
+          "role": "BODY",
+          "text_preview": "o A task environment is stochastic if uncertainty about outcomes is quantified in"
+        },
+        {
+          "block_id": "tb_139",
+          "page": 11,
+          "role": "BODY",
+          "text_preview": "possible outcomes, but no probabilities are attached to them. \nIn a multi-agent environment we ignore uncertainty that arises from the actions of other \nagents (Ex: chess is deterministic even though "
+        },
+        {
+          "block_id": "tb_135",
+          "page": 11,
+          "role": "BODY",
+          "text_preview": "\uf0b7 A task environment is deterministic iff its next state is completely determined by its"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0013-297a6e96",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(b)",
+      "label": "b",
+      "module_idx": 4,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Differentiate the behavior of a simple reflex agent and a model-based reflex agent in a deterministic two-room environment.",
+      "has_model_solution": true,
+      "solution_preview": "A simple reflex agent selects actions based solely on the current percept using condition-action rules, without maintaining any internal state; in a two-room environment it may osc",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_171",
+          "page": 12,
+          "role": "BODY",
+          "text_preview": "o Input: current percepts \no Output: action \no Program: manipulates input to produce output. \n\uf0b7 The agent function takes the entire percept history as input\uf020\n\uf0b7 The agent program takes only the current"
+        },
+        {
+          "block_id": "tb_134",
+          "page": 11,
+          "role": "BODY",
+          "text_preview": "o e.g. fully-deterministic actions \nDeterministic vs. stochastic"
+        },
+        {
+          "block_id": "tb_135",
+          "page": 11,
+          "role": "BODY",
+          "text_preview": "\uf0b7 A task environment is deterministic iff its next state is completely determined by its"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0014-6b6e2f12",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(a)",
+      "label": "a",
+      "module_idx": 4,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of a simple reflex vacuum\u2011cleaner agent for a static, discrete two\u2011room environment based on criteria of observability, determinism, and performance measure.",
+      "has_model_solution": true,
+      "solution_preview": "A static environment does not change except by the agent\u2019s actions, and a discrete environment has a finite set of percepts and actions. In a two\u2011room setting the percepts are {Cle",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_153",
+          "page": 11,
+          "role": "BODY",
+          "text_preview": "static and discrete. Ex: simple vacuum cleaner"
+        },
+        {
+          "block_id": "tb_176",
+          "page": 13,
+          "role": "BODY",
+          "text_preview": "The table represents explicitly the agent function Ex: the simple vacuum cleaner"
+        },
+        {
+          "block_id": "tb_180",
+          "page": 13,
+          "role": "BODY",
+          "text_preview": "\u2022 \nThe Simple reflex agents are the simplest agents. These agents take decisions on the \nbasis of the current percepts and ignore the rest of the percept history. \n\u2022 \nThese agents only succeed in the "
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0015-fc39a826",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(b)",
+      "label": "b",
+      "module_idx": 4,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of classifying a taxi-driving task environment as dynamic and continuous with respect to state representation, time progression, percept acquisition, and action execution.",
+      "has_model_solution": true,
+      "solution_preview": "A taxi-driving environment is dynamic because traffic conditions, pedestrian movement, and other vehicles change independently of the taxi agent\u2019s actions, requiring the agent to c",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_157",
+          "page": 12,
+          "role": "BODY",
+          "text_preview": "dynamic, and continuous. Ex: taxi driving"
+        },
+        {
+          "block_id": "tb_147",
+          "page": 11,
+          "role": "BODY",
+          "text_preview": "\uf0b7 Ex: crossword puzzles are static, taxi driving is dynamic \nThe task environment is semidynamic if the environment itself does not change \nwith time, but the agent\u2019s performance score does"
+        },
+        {
+          "block_id": "tb_150",
+          "page": 11,
+          "role": "BODY",
+          "text_preview": "\uf0b7 Ex: Crossword puzzles: discrete state, time, percepts & actions \n\uf0b7 Ex: Taxi driving: continuous state, time, percepts & actions"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0016-5658ac25",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(a)",
+      "label": "a",
+      "module_idx": 5,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "With reference to the given diagram, evaluate the suitability of the model-based reflex agent for the braking problem where the internal state consists only of the previous percept, considering criteria of state representation, percept acquisition, and action selection.",
+      "has_model_solution": true,
+      "solution_preview": "The model-based reflex agent is suitable because it maintains an internal state updated via UPDATE-STATE using the previous percept and the model, allowing it to track the braking ",
+      "figure_ref": "fig_10",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_189",
+          "page": 15,
+          "role": "BODY",
+          "text_preview": "\uf0b7 For the braking problem, the internal state is not too extensive\u2014 just the previous"
+        },
+        {
+          "block_id": "tb_191",
+          "page": 15,
+          "role": "BODY",
+          "text_preview": "the other cars are if it can\u2019t see them all at once. And for any driving to be possible at \nall, the agent needs to keep track of where its keys are.\uf020\n\uf0b7 Updating this internal state information as tim"
+        },
+        {
+          "block_id": "tb_197",
+          "page": 15,
+          "role": "BODY",
+          "text_preview": "\u2022 \nThe knowledge of the current state environment is not always sufficient to decide for \nan agent to what to do. \n\u2022 \nThe agent needs to know its goal which describes desirable situations. \n\u2022 \nGoal-ba"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0017-2266651c",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(b)",
+      "label": "b",
+      "module_idx": 5,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Evaluate the effectiveness of a goal\u2011based agent tasked with navigating a dynamic, partially observable grid to reach a specified target location, using the criteria of (i) clarity and completeness of the goal specification, (ii) adequacy of state representation under partial observability, and (iii) depth of action\u2011planning required to guarantee goal achievement.",
+      "has_model_solution": true,
+      "solution_preview": "**Criterion\u202f(i) \u2013 Goal clarity and completeness**: A clear, unambiguous goal (e.g., \"reach cell (x,y)\") allows the agent to formulate a concrete success condition. If the goal omit",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_197",
+          "page": 15,
+          "role": "BODY",
+          "text_preview": "\u2022 \nThe knowledge of the current state environment is not always sufficient to decide for \nan agent to what to do. \n\u2022 \nThe agent needs to know its goal which describes desirable situations. \n\u2022 \nGoal-ba"
+        },
+        {
+          "block_id": "tb_209",
+          "page": 16,
+          "role": "BODY",
+          "text_preview": "\u2022 \nThese agents are similar to the goal-based agent but provide an extra component of \nutility measurement which makes them different by providing a measure of success at \na given state. \n\u2022 \nUtility-b"
+        },
+        {
+          "block_id": "tb_203",
+          "page": 16,
+          "role": "BODY",
+          "text_preview": "The goal-based agent appears less efficient, it is \nmore flexible because the knowledge that \nsupports its decisions is represented explicitly \nand can be modified. If it starts to rain, the agent \nca"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0018-c72ea03b",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(a)",
+      "label": "a",
+      "module_idx": 5,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "Design a utility-based agent architecture for an autonomous delivery drone operating in an urban environment with multiple delivery destinations, dynamic weather conditions, and limited battery capacity, satisfying the constraint that the utility function must map each candidate state to a real-valued score while meeting the requirement that the agent selects actions maximizing expected utility across competing objectives such as delivery priority, energy conservation, and time efficiency.",
+      "has_model_solution": true,
+      "solution_preview": "The architecture comprises four components: (1) a utility function U(s) that assigns a real number to each state s, reflecting desirability based on weighted factors such as delive",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_209",
+          "page": 16,
+          "role": "BODY",
+          "text_preview": "\u2022 \nThese agents are similar to the goal-based agent but provide an extra component of \nutility measurement which makes them different by providing a measure of success at \na given state. \n\u2022 \nUtility-b"
+        },
+        {
+          "block_id": "tb_197",
+          "page": 15,
+          "role": "BODY",
+          "text_preview": "\u2022 \nThe knowledge of the current state environment is not always sufficient to decide for \nan agent to what to do. \n\u2022 \nThe agent needs to know its goal which describes desirable situations. \n\u2022 \nGoal-ba"
+        },
+        {
+          "block_id": "tb_195",
+          "page": 15,
+          "role": "BODY",
+          "text_preview": "Boolean circuits or in complete scientific theories\u2014is called a model of the world. An \nagent that uses such a model is called a model-based agent.\uf020"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0019-8c506f7c",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(b)",
+      "label": "b",
+      "module_idx": 5,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Design a utility function for an autonomous delivery drone operating in an urban environment with conflicting goals of minimizing delivery time and maximizing package safety, satisfying the constraint that the function maps each state to a real number and meeting the requirement that it explicitly quantifies the tradeoff between goal importance and likelihood of successful delivery.",
+      "has_model_solution": true,
+      "solution_preview": "A suitable utility function is U(s) = w\u2081 \u00d7 P(success|s) \u2212 w\u2082 \u00d7 T(s) \u2212 w\u2083 \u00d7 R(s), where P(success|s) is the estimated probability of successful delivery from state s, T(s) is the ex",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_211",
+          "page": 16,
+          "role": "BODY",
+          "text_preview": "tradeoff between importance of goals and likelihood of success\uf020"
+        },
+        {
+          "block_id": "tb_209",
+          "page": 16,
+          "role": "BODY",
+          "text_preview": "\u2022 \nThese agents are similar to the goal-based agent but provide an extra component of \nutility measurement which makes them different by providing a measure of success at \na given state. \n\u2022 \nUtility-b"
+        },
+        {
+          "block_id": "tb_210",
+          "page": 16,
+          "role": "BODY",
+          "text_preview": "\uf0b7 with conflicting goals, utility specifies and appropriate tradeoff\uf020\n\uf0b7 with several goals none of which can be achieved with certainty, utility selects proper"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0020-66bf66ae",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(a)",
+      "label": "a",
+      "module_idx": 1,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "With reference to the given diagram, state the defining characteristic of supervised learning.",
+      "has_model_solution": true,
+      "solution_preview": "In supervised learning the model is trained on input\u2011output pairs; each training example includes a known label that the model must learn to predict.",
+      "figure_ref": "fig_1",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_5",
+          "page": 3,
+          "role": "BODY",
+          "text_preview": "1. Supervised learning - Every data-point has a target variable.\n2. Unsupervised learning - Data-points have no target variable. Need to identify"
+        },
+        {
+          "block_id": "tb_6",
+          "page": 3,
+          "role": "BODY",
+          "text_preview": "the hidden pattern or structure from the data.\n3. Semi supervised learning-combines a small amount of labeled data with a"
+        },
+        {
+          "block_id": "tb_15",
+          "page": 7,
+          "role": "BODY",
+          "text_preview": "\u2022 Supervised learning adapts a system such that for a given input data it \nproduces a target output. \n\u2022 The learning data is made up of tuples (attributes, label) where \n\u201cattributes\u201d represent the inp"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0001-d3b4ddcc",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(b)",
+      "label": "b",
+      "module_idx": 1,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "State the purpose of the target variable in supervised learning.",
+      "has_model_solution": true,
+      "solution_preview": "The target variable provides the correct output for each input, guiding the model to learn the mapping needed for prediction.",
+      "figure_ref": null,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_5",
+          "page": 3,
+          "role": "BODY",
+          "text_preview": "1. Supervised learning - Every data-point has a target variable.\n2. Unsupervised learning - Data-points have no target variable. Need to identify"
+        },
+        {
+          "block_id": "tb_17",
+          "page": 8,
+          "role": "BODY",
+          "text_preview": "\u2022 Unsupervised learning involves data that comprises of input vectors \nwithout any target output. \n\u2022 There are different objectives in unsupervised learning, such as \nclustering, density estimation, a"
+        },
+        {
+          "block_id": "tb_2",
+          "page": 2,
+          "role": "BODY",
+          "text_preview": "\u2022 Beyond the Essentials: \n\u2022 The bias variance tradeoff\n\u2022 K folds cross-validation\n\u2022 Grid searching\n\u2022 Ensembling techniques \n\u2022 Ensemble Learning and Random Forests:\n\u2022 Voting Classifiers\n\u2022 Bagging and P"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0002-0054b166",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(a)",
+      "label": "a",
+      "module_idx": 1,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "Explain the principle of semi\u2011supervised learning and how it utilizes both labeled and unlabeled data to improve model performance.",
+      "has_model_solution": true,
+      "solution_preview": "Semi\u2011supervised learning sits between supervised and unsupervised learning. It builds models using a small set of labeled examples together with a larger pool of unlabeled examples",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_6",
+          "page": 3,
+          "role": "BODY",
+          "text_preview": "the hidden pattern or structure from the data.\n3. Semi supervised learning-combines a small amount of labeled data with a"
+        },
+        {
+          "block_id": "tb_19",
+          "page": 9,
+          "role": "BODY",
+          "text_preview": "\u2022 Semi-supervised learning first uses unlabeled data to learn a feature \nrepresentation of the input data and then uses the learned feature \nrepresentation to solve the supervised task. \n\u2022 The trainin"
+        },
+        {
+          "block_id": "tb_5",
+          "page": 3,
+          "role": "BODY",
+          "text_preview": "1. Supervised learning - Every data-point has a target variable.\n2. Unsupervised learning - Data-points have no target variable. Need to identify"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0003-2e4d91ea",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(b)",
+      "label": "b",
+      "module_idx": 1,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Explain how semi\u2011supervised learning can leverage unlabeled data alongside a small labeled set to improve classification accuracy, and give an example of a common algorithm.",
+      "has_model_solution": true,
+      "solution_preview": "Semi\u2011supervised methods use the unlabeled data to reveal the underlying data distribution (e.g., clusters or manifolds). By assuming that points in the same cluster share a label, ",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_19",
+          "page": 9,
+          "role": "BODY",
+          "text_preview": "\u2022 Semi-supervised learning first uses unlabeled data to learn a feature \nrepresentation of the input data and then uses the learned feature \nrepresentation to solve the supervised task. \n\u2022 The trainin"
+        },
+        {
+          "block_id": "tb_21",
+          "page": 10,
+          "role": "BODY",
+          "text_preview": "\u2022 Reinforcement learning (RL) is a type of machine learning where an \nagent learns to make decisions by interacting with an environment to \nmaximize a reward.\n\u2022 It's a trial-and-error approach where t"
+        },
+        {
+          "block_id": "tb_2",
+          "page": 2,
+          "role": "BODY",
+          "text_preview": "\u2022 Beyond the Essentials: \n\u2022 The bias variance tradeoff\n\u2022 K folds cross-validation\n\u2022 Grid searching\n\u2022 Ensembling techniques \n\u2022 Ensemble Learning and Random Forests:\n\u2022 Voting Classifiers\n\u2022 Bagging and P"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0004-969f33d1",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(a)",
+      "label": "a",
+      "module_idx": 2,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "With reference to the given diagram, explain how high variance in a model leads to overfitting of the training data.",
+      "has_model_solution": true,
+      "solution_preview": "High variance means the model\u2019s predictions change drastically for small changes in the training data. In the diagram, the red dotted curve follows every training point closely, in",
+      "figure_ref": "fig_6",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_49",
+          "page": 17,
+          "role": "BODY",
+          "text_preview": "\u2022 The variability of model prediction for a given \ndata point which tells us the spread of our data is \ncalled the variance of the model. \n\u2022 The model with high variance has a very complex \nfit to the"
+        },
+        {
+          "block_id": "tb_68",
+          "page": 21,
+          "role": "BODY",
+          "text_preview": "\u2022 If your model changes drastically between samples, then that model would be \nconsidered a high variance model.\n\u2022 Variance is a great measure to judge our model on the basis of generalizability. If \n"
+        },
+        {
+          "block_id": "tb_70",
+          "page": 23,
+          "role": "BODY",
+          "text_preview": "Two extreme cases of bias/variance tradeoff \n\u2022 What we just saw were two extreme cases of model fitting: one was underfitting and the \nother was overfitting.\nUnderfitting \n\u2022 Underfitting occurs when o"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0005-dc046924",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(b)",
+      "label": "b",
+      "module_idx": 2,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Explain how increasing model complexity influences bias and variance, and describe the resulting effect on the expected prediction error.",
+      "has_model_solution": true,
+      "solution_preview": "As model complexity increases, the model can fit the training data more closely. This reduces bias because the hypothesis space can represent more intricate patterns, bringing the ",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_56",
+          "page": 18,
+          "role": "BODY",
+          "text_preview": "\u2022 This tradeoff in complexity is why there is a tradeoff \nbetween bias and variance."
+        },
+        {
+          "block_id": "tb_58",
+          "page": 18,
+          "role": "BODY",
+          "text_preview": "\u2022 We try to optimize the value of the total error for the \nmodel by using the Bias-Variance Tradeoff."
+        },
+        {
+          "block_id": "tb_69",
+          "page": 22,
+          "role": "BODY",
+          "text_preview": "\u2022 Our goal is to optimize both bias and variance. Ideally, we are looking \nfor the lowest possible variance and bias.\n\u2022 Example \u2013 comparing body and brain weight of mammals\n Refer \u201cBias-Variance Trade"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0006-502dceca",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(a)",
+      "label": "a",
+      "module_idx": 2,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "Determine the bias, variance, and expected squared prediction error for the data point whose true value is 79, given the predictions from five independently trained models: 70, 85, 78, 90, and 65.",
+      "has_model_solution": true,
+      "solution_preview": "Mean prediction = (70 + 85 + 78 + 90 + 65) / 5 = 388 / 5 = 77.6. Bias = Mean prediction - True value = 77.6 - 79 = -1.4. Variance = [(70-77.6)^2 + (85-77.6)^2 + (78-77.6)^2 + (90-7",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_64",
+          "page": 20,
+          "role": "BODY",
+          "text_preview": "\u2022 Here, the value of 29 should have been predicted at 79, then:"
+        },
+        {
+          "block_id": "tb_49",
+          "page": 17,
+          "role": "BODY",
+          "text_preview": "\u2022 The variability of model prediction for a given \ndata point which tells us the spread of our data is \ncalled the variance of the model. \n\u2022 The model with high variance has a very complex \nfit to the"
+        },
+        {
+          "block_id": "tb_63",
+          "page": 20,
+          "role": "BODY",
+          "text_preview": "Error due to bias\n\u2022 Error due to Bias, is the difference between the expected prediction of our model \nand the actual (correct) value, which we are trying to predict. \n\u2022 Bias, measures how far, our mo"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0007-67b3357e",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(b)",
+      "label": "b",
+      "module_idx": 2,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Compute the 5-fold cross-validation accuracy for a binary classifier trained on 1000 samples where the per-fold test accuracies are 84%, 88%, 82%, 90%, and 86%.",
+      "has_model_solution": true,
+      "solution_preview": "5-fold cross-validation accuracy = (84 + 88 + 82 + 90 + 86) / 5 = 430 / 5 = 86%.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_82",
+          "page": 28,
+          "role": "BODY",
+          "text_preview": "\u2022 K folds cross-validation is a much better estimator of our model's \nperformance, even more so than our train-test split. \n\u2022 Here's how it works: \n1. We will take a finite number of equal slices of o"
+        },
+        {
+          "block_id": "tb_2",
+          "page": 2,
+          "role": "BODY",
+          "text_preview": "\u2022 Beyond the Essentials: \n\u2022 The bias variance tradeoff\n\u2022 K folds cross-validation\n\u2022 Grid searching\n\u2022 Ensembling techniques \n\u2022 Ensemble Learning and Random Forests: \n\u2022 Voting Classifiers\n\u2022 Bagging and "
+        },
+        {
+          "block_id": "tb_74",
+          "page": 24,
+          "role": "BODY",
+          "text_preview": "\u2022 Use fewer features: Using fewer features can decrease our variance and \nprevent overfitting \n\u2022 Fit on more training samples: Using more training data points in our cross-\nvalidation can reduce the e"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.99,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0008-888b28c5",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(a)",
+      "label": "a",
+      "module_idx": 3,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "With reference to the given diagram, determine the total number of trainable parameters in a shallow feedforward neural network that processes the input image through one hidden layer of 128 neurons followed by an output layer of 10 neurons, assuming the input image is flattened into a 784-dimensional vector and each layer includes a bias term.",
+      "has_model_solution": true,
+      "solution_preview": "Input dimension = 784; Hidden layer neurons = 128; Output layer neurons = 10.\nParameters between input and hidden layer = (784 \u00d7 128) + 128 biases = 100,352 + 128 = 100,480.\nParame",
+      "figure_ref": "fig_10",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_93",
+          "page": 34,
+          "role": "BODY",
+          "text_preview": "\u2022 Shallow Learning involves architectures with one or two hidden layers\n\u2022 Shallow architectures are well understood and perform good on many \ncommon machine learning problems, and they are still used "
+        },
+        {
+          "block_id": "tb_95",
+          "page": 35,
+          "role": "BODY",
+          "text_preview": "\u2022 Deep learning refers to the architectures which contain multiple \nhidden layers (deep networks) to learn different features with multiple \nlevels of abstraction. \n\u2022 Deep learning algorithms seek to "
+        },
+        {
+          "block_id": "tb_97",
+          "page": 36,
+          "role": "BODY",
+          "text_preview": "\u2022 The goal is to transform the raw input into a form (called a \nrepresentation) that makes it easier to perform tasks like classification \nor prediction. \n\u2022 These learned representations capture usefu"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0009-ad8fd9db",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(b)",
+      "label": "b",
+      "module_idx": 3,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Determine the total number of trainable parameters in a deep feed\u2011forward network that has an input layer of 120 neurons, two hidden layers with 64 and 32 neurons respectively, and an output layer of 10 neurons. Each layer uses a bias term.",
+      "has_model_solution": true,
+      "solution_preview": "Parameters = (120\u00d764)+(64) = 7680+64 = 7744 for the first hidden layer; (64\u00d732)+(32) = 2048+32 = 2080 for the second hidden layer; (32\u00d710)+(10) = 320+10 = 330 for the output layer.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_93",
+          "page": 34,
+          "role": "BODY",
+          "text_preview": "\u2022 Shallow Learning involves architectures with one or two hidden layers\n\u2022 Shallow architectures are well understood and perform good on many \ncommon machine learning problems, and they are still used "
+        },
+        {
+          "block_id": "tb_95",
+          "page": 35,
+          "role": "BODY",
+          "text_preview": "\u2022 Deep learning refers to the architectures which contain multiple \nhidden layers (deep networks) to learn different features with multiple \nlevels of abstraction. \n\u2022 Deep learning algorithms seek to "
+        },
+        {
+          "block_id": "tb_101",
+          "page": 38,
+          "role": "BODY",
+          "text_preview": "\u2022 In deep learning, a problem is realized in terms of hierarchy of concepts, \nwith each concept built on the top of the others. \n\u2022 The lower layers of the model encode some basic representation of the"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0010-a58eed8b",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(a)",
+      "label": "a",
+      "module_idx": 3,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "Compare the computational complexity (number of weight multiplications per forward pass) of a shallow feed\u2011forward neural network with a single hidden layer of 128 neurons to that of a deep feed\u2011forward network with three hidden layers of 64, 32 and 16 neurons respectively, assuming an input dimension of 256 and a single output neuron.",
+      "has_model_solution": true,
+      "solution_preview": "Shallow network weight multiplications: Input to hidden: 256 \u00d7 128 = 32,768; Hidden to output: 128 \u00d7 1 = 128; Total = 32,896.\nDeep network weight multiplications: Input to hidden1:",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_93",
+          "page": 34,
+          "role": "BODY",
+          "text_preview": "\u2022 Shallow Learning involves architectures with one or two hidden layers\n\u2022 Shallow architectures are well understood and perform good on many \ncommon machine learning problems, and they are still used "
+        },
+        {
+          "block_id": "tb_95",
+          "page": 35,
+          "role": "BODY",
+          "text_preview": "\u2022 Deep learning refers to the architectures which contain multiple \nhidden layers (deep networks) to learn different features with multiple \nlevels of abstraction. \n\u2022 Deep learning algorithms seek to "
+        },
+        {
+          "block_id": "tb_101",
+          "page": 38,
+          "role": "BODY",
+          "text_preview": "\u2022 In deep learning, a problem is realized in terms of hierarchy of concepts, \nwith each concept built on the top of the others. \n\u2022 The lower layers of the model encode some basic representation of the"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.93,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0011-d9c46768",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(b)",
+      "label": "b",
+      "module_idx": 3,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Analyse the structural relationship between shallow learning architectures and deep learning architectures with respect to the number of hidden layers and the level of abstraction in feature learning.",
+      "has_model_solution": true,
+      "solution_preview": "Shallow learning architectures contain one or two hidden layers, whereas deep learning architectures contain multiple hidden layers. Because shallow networks have fewer layers, the",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_93",
+          "page": 34,
+          "role": "BODY",
+          "text_preview": "\u2022 Shallow Learning involves architectures with one or two hidden layers\n\u2022 Shallow architectures are well understood and perform good on many \ncommon machine learning problems, and they are still used "
+        },
+        {
+          "block_id": "tb_95",
+          "page": 35,
+          "role": "BODY",
+          "text_preview": "\u2022 Deep learning refers to the architectures which contain multiple \nhidden layers (deep networks) to learn different features with multiple \nlevels of abstraction. \n\u2022 Deep learning algorithms seek to "
+        },
+        {
+          "block_id": "tb_107",
+          "page": 41,
+          "role": "BODY",
+          "text_preview": "\u2022 The word \u201cdeep\u201d refers to learning successive layers of increasingly \nmeaningful representations of input data. \n\u2022 The number of layers used to model the data determines the depth of \nthe model. \n\u2022 "
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0012-4d8655c6",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(a)",
+      "label": "a",
+      "module_idx": 4,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "compare the role of dropout and batch normalization in addressing overfitting and training stability in deep neural networks.",
+      "has_model_solution": true,
+      "solution_preview": "Dropout randomly disables a fraction\u202fp of neurons during each training step, forcing the network to develop redundant representations and reducing co\u2011adaptation, which lowers overf",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_127",
+          "page": 50,
+          "role": "BODY",
+          "text_preview": "\u2022 Deep learning has given promising results on perceptual problems such as hearing \nand seeing problems that humans are very good at, but subtle for the machines. \n\u2022 It has enabled the computer scient"
+        },
+        {
+          "block_id": "tb_129",
+          "page": 51,
+          "role": "BODY",
+          "text_preview": "\u2022 Deep learning works well whenever there are vast volumes of data and \ncomplex problems to solve. Many companies are using deep learning to \ndevelop more helpful and realistic customer service repres"
+        },
+        {
+          "block_id": "tb_132",
+          "page": 52,
+          "role": "BODY",
+          "text_preview": "\u2022 The exceptional performance of deep models can be mainly attributed to their \nflexibility in representing a rich set of highly nonlinear functions as well as the \ndevised methods for efficient train"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0013-8e9c30d7",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(b)",
+      "label": "b",
+      "module_idx": 4,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Compare dropout regularization with batch normalization regarding their influence on training speed and generalization performance in deep neural networks.",
+      "has_model_solution": true,
+      "solution_preview": "Dropout randomly disables a fraction\u202fp of neurons during each training iteration, which breaks co\u2011adaptations and acts as a strong regularizer. The stochastic removal introduces no",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_127",
+          "page": 50,
+          "role": "BODY",
+          "text_preview": "\u2022 Deep learning has given promising results on perceptual problems such as hearing \nand seeing problems that humans are very good at, but subtle for the machines. \n\u2022 It has enabled the computer scient"
+        },
+        {
+          "block_id": "tb_129",
+          "page": 51,
+          "role": "BODY",
+          "text_preview": "\u2022 Deep learning works well whenever there are vast volumes of data and \ncomplex problems to solve. Many companies are using deep learning to \ndevelop more helpful and realistic customer service repres"
+        },
+        {
+          "block_id": "tb_132",
+          "page": 52,
+          "role": "BODY",
+          "text_preview": "\u2022 The exceptional performance of deep models can be mainly attributed to their \nflexibility in representing a rich set of highly nonlinear functions as well as the \ndevised methods for efficient train"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0014-17a5a03b",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(a)",
+      "label": "a",
+      "module_idx": 4,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of Adam optimization for training deep neural networks against the criteria of convergence speed, robustness to noisy gradients, and computational overhead per parameter update.",
+      "has_model_solution": true,
+      "solution_preview": "Adam is highly suitable for training deep neural networks because it combines per-parameter adaptive learning rates with momentum, which accelerates convergence on sparse and noisy",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_ADVANCED",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_148",
+          "page": 60,
+          "role": "BODY",
+          "text_preview": "\u2022 Training deep learning architectures for general use was impractically slow. \n\u2022 With limited computational power, deep learning networks were already \novertaken by other approaches such as kernel me"
+        },
+        {
+          "block_id": "tb_152",
+          "page": 62,
+          "role": "BODY",
+          "text_preview": "\u2022 Of all of the many optimization problems involved in deep learning, \nthe most difficult is neural network training. \n\u2022 Because this problem is so important and so expensive, a specialized \nset of op"
+        },
+        {
+          "block_id": "tb_160",
+          "page": 66,
+          "role": "BODY",
+          "text_preview": "\u2022 Optimization algorithms used for training of deep models differ from \ntraditional optimization algorithms in several ways. Machine learning \nusually acts indirectly. \n\u2022 In most machine learning scen"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0015-e3081aba",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(b)",
+      "label": "b",
+      "module_idx": 4,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of gradient descent as a pure optimization method for training deep neural networks compared to stochastic gradient descent, considering convergence speed and generalization performance.",
+      "has_model_solution": true,
+      "solution_preview": "Gradient descent computes the exact gradient over the entire training dataset before each parameter update, which guarantees a stable descent direction but requires high computatio",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_153",
+          "page": 63,
+          "role": "BODY",
+          "text_preview": "How Learning differs from pure optimization"
+        },
+        {
+          "block_id": "tb_153",
+          "page": 63,
+          "role": "BODY",
+          "text_preview": "How Learning differs from pure optimization"
+        },
+        {
+          "block_id": "tb_153",
+          "page": 63,
+          "role": "BODY",
+          "text_preview": "How Learning differs from pure optimization"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0016-0102ab66",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(a)",
+      "label": "a",
+      "module_idx": 5,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "With reference to the given diagram, evaluate the suitability of minibatch stochastic gradient descent over batch gradient descent for minimizing the average cost function over the training set, considering convergence speed, memory requirements, and gradient noise.",
+      "has_model_solution": true,
+      "solution_preview": "Minibatch SGD processes a small subset of training examples per iteration. This reduces memory usage because only the minibatch needs to be stored, unlike batch gradient descent wh",
+      "figure_ref": "fig_16",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_162",
+          "page": 67,
+          "role": "BODY",
+          "text_preview": "\u2022 The cost function can be written as an average over the training set, such as:"
+        },
+        {
+          "block_id": "tb_174",
+          "page": 74,
+          "role": "BODY",
+          "text_preview": "\u2022 Computing this expectation exactly is very expensive because it requires \nevaluating the model on every example in the entire dataset. In practice, we can \ncompute these expectations by randomly sam"
+        },
+        {
+          "block_id": "tb_171",
+          "page": 72,
+          "role": "BODY",
+          "text_preview": "\u2022 Batch and Minibatch Algorithms\n\u2022 One aspect of machine learning algorithms that separates them from general \noptimization algorithms is that the objective function usually decomposes as a \nsum over "
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "p8-0017-2150863b",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(b)",
+      "label": "b",
+      "module_idx": 5,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Evaluate the effectiveness of mini\u2011batch gradient descent relative to full\u2011batch gradient descent for training a deep neural network on a dataset of 1\u202fmillion samples, using the criteria of convergence speed, memory usage, and variance of parameter updates.",
+      "has_model_solution": true,
+      "solution_preview": "For a dataset of 1\u202fmillion samples, full\u2011batch gradient descent would need to load the entire dataset into memory each iteration, which is impractical on typical hardware. Mini\u2011bat",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_171",
+          "page": 72,
+          "role": "BODY",
+          "text_preview": "\u2022 Batch and Minibatch Algorithms\n\u2022 One aspect of machine learning algorithms that separates them from general \noptimization algorithms is that the objective function usually decomposes as a \nsum over "
+        },
+        {
+          "block_id": "tb_212",
+          "page": 82,
+          "role": "BODY",
+          "text_preview": "\u2022 Computational Constraints\n\u2022 Training on massive datasets requires approximate methods; full batch \noptimization becomes computationally infeasible, promoting use of stochastic \nand mini-batch method"
+        },
+        {
+          "block_id": "tb_168",
+          "page": 71,
+          "role": "BODY",
+          "text_preview": "\u2022 Surrogate Loss Functions and Early Stopping:\n\u2022 A very important difference between optimization in general and optimization \nas we use it for training algorithms is that training algorithms do not u"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "p8-0018-56aea659",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(a)",
+      "label": "a",
+      "module_idx": 5,
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "Design a minibatch selection strategy for training a deep neural network on a dataset of 500,000 images, satisfying the constraints that (i) GPU memory limits the minibatch to at most 256 samples, (ii) the expected convergence time must not exceed 12 hours on a single GPU, and (iii) the variance of the stochastic-gradient estimate must be \u2264 0.01. Relate your chosen minibatch size to the typical factors that drive minibatch-size decisions.",
+      "has_model_solution": true,
+      "solution_preview": "A suitable strategy is to select a minibatch size of 256 samples (the maximum allowed by GPU memory) and use uniform random sampling without replacement per epoch, reshuffling the ",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D4",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_176",
+          "page": 75,
+          "role": "BODY",
+          "text_preview": "\u2022 Minibatch sizes are generally driven by the following factors:"
+        },
+        {
+          "block_id": "tb_167",
+          "page": 70,
+          "role": "BODY",
+          "text_preview": "How Learning Differs from Pure Optimization\n\u2022 Surrogate Loss Functions and Early Stopping:\n\u2022 Sometimes, direct minimization of desired metrics (like classification error) is not \nfeasible (due to non-"
+        },
+        {
+          "block_id": "tb_171",
+          "page": 72,
+          "role": "BODY",
+          "text_preview": "\u2022 Batch and Minibatch Algorithms\n\u2022 One aspect of machine learning algorithms that separates them from general \noptimization algorithms is that the objective function usually decomposes as a \nsum over "
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "confidence": 0.93,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "p8-0019-93d8303d",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(b)",
+      "label": "b",
+      "module_idx": 5,
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Design a mini-batch stochastic gradient descent training procedure for a deep neural network on a dataset of 1 million samples, satisfying a fixed mini-batch size of 256 and meeting the requirement of computing the parameter update as the average gradient over each mini-batch.",
+      "has_model_solution": true,
+      "solution_preview": "Initialize network parameters \u03b8. For each epoch: shuffle the 1,000,000 samples; partition them into mini-batches of 256 (the final batch may contain fewer samples). For each mini-b",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "MISMATCH(L4!=contracted:L6)",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "generation_evidence_count": 3,
+      "generation_evidence_blocks": [
+        {
+          "block_id": "tb_184",
+          "page": 75,
+          "role": "HEADING",
+          "text_preview": "256, with 16 sometimes being attempted for large models."
+        },
+        {
+          "block_id": "tb_167",
+          "page": 70,
+          "role": "BODY",
+          "text_preview": "How Learning Differs from Pure Optimization\n\u2022 Surrogate Loss Functions and Early Stopping:\n\u2022 Sometimes, direct minimization of desired metrics (like classification error) is not \nfeasible (due to non-"
+        },
+        {
+          "block_id": "tb_175",
+          "page": 74,
+          "role": "BODY",
+          "text_preview": "\u2022 Optimization algorithms that use only a single example at a time are sometimes \ncalled stochastic or sometimes online methods. The term online is usually \nreserved for the case where the examples ar"
+        }
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "assessment_completeness": "ASSESSMENT_COMPLETE",
+      "normalization_required": true,
+      "decision": "NORMALIZATION_REQUIRED",
+      "issues": [],
+      "confidence": 0.93,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "p8-0020-7d3a49bd",
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    }
+  ]
+}

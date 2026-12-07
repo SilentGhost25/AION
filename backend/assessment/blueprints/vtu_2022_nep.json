@@ -1,0 +1,40 @@
+{
+  "exam_specs": {
+    "IAT1": {
+      "exam_type": "IAT1",
+      "module_count": 5,
+      "questions_per_module": 2,
+      "marks_per_question": 10,
+      "co_count": 5,
+      "duration": "90 Minutes",
+      "max_marks": 50,
+      "default_splits": [6, 4],
+      "permitted_partitions": [[6, 4], [4, 6], [5, 5], [7, 3], [3, 7], [10]],
+      "max_subparts": 2
+    },
+    "IAT2": {
+      "exam_type": "IAT2",
+      "module_count": 5,
+      "questions_per_module": 2,
+      "marks_per_question": 10,
+      "co_count": 5,
+      "duration": "90 Minutes",
+      "max_marks": 50,
+      "default_splits": [6, 4],
+      "permitted_partitions": [[6, 4], [4, 6], [5, 5], [7, 3], [3, 7], [10]],
+      "max_subparts": 2
+    },
+    "SEE": {
+      "exam_type": "SEE",
+      "module_count": 5,
+      "questions_per_module": 2,
+      "marks_per_question": 20,
+      "co_count": 5,
+      "duration": "3 Hours",
+      "max_marks": 100,
+      "default_splits": [8, 6, 6],
+      "permitted_partitions": [[8, 6, 6], [6, 8, 6], [6, 6, 8], [10, 10], [7, 7, 6], [20]],
+      "max_subparts": 3
+    }
+  }
+}

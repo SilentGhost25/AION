@@ -1,0 +1,242 @@
+{
+  "phase": "Phase 9 \u2014 Phase 7 vs Phase 8 Benchmark Cohort Reconciliation",
+  "generated_at": "2026-12-04T21:53:16.798319",
+  "cohort_identity_check": {
+    "phase7_cohort": "30 historical exported PDF questions (BEC714A.pdf, Pooled_BAD402.pdf, Pooled_BAD601.pdf)",
+    "phase8_live_cohort": "30 newly generated live AgentContext questions via AgentOrchestrator (enable_rewrite=False)",
+    "identical_subparts_between_cohorts": 6,
+    "are_same_cohort": false,
+    "note": "Phase 7 and Phase 8 live-context are distinct 30-question cohorts; aggregate distributions must NOT be compared as though they are identical questions. Only the 6 subparts in phase7_flagged_cross_provider_recheck represent direct reassessment of historical Phase 7 questions."
+  },
+  "phase7_flagged_reassessment_changes": [
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_2_Q3(a)",
+      "question_text": "With reference to the given diagram, explain how the velocity of satellite A at points X and Y is determined using the vis-viva equation.",
+      "contracted_bloom": "L2",
+      "phase7_single_provider": {
+        "provider": "nvidia_nim",
+        "verified_bloom": "L3",
+        "difficulty": "D2",
+        "normalization_required": true,
+        "issues": [
+          "Vis-viva equation not explicitly listed in provided syllabus evidence; requires application beyond stated orbital velocity/angular momentum content"
+        ]
+      },
+      "phase8_dual_provider_empty_context": {
+        "context_status": "INSUFFICIENT_EVIDENCE",
+        "nvidia_nim": {
+          "verified_bloom": "L2",
+          "difficulty": "D2",
+          "normalization_required": false,
+          "confidence": 0.85,
+          "issues": []
+        },
+        "groq": {
+          "verified_bloom": "L2",
+          "difficulty": "D2",
+          "normalization_required": false,
+          "confidence": 0.92,
+          "issues": []
+        },
+        "provider_disagreement": false
+      }
+    },
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_2_Q3(b)",
+      "question_text": "Explain how the velocity of a satellite at any point in an elliptical orbit is determined using the vis-viva equation.",
+      "contracted_bloom": "L2",
+      "phase7_single_provider": {
+        "provider": "nvidia_nim",
+        "verified_bloom": "L2",
+        "difficulty": "D2",
+        "normalization_required": false,
+        "issues": []
+      },
+      "phase8_dual_provider_empty_context": {
+        "context_status": "INSUFFICIENT_EVIDENCE",
+        "nvidia_nim": {
+          "verified_bloom": "L2",
+          "difficulty": "D2",
+          "normalization_required": false,
+          "confidence": 0.9,
+          "issues": []
+        },
+        "groq": {
+          "verified_bloom": "L2",
+          "difficulty": "D2",
+          "normalization_required": false,
+          "confidence": 0.92,
+          "issues": []
+        },
+        "provider_disagreement": false
+      }
+    },
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_5_Q10(a)",
+      "question_text": "Design a link-budget model for a geostationary satellite downlink that explicitly accounts for atmospheric attenuation during a solar eclipse, satisfying a minimum carrier-to-noise ratio of 12 dB at the Earth station receiver.",
+      "contracted_bloom": "L6",
+      "phase7_single_provider": {
+        "provider": "groq",
+        "verified_bloom": "L6",
+        "difficulty": "D4",
+        "normalization_required": false,
+        "issues": [
+          "Requires atmospheric attenuation data specific to solar eclipse not covered in syllabus",
+          "Task may be too extensive for 6\u2011mark allocation"
+        ]
+      },
+      "phase8_dual_provider_empty_context": {
+        "context_status": "INSUFFICIENT_EVIDENCE",
+        "nvidia_nim": {
+          "verified_bloom": "L6",
+          "difficulty": "D4",
+          "normalization_required": true,
+          "confidence": 0.85,
+          "issues": [
+            "Solar eclipse atmospheric attenuation is not a standard link-budget parameter",
+            "6 marks insufficient for complete model design with all constraints",
+            "No prescribed syllabus evidence provided to verify topic coverage"
+          ]
+        },
+        "groq": {
+          "verified_bloom": "L5",
+          "difficulty": "D4",
+          "normalization_required": true,
+          "confidence": 0.92,
+          "issues": []
+        },
+        "provider_disagreement": true
+      }
+    },
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_5_Q10(b)",
+      "question_text": "Formulate a closed-form expression for the slant range from an Earth station to a geostationary satellite using Earth radius, satellite orbital radius, and central angle, satisfying the spherical-Earth assumption and requiring no iterative solution.",
+      "contracted_bloom": "L6",
+      "phase7_single_provider": {
+        "provider": "groq",
+        "verified_bloom": "L5",
+        "difficulty": "D2",
+        "normalization_required": true,
+        "issues": [
+          "Model solution provided is unrelated to the asked slant\u2011range expression"
+        ]
+      },
+      "phase8_dual_provider_empty_context": {
+        "context_status": "INSUFFICIENT_EVIDENCE",
+        "nvidia_nim": {
+          "verified_bloom": "L6",
+          "difficulty": "D2",
+          "normalization_required": false,
+          "confidence": 0.92,
+          "issues": []
+        },
+        "groq": {
+          "verified_bloom": "L6",
+          "difficulty": "D3",
+          "normalization_required": false,
+          "confidence": 0.93,
+          "issues": []
+        },
+        "provider_disagreement": true
+      }
+    },
+    {
+      "paper": "BAD601",
+      "subpart_id": "module_5_Q10(a)",
+      "question_text": "Design a minibatch sizing policy for training a deep convolutional neural network on a dataset of 500,000 images, satisfying a GPU memory limit of 8 GB and achieving a convergence time of \u22645 epochs, while explicitly accounting for variance reduction, computational efficiency, and generalisation stability as driving factors of minibatch size.",
+      "contracted_bloom": "L6",
+      "phase7_single_provider": {
+        "provider": "groq",
+        "verified_bloom": "L6",
+        "difficulty": "D4",
+        "normalization_required": false,
+        "issues": []
+      },
+      "phase8_dual_provider_empty_context": {
+        "context_status": "INSUFFICIENT_EVIDENCE",
+        "nvidia_nim": {
+          "verified_bloom": "L6",
+          "difficulty": "D4",
+          "normalization_required": false,
+          "confidence": 0.85,
+          "issues": [
+            "6 marks is insufficient for designing a complete minibatch sizing policy with multiple constraints and driving factors; requires synthesis, evaluation, and justification beyond typical short-answer depth"
+          ]
+        },
+        "groq": {
+          "verified_bloom": "L6",
+          "difficulty": "D4",
+          "normalization_required": false,
+          "confidence": 0.93,
+          "issues": []
+        },
+        "provider_disagreement": false
+      }
+    },
+    {
+      "paper": "BAD601",
+      "subpart_id": "module_5_Q10(b)",
+      "question_text": "Design a minibatch stochastic gradient descent training procedure for a deep neural network with 10 million parameters on a fixed dataset of 500,000 examples, satisfying a GPU memory constraint of 16 examples per minibatch and meeting a requirement of exactly 50 complete passes over the dataset.",
+      "contracted_bloom": "L6",
+      "phase7_single_provider": {
+        "provider": "groq",
+        "verified_bloom": "L5",
+        "difficulty": "D3",
+        "normalization_required": true,
+        "issues": [
+          "Model solution evidence appears incomplete and unrelated to the task"
+        ]
+      },
+      "phase8_dual_provider_empty_context": {
+        "context_status": "INSUFFICIENT_EVIDENCE",
+        "nvidia_nim": {
+          "verified_bloom": "L6",
+          "difficulty": "D2",
+          "normalization_required": false,
+          "confidence": 0.85,
+          "issues": []
+        },
+        "groq": {
+          "verified_bloom": "L6",
+          "difficulty": "D3",
+          "normalization_required": false,
+          "confidence": 0.96,
+          "issues": []
+        },
+        "provider_disagreement": true
+      }
+    }
+  ],
+  "phase8_live_context_flags": [
+    {
+      "paper": "BEC714A",
+      "subpart_id": "module_1_Q2(b)",
+      "marks": 4,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "issues": [
+        "Model solution appears truncated/incomplete"
+      ],
+      "phase9_reclassified_defect_type": "SOLUTION_DEFECT"
+    },
+    {
+      "paper": "BAD601",
+      "subpart_id": "module_5_Q10(b)",
+      "marks": 4,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "issues": [],
+      "phase9_reclassified_defect_type": "QUESTION_DEFECT"
+    }
+  ]
+}

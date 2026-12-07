@@ -1,0 +1,40 @@
+[
+  {
+    "name": "nvidia_nim_1",
+    "provider": "nvidia_nim",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "api_key": "nvapi-REPLACE_WITH_KEY_1",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "vlm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "supports_vlm": true,
+    "min_interval_sec": 1.0
+  },
+  {
+    "name": "groq_1",
+    "provider": "groq",
+    "base_url": "https://api.groq.com/openai/v1",
+    "api_key": "gsk_REPLACE_WITH_KEY",
+    "model": "openai/gpt-oss-120b",
+    "supports_vlm": false,
+    "min_interval_sec": 0.5
+  },
+  {
+    "name": "gemini_1",
+    "provider": "gemini",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "api_key": "AIza_REPLACE_WITH_KEY",
+    "model": "gemini-2.5-flash",
+    "vlm_model": "gemini-2.5-flash",
+    "supports_vlm": true,
+    "min_interval_sec": 0.5
+  },
+  {
+    "name": "openrouter_1",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key": "sk-or-REPLACE_WITH_KEY",
+    "model": "meta-llama/llama-3.3-70b-instruct:free",
+    "supports_vlm": false,
+    "min_interval_sec": 0.5
+  }
+]

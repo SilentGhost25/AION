@@ -1,0 +1,4057 @@
+{
+  "phase": "Phase 7 \u2014 VTU Normalizer Benchmark Adjudication (READ-ONLY)",
+  "generated_at": "2026-12-04T21:33:50.364886",
+  "enable_rewrite": false,
+  "always_semantic_assess": true,
+  "provenance": {
+    "BEC714A": {
+      "subject": "Satellite Communication (BEC714A)",
+      "pdf_path": "workspace\\milestone2_e2e\\BEC714A.pdf",
+      "pdf_sha256": "3d2aa8347fb6415d98150b353b73ec6201f54eca1e7c58a8bc429f15def09111",
+      "pdf_bytes": 244005,
+      "pdf_mtime": "2026-12-03T19:12:16.509130",
+      "artifact_path": "workspace\\derived\\68c9fe0be752695b\\artifact.json",
+      "artifact_sha256": "12d549b23441dde3183275d6f6b5b2b4157ef583bcd21776518677c38d08d17a",
+      "artifact_mtime": "2026-12-03T16:21:55.424018",
+      "source_pdf_sha256_in_artifact": "68c9fe0be752695b0700e398199cdd0701b10a993b7b5f19ee0a11a5302fb0ed",
+      "text_block_count": 1176,
+      "question_slots_parsed": 10,
+      "subparts_parsed": 20,
+      "provenance_note": "Historical Milestone 2 E2E exported 10-question PDF (2026-12-03T19:12:16); NOT the latest 2026-12-03T23:07:07 BEC714A run in milestone2_e2e/summary.json which was QA BLOCKED (9/10 validated, MISSING_EXPECTED_SLOT:module_2_Q4, pdf_export_status=403)."
+    },
+    "BAD402": {
+      "subject": "Artificial Intelligence (BAD402)",
+      "pdf_path": "workspace\\generated_papers\\Pooled_BAD402.pdf",
+      "pdf_sha256": "b270f94f096bac8881cf3d0ac74f5d7cdf159d6bc142edf3fcad5410e4662d90",
+      "pdf_bytes": 361962,
+      "pdf_mtime": "2026-12-04T08:35:27.226641",
+      "artifact_path": "workspace\\derived\\5f3d7a3bd561c674\\artifact.json",
+      "artifact_sha256": "3c95d053bf0de1a3b3a3e8423232f0e97d6520dfda3fcb53e228aa3b5b538cb3",
+      "artifact_mtime": "2026-12-03T16:59:52.714481",
+      "source_pdf_sha256_in_artifact": "5f3d7a3bd561c6748474cf0715da8367640bf1dfef2f9292c7a41c418face320",
+      "text_block_count": 224,
+      "question_slots_parsed": 10,
+      "subparts_parsed": 20,
+      "provenance_note": "Pooled-API 10-question exported PDF (2026-12-04T08:35:27) paired with content-addressed syllabus artifact 5f3d7a3bd561c674."
+    },
+    "BAD601": {
+      "subject": "Deep Learning & Reinforcement Learning (BAD601)",
+      "pdf_path": "workspace\\generated_papers\\Pooled_BAD601.pdf",
+      "pdf_sha256": "b1a706d3fec10e3bb9bca3d1d735e6a85b85481bf88930befc3f46a8335928be",
+      "pdf_bytes": 278905,
+      "pdf_mtime": "2026-12-04T21:03:58.592212",
+      "artifact_path": "workspace\\derived\\5be5862a18b72b6a\\artifact.json",
+      "artifact_sha256": "dd17c613ec506344b5fbee0db7c511c39e25809ec515fd4c3a553005c89d9123",
+      "artifact_mtime": "2026-12-03T16:58:25.889503",
+      "source_pdf_sha256_in_artifact": "5be5862a18b72b6a5ab2260a4102da135c83ad34538e479464292024abd11d97",
+      "text_block_count": 212,
+      "question_slots_parsed": 10,
+      "subparts_parsed": 20,
+      "provenance_note": "Pooled-API 10-question exported PDF (2026-12-04T21:03:58) paired with content-addressed syllabus artifact 5be5862a18b72b6a."
+    }
+  },
+  "provider_distribution": {
+    "nvidia_nim (nvidia/nemotron-3.5-super-vl-120b-a12b)": 30,
+    "groq (openai/gpt-oss-120b)": 30
+  },
+  "bec714a_syllabus_hits": [
+    {
+      "block_id": "tb_15",
+      "page": 3,
+      "role": "BODY",
+      "text": "centre of the Earth (Figure 2.4). It may be mentioned here that the centrifugal force is the force exerted during circular motion, by the moving object upon the other object around which it is moving. In the case of a satellite orbiting Earth, the satellite exerts a centrifugal force. However, the force that is causing"
+    },
+    {
+      "block_id": "tb_26",
+      "page": 4,
+      "role": "BODY",
+      "text": "According to Newton\u2019s second law of motion, the force equals the product of mass and acceler- ation. In the case of a satellite orbiting Earth, if the orbiting velocity is v, then the acceleration, called centripetal acceleration, experienced by the satellite at a distance r from the centre of the Earth would be v2/r. "
+    },
+    {
+      "block_id": "tb_41",
+      "page": 5,
+      "role": "BODY",
+      "text": "In the case of an elliptical orbit, the forces governing the motion of the satellite are the same. The velocity at any point on an elliptical orbit at a distance d from the centre of the Earth is given by the formula"
+    },
+    {
+      "block_id": "tb_47",
+      "page": 5,
+      "role": "BODY",
+      "text": "where a = semi-major axis of the elliptical orbit"
+    },
+    {
+      "block_id": "tb_48",
+      "page": 5,
+      "role": "BODY",
+      "text": "The orbital period in the case of an elliptical orbit is given by"
+    },
+    {
+      "block_id": "tb_51",
+      "page": 5,
+      "role": "BODY",
+      "text": "The movement of a satellite in an orbit is governed by three Kepler\u2019s laws, explained below."
+    },
+    {
+      "block_id": "tb_52",
+      "page": 5,
+      "role": "BODY",
+      "text": "2.2.3 Kepler\u2019s Laws"
+    },
+    {
+      "block_id": "tb_53",
+      "page": 5,
+      "role": "BODY",
+      "text": "Johannes Kepler, based on his lifetime study, gave a set of three empirical expressions that explained planetary motion. These laws were later vindicated when Newton gave the law of gravitation. Though given for planetary motion, these laws are equally valid for the mo- tion of natural and arti\ufb01cial satellites around E"
+    },
+    {
+      "block_id": "tb_54",
+      "page": 5,
+      "role": "HEADING",
+      "text": "2.2.3.1 Kepler\u2019s First Law"
+    },
+    {
+      "block_id": "tb_55",
+      "page": 5,
+      "role": "BODY",
+      "text": "The orbit of a satellite around Earth is elliptical with the centre of the Earth lying at one of the foci of the ellipse (Figure 2.6). The elliptical orbit is characterized by its semi-major axis a and eccentricity e. Eccentricity is the ratio of the distance between the centre of the ellipse and either of its foci (= "
+    },
+    {
+      "block_id": "tb_56",
+      "page": 5,
+      "role": "BODY",
+      "text": "Figure 2.6 Kepler\u2019s \ufb01rst law"
+    },
+    {
+      "block_id": "tb_58",
+      "page": 6,
+      "role": "BODY",
+      "text": "case of an elliptical orbit where the foci merge together to give a single central point and the eccentricity becomes zero. Other important parameters of an elliptical satellite orbit include its apogee (farthest point of the orbit from the Earth\u2019s centre) and perigee (nearest point of the orbit from the Earth\u2019s centre"
+    },
+    {
+      "block_id": "tb_79",
+      "page": 6,
+      "role": "HEADING",
+      "text": "2.2.3.2 Kepler\u2019s Second Law"
+    },
+    {
+      "block_id": "tb_82",
+      "page": 6,
+      "role": "BODY",
+      "text": "dt = angular momentum of the satellite"
+    },
+    {
+      "block_id": "tb_84",
+      "page": 6,
+      "role": "BODY",
+      "text": "where m is the mass of the satellite. Hence, Kepler\u2019s second law is also equivalent to the law of conservation of momentum, which implies that the angular momentum of the orbiting satellite given by the product of the radius vector and the component of linear momentum perpendicular to the radius vector is constant at a"
+    },
+    {
+      "block_id": "tb_86",
+      "page": 7,
+      "role": "BODY",
+      "text": "Figure 2.7 Kepler\u2019s second law"
+    },
+    {
+      "block_id": "tb_87",
+      "page": 7,
+      "role": "BODY",
+      "text": "The angular momentum of the satellite of mass m is given by mr2\u03c9, where \u03c9 is the angu- lar velocity of the satellite. This further implies that the product mr2\u03c9 = (m\u03c9r) (r) = mv\u2032r remains constant. Here v\u2032 is the component of the satellite\u2019s velocity v in the direction per- pendicular to the radius vector and is expres"
+    },
+    {
+      "block_id": "tb_91",
+      "page": 8,
+      "role": "BODY",
+      "text": "where vp = velocity at the perigee point rp = perigee distance va = velocity at the apogee point ra = apogee distance v = satellite velocity at any point in the orbit r = distance of the point \u03b3 = angle between the direction of motion of the satellite and the local horizontal"
+    },
+    {
+      "block_id": "tb_92",
+      "page": 8,
+      "role": "HEADING",
+      "text": "2.2.3.3 Kepler\u2019s Third Law"
+    },
+    {
+      "block_id": "tb_93",
+      "page": 8,
+      "role": "BODY",
+      "text": "According to the Kepler\u2019s third law, also known as the law of periods, the square of the time period of any satellite is proportional to the cube of the semi-major axis of its elliptical orbit. The expression for the time period can be derived as follows. A circular orbit with radius r is assumed. Remember that a circu"
+    },
+    {
+      "block_id": "tb_108",
+      "page": 8,
+      "role": "BODY",
+      "text": "The above equation holds good for elliptical orbits provided r is replaced by the semi-major axis a. This gives the expression for the time period of an elliptical orbit as"
+    },
+    {
+      "block_id": "tb_112",
+      "page": 8,
+      "role": "BODY",
+      "text": "The satellite orbit, which in general is elliptical, is characterized by a number of parameters. These not only include the geometrical parameters of the orbit but also parameters that de\ufb01ne its orientation with respect to Earth. The orbital elements and parameters will be discussed in"
+    },
+    {
+      "block_id": "tb_115",
+      "page": 9,
+      "role": "BODY",
+      "text": "1. Ascending and descending nodes 2. Equinoxes 3. Solstices 4. Apogee 5. Perigee 6. Eccentricity 7. Semi-major axis 8. Right ascension of the ascending node 9. Inclination 10. Argument of the perigee 11. True anomaly of the satellite 12. Angles de\ufb01ning the direction of the satellite"
+    },
+    {
+      "block_id": "tb_118",
+      "page": 9,
+      "role": "BODY",
+      "text": "2. Equinoxes. The inclination of the equatorial plane of Earth with respect to the direction of the sun, de\ufb01ned by the angle formed by the line joining the centre of the Earth and the sun with the Earth\u2019s equatorial plane follows a sinusoidal variation and completes one cycle of sinusoidal variation over a period of 36"
+    },
+    {
+      "block_id": "tb_119",
+      "page": 9,
+      "role": "BODY",
+      "text": "Inclination angle (in degrees) = 23.4 sin \u00032\u03c0t"
+    }
+  ],
+  "question_summary_30": [
+    {
+      "paper": "BEC714A",
+      "question_id": "module_1_Q1",
+      "marks": 10,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "original_difficulty": "D1",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_1_Q2",
+      "marks": 10,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "original_difficulty": "D2",
+      "confidence": 0.93,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "Provided syllabus excerpt discusses orbit categories but does not explicitly mention eclipse geometry; however the topic is within the satellite communication syllabus."
+      ]
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_2_Q3",
+      "marks": 10,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L3",
+      "original_difficulty": "D2",
+      "confidence": 0.88,
+      "status": "NORMALIZATION_REQUIRED",
+      "normalization_required": true,
+      "issues": [
+        "Vis-viva equation not explicitly listed in provided syllabus evidence; requires application beyond stated orbital velocity/angular momentum content"
+      ]
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_2_Q4",
+      "marks": 10,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "original_difficulty": "D2",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_3_Q5",
+      "marks": 10,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "original_difficulty": "D2",
+      "confidence": 0.94,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_3_Q6",
+      "marks": 10,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "original_difficulty": "D2",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_4_Q7",
+      "marks": 10,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "original_difficulty": "D3",
+      "confidence": 0.89,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "4 marks is insufficient for a rigorous analytical trade-off involving thrust magnitude versus application point; better suited to 8\u201310 marks"
+      ]
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_4_Q8",
+      "marks": 10,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "original_difficulty": "D3",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_5_Q9",
+      "marks": 10,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "original_difficulty": "D2",
+      "confidence": 0.85,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "Question references lunar eclipse/Moon's shadow, which prescribed syllabus explicitly states is much less common (once in 29 years) and practically ignored; Earth station hemisphere is irrelevant to satellite eclipse/battery operation."
+      ]
+    },
+    {
+      "paper": "BEC714A",
+      "question_id": "module_5_Q10",
+      "marks": 10,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "original_difficulty": "D4",
+      "confidence": 0.93,
+      "status": "NORMALIZATION_REQUIRED",
+      "normalization_required": true,
+      "issues": [
+        "Requires atmospheric attenuation data specific to solar eclipse not covered in syllabus",
+        "Task may be too extensive for 6\u2011mark allocation",
+        "Model solution provided is unrelated to the asked slant\u2011range expression"
+      ]
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_1_Q1",
+      "marks": 10,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "original_difficulty": "D1",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_1_Q2",
+      "marks": 10,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "original_difficulty": "D3",
+      "confidence": 0.94,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "Syllabus does not explicitly cover introspection; answer relies on extrapolation"
+      ]
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_2_Q3",
+      "marks": 10,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "original_difficulty": "D2",
+      "confidence": 0.93,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_2_Q4",
+      "marks": 10,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "original_difficulty": "D2",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "Model solution includes unrelated historical content",
+        "Model solution content is unrelated to the asked combinatorial calculation"
+      ]
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_3_Q5",
+      "marks": 10,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "original_difficulty": "D2",
+      "confidence": 0.92,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_3_Q6",
+      "marks": 10,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "original_difficulty": "D3",
+      "confidence": 0.93,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "Model solution is poorly organized and does not provide a clear side\u2011by\u2011side comparison of rationality",
+        "Includes irrelevant definitions (percept, percept sequence, agent function) that do not directly answer the question",
+        "Lacks explicit discussion of how each agent\u2019s action\u2011selection mechanism impacts the performance measure"
+      ]
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_4_Q7",
+      "marks": 10,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "original_difficulty": "D2",
+      "confidence": 0.89,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_4_Q8",
+      "marks": 10,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "original_difficulty": "D3",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "Model solution is unfocused and includes unrelated definitions",
+        "Does not directly evaluate suitability of simple reflex agent for the given environment",
+        "Lacks clear condition-action rule discussion and observability dependence"
+      ]
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_5_Q9",
+      "marks": 10,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "original_difficulty": "D3",
+      "confidence": 0.85,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD402",
+      "question_id": "module_5_Q10",
+      "marks": 10,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "original_difficulty": "D3",
+      "confidence": 0.92,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "Model solution includes unrelated syllabus items (behaviorism, historical inventions) not pertinent to utility function design"
+      ]
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_1_Q1",
+      "marks": 10,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "original_difficulty": "D1",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_1_Q2",
+      "marks": 10,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "original_difficulty": "D2",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_2_Q3",
+      "marks": 10,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "original_difficulty": "D2",
+      "confidence": 0.91,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_2_Q4",
+      "marks": 10,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "original_difficulty": "D2",
+      "confidence": 0.98,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_3_Q5",
+      "marks": 10,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "original_difficulty": "D2",
+      "confidence": 0.95,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": [
+        "WORKLOAD_EXCESS:5 nested sub-stages in a 4-mark subpart"
+      ]
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_3_Q6",
+      "marks": 10,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "original_difficulty": "D3",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_4_Q7",
+      "marks": 10,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "original_difficulty": "D2",
+      "confidence": 0.91,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_4_Q8",
+      "marks": 10,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "original_difficulty": "D3",
+      "confidence": 0.96,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_5_Q9",
+      "marks": 10,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "original_difficulty": "D2",
+      "confidence": 0.9,
+      "status": "ACCEPT_UNCHANGED",
+      "normalization_required": false,
+      "issues": []
+    },
+    {
+      "paper": "BAD601",
+      "question_id": "module_5_Q10",
+      "marks": 10,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "original_difficulty": "D4",
+      "confidence": 0.94,
+      "status": "NORMALIZATION_REQUIRED",
+      "normalization_required": true,
+      "issues": [
+        "Model solution evidence appears incomplete and unrelated to the task"
+      ]
+    }
+  ],
+  "subpart_records_60": [
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "With reference to the given diagram, state the definition of an orbit. Earth",
+      "figure_ref": "Figure: Figure 2.1 Example of orbital motion \u2013 satellites revolving around",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "The study of orbits and trajectories of satellites and satellite launch vehicles is the most funda-\nmental topic of the subject of satellite technology and perh"
+        },
+        {
+          "block_id": "tb_53",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "Johannes Kepler, based on his lifetime study, gave a set of three empirical expressions that\nexplained planetary motion. These laws were later vindicated when N"
+        },
+        {
+          "block_id": "tb_374",
+          "page": 25,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "Thus, irrespective of the distance r of the satellite from the centre of the Earth, if the injection\nvelocity is equal to the \ufb01rst cosmic velocity, also sometim"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-001-72b21568"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "State the relationship between gravitational force and orbital motion for a satellite.",
+      "figure_ref": null,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_26",
+          "page": 4,
+          "role": "BODY",
+          "overlap_score": 0.7273,
+          "text_preview": "According to Newton\u2019s second law of motion, the force equals the product of mass and acceler-\nation. In the case of a satellite orbiting Earth, if the orbiting "
+        },
+        {
+          "block_id": "tb_537",
+          "page": 40,
+          "role": "BODY",
+          "overlap_score": 0.6364,
+          "text_preview": "Apogee: Point on the satellite orbit farthest from the centre of the Earth. The apogee distance is the\ndistance of the apogee point from the centre of the Earth"
+        },
+        {
+          "block_id": "tb_840",
+          "page": 67,
+          "role": "BODY",
+          "overlap_score": 0.6364,
+          "text_preview": "The Earth is not a perfect sphere and is \ufb02attened at the poles. The equatorial diameter\nis about 20\u201340 km more than the average polar diameter. Also, the equato"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-002-2976fd97"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "Describe the orbital conditions under which a satellite experiences an eclipse in satellite communication.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_497",
+          "page": 34,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "Again depending upon the intended mission, satellites may be placed in orbits at varying\ndistances from the surface of the Earth. Depending upon the distance, t"
+        },
+        {
+          "block_id": "tb_503",
+          "page": 36,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "Medium Earth orbit (MEO) satellites orbit at a distance of approximately 10 000 to\n20 000 km above the surface of the Earth. They have an orbital period of 6 to"
+        },
+        {
+          "block_id": "tb_516",
+          "page": 38,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "shifted westwards and the process of shift continues with successive revolutions, as shown\nin Figure 2.42. Depending upon the orbital parameters and speed of ro"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Provided syllabus excerpt discusses orbit categories but does not explicitly mention eclipse geometry; however the topic is within the satellite communication syllabus."
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-003-7bf75906"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Describe the orbital geometry and conditions that determine whether a satellite enters the Earth's shadow during an eclipse season.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_516",
+          "page": 38,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "shifted westwards and the process of shift continues with successive revolutions, as shown\nin Figure 2.42. Depending upon the orbital parameters and speed of ro"
+        },
+        {
+          "block_id": "tb_892",
+          "page": 73,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "With reference to satellites, an eclipse is said to occur when the sunlight fails to reach the\nsatellite\u2019s solar panel due to an obstruction from a celestial bo"
+        },
+        {
+          "block_id": "tb_598",
+          "page": 47,
+          "role": "BODY",
+          "overlap_score": 0.4375,
+          "text_preview": "1. Right ascension of the ascending node.\nThis parameter, as mentioned before, de\ufb01nes the\norientation of the orbital plane of the satellite. Due to the Earth\u2019s "
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.93,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-004-4ececb92"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "With reference to the given diagram, explain how the velocity of satellite A at points X and Y is determined using the vis-viva equation.",
+      "figure_ref": "Figure: Figure 2.23 Figure for Problem 2.8",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "MISMATCH(L3!=contracted:L2)",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_159",
+          "page": 13,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "9. Inclination. Inclination is the angle that the orbital plane of the satellite makes with\nthe Earths\u2019s equatorial plane. It is measured as follows. The line o"
+        },
+        {
+          "block_id": "tb_87",
+          "page": 7,
+          "role": "BODY",
+          "overlap_score": 0.375,
+          "text_preview": "The angular momentum of the satellite of mass m is given by mr2\u03c9, where \u03c9 is the angu-\nlar velocity of the satellite. This further implies that the product mr2\u03c9"
+        },
+        {
+          "block_id": "tb_374",
+          "page": 25,
+          "role": "BODY",
+          "overlap_score": 0.375,
+          "text_preview": "Thus, irrespective of the distance r of the satellite from the centre of the Earth, if the injection\nvelocity is equal to the \ufb01rst cosmic velocity, also sometim"
+        }
+      ],
+      "normalization_required": true,
+      "decision": "NORMALIZATION_REQUIRED",
+      "issues": [
+        "Vis-viva equation not explicitly listed in provided syllabus evidence; requires application beyond stated orbital velocity/angular momentum content"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-005-8dc740c5"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Explain how the velocity of a satellite at any point in an elliptical orbit is determined using the vis-viva equation.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_41",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "In the case of an elliptical orbit, the forces governing the motion of the satellite are the same.\nThe velocity at any point on an elliptical orbit at a distanc"
+        },
+        {
+          "block_id": "tb_87",
+          "page": 7,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "The angular momentum of the satellite of mass m is given by mr2\u03c9, where \u03c9 is the angu-\nlar velocity of the satellite. This further implies that the product mr2\u03c9"
+        },
+        {
+          "block_id": "tb_227",
+          "page": 18,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "The velocity of the satellite at any point in an elliptical orbit is given by"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-006-d2c7c964"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "Calculate the velocity of a satellite at a point in an elliptical orbit where its distance from the centre of the Earth is 25 000 km, given that the semi-major axis of the orbit is 25 000 km and Earth's gravitational parameter \u03bc is 3.986 \u00d7 1014 m3/s2.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_537",
+          "page": 40,
+          "role": "BODY",
+          "overlap_score": 0.7083,
+          "text_preview": "Apogee: Point on the satellite orbit farthest from the centre of the Earth. The apogee distance is the\ndistance of the apogee point from the centre of the Earth"
+        },
+        {
+          "block_id": "tb_540",
+          "page": 41,
+          "role": "BODY",
+          "overlap_score": 0.7083,
+          "text_preview": "Injection velocity: This is the horizontal velocity with which a satellite is injected into space by the\nlaunch vehicle with the intention of imparting a speci\ufb01"
+        },
+        {
+          "block_id": "tb_283",
+          "page": 20,
+          "role": "BODY",
+          "overlap_score": 0.6667,
+          "text_preview": "Please note: In Problems 2.6, 2.7 and 2.8, three different cases of satellites moving in\ncircular and elliptical orbits have been considered. Note that the velo"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-007-9a4cc54d"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Calculate the semi-major axis of an elliptical orbit given that the satellite\u2019s velocity at perigee is 9.8 km/s and its perigee distance from the centre of the Earth is 7 000 km. Use \u03bc = 398 600 km\u00b3/s\u00b2.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_540",
+          "page": 41,
+          "role": "BODY",
+          "overlap_score": 0.7727,
+          "text_preview": "Injection velocity: This is the horizontal velocity with which a satellite is injected into space by the\nlaunch vehicle with the intention of imparting a speci\ufb01"
+        },
+        {
+          "block_id": "tb_283",
+          "page": 20,
+          "role": "BODY",
+          "overlap_score": 0.6364,
+          "text_preview": "Please note: In Problems 2.6, 2.7 and 2.8, three different cases of satellites moving in\ncircular and elliptical orbits have been considered. Note that the velo"
+        },
+        {
+          "block_id": "tb_537",
+          "page": 40,
+          "role": "BODY",
+          "overlap_score": 0.6364,
+          "text_preview": "Apogee: Point on the satellite orbit farthest from the centre of the Earth. The apogee distance is the\ndistance of the apogee point from the centre of the Earth"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-008-8772f879"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "With reference to the given diagram, calculate the orbital period of a sun-synchronous satellite in a circular orbit at an altitude of 705 km above Earth, given Earth's radius 6378 km and Earth's gravitational parameter \u03bc = 3.986 \u00d7 1014 m3/s2.",
+      "figure_ref": "Figure: Figure 2.42 Earth coverage of sun-synchronous satellites",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_374",
+          "page": 25,
+          "role": "BODY",
+          "overlap_score": 0.4583,
+          "text_preview": "Thus, irrespective of the distance r of the satellite from the centre of the Earth, if the injection\nvelocity is equal to the \ufb01rst cosmic velocity, also sometim"
+        },
+        {
+          "block_id": "tb_503",
+          "page": 36,
+          "role": "BODY",
+          "overlap_score": 0.4583,
+          "text_preview": "Medium Earth orbit (MEO) satellites orbit at a distance of approximately 10 000 to\n20 000 km above the surface of the Earth. They have an orbital period of 6 to"
+        },
+        {
+          "block_id": "tb_539",
+          "page": 41,
+          "role": "BODY",
+          "overlap_score": 0.4583,
+          "text_preview": "Equatorial orbit: An orbit in which the satellite\u2019s orbital plane coincides with the Earth\u2019s equatorial\nplane\nEquinox: An equinox is said to occur when the angl"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-009-7712e137"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Calculate the orbital period of a satellite in an elliptical orbit with a semi-major axis of 26 560 km, given Earth's gravitational parameter \u03bc = 3.986 \u00d7 1014 m3/s2.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_540",
+          "page": 41,
+          "role": "BODY",
+          "overlap_score": 0.6111,
+          "text_preview": "Injection velocity: This is the horizontal velocity with which a satellite is injected into space by the\nlaunch vehicle with the intention of imparting a speci\ufb01"
+        },
+        {
+          "block_id": "tb_93",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "According to the Kepler\u2019s third law, also known as the law of periods, the square of the time\nperiod of any satellite is proportional to the cube of the semi-ma"
+        },
+        {
+          "block_id": "tb_537",
+          "page": 40,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "Apogee: Point on the satellite orbit farthest from the centre of the Earth. The apogee distance is the\ndistance of the apogee point from the centre of the Earth"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-010-98c6bd76"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "Analyse the relationship between orbital period and semi-major axis for a satellite in a circular orbit using Kepler's third law T = 2\u03c0a^(3/2)/\u221a\u03bc.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_93",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.7222,
+          "text_preview": "According to the Kepler\u2019s third law, also known as the law of periods, the square of the time\nperiod of any satellite is proportional to the cube of the semi-ma"
+        },
+        {
+          "block_id": "tb_540",
+          "page": 41,
+          "role": "BODY",
+          "overlap_score": 0.7222,
+          "text_preview": "Injection velocity: This is the horizontal velocity with which a satellite is injected into space by the\nlaunch vehicle with the intention of imparting a speci\ufb01"
+        },
+        {
+          "block_id": "tb_537",
+          "page": 40,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "Apogee: Point on the satellite orbit farthest from the centre of the Earth. The apogee distance is the\ndistance of the apogee point from the centre of the Earth"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.94,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-011-1465916b"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Analyse the relationship between orbital altitude and orbital period for circular Earth orbits by comparing a satellite at 705 km altitude with a geostationary satellite at 35 786 km altitude.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_374",
+          "page": 25,
+          "role": "BODY",
+          "overlap_score": 0.6667,
+          "text_preview": "Thus, irrespective of the distance r of the satellite from the centre of the Earth, if the injection\nvelocity is equal to the \ufb01rst cosmic velocity, also sometim"
+        },
+        {
+          "block_id": "tb_503",
+          "page": 36,
+          "role": "BODY",
+          "overlap_score": 0.6667,
+          "text_preview": "Medium Earth orbit (MEO) satellites orbit at a distance of approximately 10 000 to\n20 000 km above the surface of the Earth. They have an orbital period of 6 to"
+        },
+        {
+          "block_id": "tb_497",
+          "page": 34,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "Again depending upon the intended mission, satellites may be placed in orbits at varying\ndistances from the surface of the Earth. Depending upon the distance, t"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-012-4f886d11"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "With reference to the given diagram, analyse the structural relationship between the original elliptical orbit and the lowered apogee orbit by comparing the apogee distance reduction of 8000 km with the unchanged perigee distance.",
+      "figure_ref": "Figure: Figure 3.16 Figure for Problem 3.4",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_406",
+          "page": 28,
+          "role": "BODY",
+          "overlap_score": 0.4762,
+          "text_preview": "Problem 2.15\nA satellite launched with an injection velocity of v1 from a point above the surface of the\nEarth at a distance r from the centre of the Earth atta"
+        },
+        {
+          "block_id": "tb_87",
+          "page": 7,
+          "role": "BODY",
+          "overlap_score": 0.4286,
+          "text_preview": "The angular momentum of the satellite of mass m is given by mr2\u03c9, where \u03c9 is the angu-\nlar velocity of the satellite. This further implies that the product mr2\u03c9"
+        },
+        {
+          "block_id": "tb_198",
+          "page": 16,
+          "role": "BODY",
+          "overlap_score": 0.4286,
+          "text_preview": "Problem 2.3\nA satellite is moving in an elliptical orbit with the major axis equal to 42 000 km. If the\nperigee distance is 8000 km, \ufb01nd the apogee and the orbi"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-013-573d63d0"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Analyse the trade-off between perigee-raising thrust magnitude and the orbital point at which the thrust is applied for an elliptical Earth orbit.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "UNDER_WEIGHTED"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_379",
+          "page": 26,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "For injection velocity greater than the \ufb01rst cosmic velocity and less than the second cosmic\nvelocity, i.e. V > \u221a(\u03bc/r) and V < \u221a(2\u03bc/r), the orbit is elliptical "
+        },
+        {
+          "block_id": "tb_540",
+          "page": 41,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "Injection velocity: This is the horizontal velocity with which a satellite is injected into space by the\nlaunch vehicle with the intention of imparting a speci\ufb01"
+        },
+        {
+          "block_id": "tb_720",
+          "page": 57,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "Problem 3.5\nA certain satellite is moving in an elliptical orbit with apogee and perigee distances of\n15 000 km and 7000 km respectively. It is intended to incr"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "4 marks is insufficient for a rigorous analytical trade-off involving thrust magnitude versus application point; better suited to 8\u201310 marks"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-014-1f9a0797"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of applying a perigee-raising thrust at perigee rather than at apogee for increasing the perigee distance of an elliptical Earth orbit from 7000 km to 8000 km, given apogee distance 15 000 km, Earth radius 6378 km, and gravitational parameter \u03bc = 39.8 \u00d7 1013 m3/s2.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_720",
+          "page": 57,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "Problem 3.5\nA certain satellite is moving in an elliptical orbit with apogee and perigee distances of\n15 000 km and 7000 km respectively. It is intended to incr"
+        },
+        {
+          "block_id": "tb_634",
+          "page": 51,
+          "role": "BODY",
+          "overlap_score": 0.4815,
+          "text_preview": "4. Shape of the elliptical orbit.\nThe apogee and perigee distances fully specify the shape\nof the orbit as the other parameters such as eccentricity e and the s"
+        },
+        {
+          "block_id": "tb_537",
+          "page": 40,
+          "role": "BODY",
+          "overlap_score": 0.4444,
+          "text_preview": "Apogee: Point on the satellite orbit farthest from the centre of the Earth. The apogee distance is the\ndistance of the apogee point from the centre of the Earth"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-015-b1ded4ec"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of using the vis-viva equation v = \u221a[\u03bc(2/r \u2212 1/a)] to determine the velocity change required for raising perigee in an elliptical Earth orbit.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_678",
+          "page": 55,
+          "role": "BODY",
+          "overlap_score": 0.5882,
+          "text_preview": "Problem 3.3\nA satellite is launched into an eccentric (e = 0.69) elliptical orbit. The line joining the perigee\nand centre of the Earth makes an angle of 60\u25e6wit"
+        },
+        {
+          "block_id": "tb_379",
+          "page": 26,
+          "role": "BODY",
+          "overlap_score": 0.4706,
+          "text_preview": "For injection velocity greater than the \ufb01rst cosmic velocity and less than the second cosmic\nvelocity, i.e. V > \u221a(\u03bc/r) and V < \u221a(2\u03bc/r), the orbit is elliptical "
+        },
+        {
+          "block_id": "tb_720",
+          "page": 57,
+          "role": "BODY",
+          "overlap_score": 0.4706,
+          "text_preview": "Problem 3.5\nA certain satellite is moving in an elliptical orbit with apogee and perigee distances of\n15 000 km and 7000 km respectively. It is intended to incr"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-016-1990c820"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "With reference to the given diagram, evaluate the suitability of operating an Earth station in the southern hemisphere during a lunar eclipse when the Moon\u2019s shadow passes across the satellite, considering battery recharging interruption and backup power requirements.",
+      "figure_ref": "Figure: Figure 3.37 Lunar eclipse",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_886",
+          "page": 72,
+          "role": "BODY",
+          "overlap_score": 0.3793,
+          "text_preview": "There are times when the satellites do not receive solar radiation due to obstruction from a\ncelestial body. During these periods the satellites operate using o"
+        },
+        {
+          "block_id": "tb_892",
+          "page": 73,
+          "role": "BODY",
+          "overlap_score": 0.3793,
+          "text_preview": "With reference to satellites, an eclipse is said to occur when the sunlight fails to reach the\nsatellite\u2019s solar panel due to an obstruction from a celestial bo"
+        },
+        {
+          "block_id": "tb_900",
+          "page": 75,
+          "role": "BODY",
+          "overlap_score": 0.3448,
+          "text_preview": "the moon\u2019s shadow passes across the satellite (Figure 3.37). This is much less common and\noccurs once in 29 years. In fact, for all practical purposes, when an "
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Question references lunar eclipse/Moon's shadow, which prescribed syllabus explicitly states is much less common (once in 29 years) and practically ignored; Earth station hemisphere is irrelevant to satellite eclipse/battery operation."
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-017-aa9a0016"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Evaluate the suitability of using the spherical Earth approximation to compute the azimuth angle A\u2032 for a geostationary satellite link.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_773",
+          "page": 59,
+          "role": "BODY",
+          "overlap_score": 0.4286,
+          "text_preview": "In the last chapter, the various types of satellite orbits were discussed, the prominent among\nthem being the low Earth circular orbits, elliptical eccentric or"
+        },
+        {
+          "block_id": "tb_892",
+          "page": 73,
+          "role": "BODY",
+          "overlap_score": 0.4286,
+          "text_preview": "With reference to satellites, an eclipse is said to occur when the sunlight fails to reach the\nsatellite\u2019s solar panel due to an obstruction from a celestial bo"
+        },
+        {
+          "block_id": "tb_904",
+          "page": 75,
+          "role": "BODY",
+          "overlap_score": 0.4286,
+          "text_preview": "The look angles of a satellite refer to the coordinates to which an Earth station must be\npointed in order to communicate with the satellite and are expressed i"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-018-e132af2d"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "Design a link-budget model for a geostationary satellite downlink that explicitly accounts for atmospheric attenuation during a solar eclipse, satisfying a minimum carrier-to-noise ratio of 12 dB at the Earth station receiver.",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D4",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_ADVANCED",
+        "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "OVER_WEIGHTED"
+      },
+      "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_892",
+          "page": 73,
+          "role": "BODY",
+          "overlap_score": 0.36,
+          "text_preview": "With reference to satellites, an eclipse is said to occur when the sunlight fails to reach the\nsatellite\u2019s solar panel due to an obstruction from a celestial bo"
+        },
+        {
+          "block_id": "tb_497",
+          "page": 34,
+          "role": "BODY",
+          "overlap_score": 0.28,
+          "text_preview": "Again depending upon the intended mission, satellites may be placed in orbits at varying\ndistances from the surface of the Earth. Depending upon the distance, t"
+        },
+        {
+          "block_id": "tb_634",
+          "page": 51,
+          "role": "BODY",
+          "overlap_score": 0.28,
+          "text_preview": "4. Shape of the elliptical orbit.\nThe apogee and perigee distances fully specify the shape\nof the orbit as the other parameters such as eccentricity e and the s"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Requires atmospheric attenuation data specific to solar eclipse not covered in syllabus",
+        "Task may be too extensive for 6\u2011mark allocation"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-019-31382c40"
+    },
+    {
+      "paper": "BEC714A",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Formulate a closed-form expression for the slant range from an Earth station to a geostationary satellite using Earth radius, satellite orbital radius, and central angle, satisfying the spherical-Earth assumption and requiring no iterative solution.",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "MISMATCH(L5!=contracted:L6)",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_347",
+          "page": 24,
+          "role": "BODY",
+          "overlap_score": 0.36,
+          "text_preview": "Solution: The product of the distance of a satellite from the centre of the Earth and the\ncomponent of velocity vector in the direction of local horizontal at t"
+        },
+        {
+          "block_id": "tb_497",
+          "page": 34,
+          "role": "BODY",
+          "overlap_score": 0.36,
+          "text_preview": "Again depending upon the intended mission, satellites may be placed in orbits at varying\ndistances from the surface of the Earth. Depending upon the distance, t"
+        },
+        {
+          "block_id": "tb_604",
+          "page": 48,
+          "role": "BODY",
+          "overlap_score": 0.36,
+          "text_preview": "where D = diameter of the Earth. It is clear from the above expression that the perturbation\nis zero only in the case of the inclination angle being 90\u25e6. Also, "
+        }
+      ],
+      "normalization_required": true,
+      "decision": "NORMALIZATION_REQUIRED",
+      "issues": [
+        "Model solution provided is unrelated to the asked slant\u2011range expression"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.93,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-020-b53ac446"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "With reference to the given diagram, state the four categories of views of artificial intelligence.",
+      "figure_ref": "Figure: Diagram from page 2",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_13",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.3636,
+          "text_preview": "Figure 1.1 Some definitions of artificial intelligence, organized into four categories."
+        },
+        {
+          "block_id": "tb_65",
+          "page": 4,
+          "role": "BODY",
+          "overlap_score": 0.3636,
+          "text_preview": "\u2022 \nFor artificial intelligence to succeed, we need two things: intelligence and an artifact. \nThe computer has been the artifact(object) of choice. \n\u2022 \nThe firs"
+        },
+        {
+          "block_id": "tb_76",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.3636,
+          "text_preview": "The birth of artificial intelligence (AI) in 1956 is commonly associated with the \nDartmouth Conference, a seminal event that took place at Dartmouth College in"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-021-2ddfb601"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Define the 'Thinking Rationally' view of artificial intelligence.",
+      "figure_ref": null,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_53",
+          "page": 3,
+          "role": "BODY",
+          "overlap_score": 0.5714,
+          "text_preview": "both goals; If no rain, then my rational behaviour fails to achieve the 2nd goal \n\u2022 \nThe successfulness of \u201cbehave rationally\u201d is limited by my knowledge and be"
+        },
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.4286,
+          "text_preview": "Module 1 \nIntroduction to Artificial Intelligence \n\u2022 \nHomo Sapiens : The name is Latin for \"wise man\u201c \n\u2022 \nPhilosophy of AI - \u201cCan a machine think and behave lik"
+        },
+        {
+          "block_id": "tb_6",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.4286,
+          "text_preview": "i. \nThinking humanly \nii. \nThinking rationally \niii. \nActing humanly \niv. \nActing rationally \nThinking Humanly \nThinking Rationally \n\u201cThe exciting new effort to"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-022-e4d57232"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "Describe the capabilities a computer must possess to exhibit intelligent behaviour as defined in introductory AI concepts.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.25,
+          "text_preview": "Module 1 \nIntroduction to Artificial Intelligence \n\u2022 \nHomo Sapiens : The name is Latin for \"wise man\u201c \n\u2022 \nPhilosophy of AI - \u201cCan a machine think and behave lik"
+        },
+        {
+          "block_id": "tb_14",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.25,
+          "text_preview": "i. \nActing humanly: The Turing Test approach \n\uf0b7 Turing (1950) developed \"Computing machinery and intelligence\": \n\uf0b7 \"Can machines think?\" or \"Can machines behave"
+        },
+        {
+          "block_id": "tb_19",
+          "page": 2,
+          "role": "BODY",
+          "overlap_score": 0.25,
+          "text_preview": "The computer would need to posses the following capabilities:"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-023-303a8f1b"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Explain how introspection can be employed to develop computational models of human cognition in artificial intelligence.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_ADVANCED",
+        "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "PARTIAL_EXTRAPOLATION",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.4167,
+          "text_preview": "Module 1 \nIntroduction to Artificial Intelligence \n\u2022 \nHomo Sapiens : The name is Latin for \"wise man\u201c \n\u2022 \nPhilosophy of AI - \u201cCan a machine think and behave lik"
+        },
+        {
+          "block_id": "tb_14",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.25,
+          "text_preview": "i. \nActing humanly: The Turing Test approach \n\uf0b7 Turing (1950) developed \"Computing machinery and intelligence\": \n\uf0b7 \"Can machines think?\" or \"Can machines behave"
+        },
+        {
+          "block_id": "tb_71",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.25,
+          "text_preview": "\u2022 \nIn 1957, B. F. Skinner published Verbal Behaviour. This was a comprehensive, \ndetailed account of the behaviourist approach to language learning, written by "
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Syllabus does not explicitly cover introspection; answer relies on extrapolation"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-024-3caaa392"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "Describe the evolution of artificial intelligence from 1952 to 1979, highlighting the shift from early enthusiasm to knowledge-based systems.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_84",
+          "page": 6,
+          "role": "BODY",
+          "overlap_score": 0.5333,
+          "text_preview": "The period from 1969 to 1979 in the history of artificial intelligence (AI) is \ncharacterized by a focus on knowledge-based systems, with researchers exploring "
+        },
+        {
+          "block_id": "tb_80",
+          "page": 6,
+          "role": "BODY",
+          "overlap_score": 0.4667,
+          "text_preview": "The period from 1952 to 1969 in the history of artificial intelligence (AI) was \ncharacterized by early enthusiasm and great expectations. Researchers during th"
+        },
+        {
+          "block_id": "tb_89",
+          "page": 6,
+          "role": "BODY",
+          "overlap_score": 0.4,
+          "text_preview": "The period from 1987 to the present has seen the adoption of the scientific method in \nthe field of artificial intelligence (AI), reflecting a more rigorous and"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-025-d2fbacee"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Explain how expert systems commercialized artificial intelligence during the 1980s.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_3",
+          "page": 1,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "Module 1 \nIntroduction to Artificial Intelligence \n\u2022 \nHomo Sapiens : The name is Latin for \"wise man\u201c \n\u2022 \nPhilosophy of AI - \u201cCan a machine think and behave lik"
+        },
+        {
+          "block_id": "tb_84",
+          "page": 6,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "The period from 1969 to 1979 in the history of artificial intelligence (AI) is \ncharacterized by a focus on knowledge-based systems, with researchers exploring "
+        },
+        {
+          "block_id": "tb_74",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.4,
+          "text_preview": "The gestation of artificial intelligence (AI) during the period from 1943 to 1955 marked \nthe early theoretical and conceptual groundwork for the field. This pe"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-026-303b2133"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "Determine the minimum number of independent experimental trials required to demonstrate, with 95% confidence, that a new AI algorithm improves performance over a baseline by at least 2% on a given benchmark, assuming the standard deviation of the performance differences is 3%.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_219",
+          "page": 17,
+          "role": "BODY",
+          "overlap_score": 0.2,
+          "text_preview": "agent is doing determines improvements for the performance element\uf020\n\uf0b7 Critic tells how the agent is doing wrt. performance standard\uf020\n\uf0b7 Problem generator: sugges"
+        },
+        {
+          "block_id": "tb_70",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.16,
+          "text_preview": "\u2022 \nKtesibios of Alexandria (c. 250 B.C.) built the first self-controlling machine: a water \nclock with a regulator that maintained a constant flow rate. This in"
+        },
+        {
+          "block_id": "tb_76",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.16,
+          "text_preview": "The birth of artificial intelligence (AI) in 1956 is commonly associated with the \nDartmouth Conference, a seminal event that took place at Dartmouth College in"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Model solution includes unrelated historical content"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-027-a9c34ab0"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Determine the total number of possible deterministic policies for an autonomous agent operating in a 3\u00d73 grid world (9 distinct states) where in each state the agent can choose one of four actions (up, down, left, right).",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.3077,
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Functi"
+        },
+        {
+          "block_id": "tb_197",
+          "page": 15,
+          "role": "BODY",
+          "overlap_score": 0.3077,
+          "text_preview": "\u2022 \nThe knowledge of the current state environment is not always sufficient to decide for \nan agent to what to do. \n\u2022 \nThe agent needs to know its goal which des"
+        },
+        {
+          "block_id": "tb_113",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.2692,
+          "text_preview": "\u2022 \nThe performance measure that defines the criterion of success. \n\u2022 \nThe agent's prior knowledge of the environment. \n\u2022 \nThe actions that the agent can perform"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Model solution content is unrelated to the asked combinatorial calculation"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-028-45e6181e"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "With reference to the given diagram, construct the complete agent function table for a vacuum-cleaner agent operating in a two-room environment (Room A and Room B) where each percept consists of the current room location and its status (Clean or Dirty), and the available actions are Left, Right, Suck, and NoOp; enumerate all possible percept sequences of length two and specify the action for each sequence.",
+      "figure_ref": "Figure: Diagram from page 8",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.3953,
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Functi"
+        },
+        {
+          "block_id": "tb_113",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.3023,
+          "text_preview": "\u2022 \nThe performance measure that defines the criterion of success. \n\u2022 \nThe agent's prior knowledge of the environment. \n\u2022 \nThe actions that the agent can perform"
+        },
+        {
+          "block_id": "tb_197",
+          "page": 15,
+          "role": "BODY",
+          "overlap_score": 0.3023,
+          "text_preview": "\u2022 \nThe knowledge of the current state environment is not always sufficient to decide for \nan agent to what to do. \n\u2022 \nThe agent needs to know its goal which des"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-029-bc1dfce9"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Determine the total number of distinct agent functions for a vacuum-cleaner agent operating in a two-room environment where each room can be either clean or dirty, the agent perceives its current room location and the cleanliness status of that room, and the agent can perform one of three actions: Left, Right, or Suck.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.4286,
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Functi"
+        },
+        {
+          "block_id": "tb_113",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.3143,
+          "text_preview": "\u2022 \nThe performance measure that defines the criterion of success. \n\u2022 \nThe agent's prior knowledge of the environment. \n\u2022 \nThe actions that the agent can perform"
+        },
+        {
+          "block_id": "tb_116",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.3143,
+          "text_preview": "\u2022 The \u201cgeography\u201d of the environment is known a priori (Figure 2.2) but the dirt distri- \nbution and the initial location of the agent are not. Clean squares st"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-030-8028ec0f"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "Compare the rationality of a utility\u0000based agent and a goal\u0000based agent when both receive the same percept sequence, focusing on how each selects actions and how this affects the agent\u2019s performance measure.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_209",
+          "page": 16,
+          "role": "BODY",
+          "overlap_score": 0.4348,
+          "text_preview": "\u2022 \nThese agents are similar to the goal-based agent but provide an extra component of \nutility measurement which makes them different by providing a measure of "
+        },
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.3913,
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Functi"
+        },
+        {
+          "block_id": "tb_113",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.3913,
+          "text_preview": "\u2022 \nThe performance measure that defines the criterion of success. \n\u2022 \nThe agent's prior knowledge of the environment. \n\u2022 \nThe actions that the agent can perform"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Model solution is poorly organized and does not provide a clear side\u2011by\u2011side comparison of rationality",
+        "Includes irrelevant definitions (percept, percept sequence, agent function) that do not directly answer the question",
+        "Lacks explicit discussion of how each agent\u2019s action\u2011selection mechanism impacts the performance measure"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-031-af13ad12"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Analyse the structural relationship between a rational agent and an omniscient agent with respect to action selection under uncertainty.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_61",
+          "page": 4,
+          "role": "BODY",
+          "overlap_score": 0.3333,
+          "text_preview": "\u2022 \nHow should we make decisions so as to maximize payoff? \n\u2022 \nEconomics is the study of how people make choices that lead to preferred \noutcomes(utility). \n\u2022 \nD"
+        },
+        {
+          "block_id": "tb_113",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.3333,
+          "text_preview": "\u2022 \nThe performance measure that defines the criterion of success. \n\u2022 \nThe agent's prior knowledge of the environment. \n\u2022 \nThe actions that the agent can perform"
+        },
+        {
+          "block_id": "tb_117",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.3333,
+          "text_preview": "\u2022 The only available actions are Left , Right , and Suck . \n\u2022 The agent correctly perceives its location and whether that location contains dirt. \nWe claim that"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.93,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-032-32ed1bca"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "With reference to the given diagram, analyse the structural relationship between stochastic and deterministic task environments by comparing how uncertainty about outcomes is quantified in each environment type.",
+      "figure_ref": "Figure: Diagram from page 12",
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_137",
+          "page": 11,
+          "role": "BODY",
+          "overlap_score": 0.3043,
+          "text_preview": "o A task environment is stochastic if uncertainty about outcomes is quantified in"
+        },
+        {
+          "block_id": "tb_61",
+          "page": 4,
+          "role": "BODY",
+          "overlap_score": 0.2609,
+          "text_preview": "\u2022 \nHow should we make decisions so as to maximize payoff? \n\u2022 \nEconomics is the study of how people make choices that lead to preferred \noutcomes(utility). \n\u2022 \nD"
+        },
+        {
+          "block_id": "tb_139",
+          "page": 11,
+          "role": "BODY",
+          "overlap_score": 0.2609,
+          "text_preview": "possible outcomes, but no probabilities are attached to them. \nIn a multi-agent environment we ignore uncertainty that arises from the actions of other \nagents "
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-033-43c27fac"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Compare a deterministic agent program that bases its action on the entire percept history with a reactive agent program that uses only the current percept, analysing their computational complexity (time and space) and their suitability for real-time environments.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_180",
+          "page": 13,
+          "role": "BODY",
+          "overlap_score": 0.3571,
+          "text_preview": "\u2022 \nThe Simple reflex agents are the simplest agents. These agents take decisions on the \nbasis of the current percepts and ignore the rest of the percept histor"
+        },
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.3214,
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Functi"
+        },
+        {
+          "block_id": "tb_171",
+          "page": 12,
+          "role": "BODY",
+          "overlap_score": 0.3214,
+          "text_preview": "o Input: current percepts \no Output: action \no Program: manipulates input to produce output. \n\uf0b7 The agent function takes the entire percept history as input\uf020\n\uf0b7 "
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-034-b88a7b09"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of a simple reflex agent for a static and discrete vacuum-cleaner environment with respect to its condition-action rule and dependence on full observability.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_180",
+          "page": 13,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "\u2022 \nThe Simple reflex agents are the simplest agents. These agents take decisions on the \nbasis of the current percepts and ignore the rest of the percept histor"
+        },
+        {
+          "block_id": "tb_101",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.3182,
+          "text_preview": "Percept \u2212 It is agent\u2019s perceptual inputs at a given instance. \nPercept Sequence \u2212 It is the history of all that an agent has perceived till date. \nAgent Functi"
+        },
+        {
+          "block_id": "tb_113",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.3182,
+          "text_preview": "\u2022 \nThe performance measure that defines the criterion of success. \n\u2022 \nThe agent's prior knowledge of the environment. \n\u2022 \nThe actions that the agent can perform"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Model solution is unfocused and includes unrelated definitions",
+        "Does not directly evaluate suitability of simple reflex agent for the given environment",
+        "Lacks clear condition-action rule discussion and observability dependence"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-035-75959a56"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of classifying a taxi-driving task environment as dynamic and continuous with respect to state representation, time progression, percept acquisition, and action execution.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_147",
+          "page": 11,
+          "role": "BODY",
+          "overlap_score": 0.381,
+          "text_preview": "\uf0b7 Ex: crossword puzzles are static, taxi driving is dynamic \nThe task environment is semidynamic if the environment itself does not change \nwith time, but the a"
+        },
+        {
+          "block_id": "tb_126",
+          "page": 10,
+          "role": "BODY",
+          "overlap_score": 0.2857,
+          "text_preview": "What is the driving environment that the taxi will face? Any taxi driver must deal with a \nvariety of roads, ranging from rural lanes and urban alleys to 12-lan"
+        },
+        {
+          "block_id": "tb_130",
+          "page": 10,
+          "role": "BODY",
+          "overlap_score": 0.2857,
+          "text_preview": "o \u201drelevant\u201d depends on the performance measure \no no need to maintain internal state to keep track of the environment \n\uf0b7 A task environment may be partially ob"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.93,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-036-e07279d1"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "With reference to the given diagram, evaluate the suitability of the model\u0000based reflex agent for the braking problem where the internal state consists only of the previous percept and the agent must track the distance to an approaching obstacle, with respect to its ability to maintain an internal world state, update that state using the model, and select actions via condition\u0000action rules.",
+      "figure_ref": "Figure: Diagram from page 15",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_113",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.2683,
+          "text_preview": "\u2022 \nThe performance measure that defines the criterion of success. \n\u2022 \nThe agent's prior knowledge of the environment. \n\u2022 \nThe actions that the agent can perform"
+        },
+        {
+          "block_id": "tb_197",
+          "page": 15,
+          "role": "BODY",
+          "overlap_score": 0.2683,
+          "text_preview": "\u2022 \nThe knowledge of the current state environment is not always sufficient to decide for \nan agent to what to do. \n\u2022 \nThe agent needs to know its goal which des"
+        },
+        {
+          "block_id": "tb_180",
+          "page": 13,
+          "role": "BODY",
+          "overlap_score": 0.2439,
+          "text_preview": "\u2022 \nThe Simple reflex agents are the simplest agents. These agents take decisions on the \nbasis of the current percepts and ignore the rest of the percept histor"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-037-11923cec"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Evaluate the suitability of a goal\u0000based agent for navigating a robot in a dynamic, partially observable warehouse where the goal is to retrieve a specific item located behind movable obstacles, considering the agent\u2019s need for planning, state monitoring, and replanning.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_197",
+          "page": 15,
+          "role": "BODY",
+          "overlap_score": 0.2857,
+          "text_preview": "\u2022 \nThe knowledge of the current state environment is not always sufficient to decide for \nan agent to what to do. \n\u2022 \nThe agent needs to know its goal which des"
+        },
+        {
+          "block_id": "tb_180",
+          "page": 13,
+          "role": "BODY",
+          "overlap_score": 0.2143,
+          "text_preview": "\u2022 \nThe Simple reflex agents are the simplest agents. These agents take decisions on the \nbasis of the current percepts and ignore the rest of the percept histor"
+        },
+        {
+          "block_id": "tb_184",
+          "page": 14,
+          "role": "BODY",
+          "overlap_score": 0.2143,
+          "text_preview": "Model-based reflex agent \nThe Model-based agent can work in a partially observable environment, and track the \nsituation. \nA model-based agent has two important"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.85,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-038-4063e77d"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "Design a utility\u0000based agent architecture for an autonomous delivery drone operating in a city, satisfying the constraints that (i) the drone must never enter designated no\u0000fly zones, (ii) its battery level must remain above 20 % at all times, and (iii) the total delivery time should be minimised. Specify the state representation, a utility function, and the decision\u0000making algorithm, and explain how the architecture meets the stated constraints.",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_61",
+          "page": 4,
+          "role": "BODY",
+          "overlap_score": 0.1778,
+          "text_preview": "\u2022 \nHow should we make decisions so as to maximize payoff? \n\u2022 \nEconomics is the study of how people make choices that lead to preferred \noutcomes(utility). \n\u2022 \nD"
+        },
+        {
+          "block_id": "tb_70",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.1778,
+          "text_preview": "\u2022 \nKtesibios of Alexandria (c. 250 B.C.) built the first self-controlling machine: a water \nclock with a regulator that maintained a constant flow rate. This in"
+        },
+        {
+          "block_id": "tb_191",
+          "page": 15,
+          "role": "BODY",
+          "overlap_score": 0.1778,
+          "text_preview": "the other cars are if it can\u2019t see them all at once. And for any driving to be possible at \nall, the agent needs to keep track of where its keys are.\uf020\n\uf0b7 Updatin"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-039-a81c8660"
+    },
+    {
+      "paper": "BAD402",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Design a utility function for an autonomous delivery drone that must balance delivery urgency against battery-reserve safety, satisfying the constraint that U(s) = wg \u00d7 G(s) + ws \u00d7 S(s) where G(s) measures goal importance and S(s) measures likelihood of successful mission completion, meeting the requirement that the function explicitly quantifies the trade-off between goal importance and probability of success.",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_61",
+          "page": 4,
+          "role": "BODY",
+          "overlap_score": 0.1667,
+          "text_preview": "\u2022 \nHow should we make decisions so as to maximize payoff? \n\u2022 \nEconomics is the study of how people make choices that lead to preferred \noutcomes(utility). \n\u2022 \nD"
+        },
+        {
+          "block_id": "tb_63",
+          "page": 4,
+          "role": "BODY",
+          "overlap_score": 0.1667,
+          "text_preview": "\u2022 \nBehaviorism movement, led by John Watson(1878-1958). Behaviorists insisted on \nstudying only objective measures of the percepts(stimulus) given to an animal "
+        },
+        {
+          "block_id": "tb_70",
+          "page": 5,
+          "role": "BODY",
+          "overlap_score": 0.1667,
+          "text_preview": "\u2022 \nKtesibios of Alexandria (c. 250 B.C.) built the first self-controlling machine: a water \nclock with a regulator that maintained a constant flow rate. This in"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "Model solution includes unrelated syllabus items (behaviorism, historical inventions) not pertinent to utility function design"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-040-643bc967"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "With reference to the given diagram, state the defining characteristic of supervised learning.",
+      "figure_ref": "Figure: Diagram from page 4",
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_6",
+          "page": 3,
+          "role": "BODY",
+          "overlap_score": 0.4,
+          "text_preview": "the hidden pattern or structure from the data.\n3. Semi supervised learning-combines a small amount of labeled data with a"
+        },
+        {
+          "block_id": "tb_15",
+          "page": 7,
+          "role": "BODY",
+          "overlap_score": 0.4,
+          "text_preview": "\u2022 Supervised learning adapts a system such that for a given input data it \nproduces a target output. \n\u2022 The learning data is made up of tuples (attributes, labe"
+        },
+        {
+          "block_id": "tb_19",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.4,
+          "text_preview": "\u2022 Semi-supervised learning first uses unlabeled data to learn a feature \nrepresentation of the input data and then uses the learned feature \nrepresentation to s"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-041-b3df4ec7"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q1",
+      "subpart_id": "module_1_Q1(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Define clustering in unsupervised learning.",
+      "figure_ref": null,
+      "contracted_bloom": "L1",
+      "verified_bloom": "L1",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_17",
+          "page": 8,
+          "role": "BODY",
+          "overlap_score": 0.75,
+          "text_preview": "\u2022 Unsupervised learning involves data that comprises of input vectors \nwithout any target output. \n\u2022 There are different objectives in unsupervised learning, su"
+        },
+        {
+          "block_id": "tb_5",
+          "page": 3,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "1. Supervised learning - Every data-point has a target variable.\n2. Unsupervised learning - Data-points have no target variable. Need to identify"
+        },
+        {
+          "block_id": "tb_7",
+          "page": 3,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "large amount of unlabeled data to generate an appropriate function or \nclassifier.\n\u2022 Supervised:  Classification and Regression\n\u2022 Unsupervised: Clustering and d"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.98,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-042-18abf835"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO1",
+      "question_text": "Explain how a semi\u0000supervised learning algorithm can use a small labeled set together with a large unlabeled set to learn a classifier, mentioning at least one common approach.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_167",
+          "page": 70,
+          "role": "BODY",
+          "overlap_score": 0.4091,
+          "text_preview": "How Learning Differs from Pure Optimization\n\u2022 Surrogate Loss Functions and Early Stopping:\n\u2022 Sometimes, direct minimization of desired metrics (like classificat"
+        },
+        {
+          "block_id": "tb_19",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.3636,
+          "text_preview": "\u2022 Semi-supervised learning first uses unlabeled data to learn a feature \nrepresentation of the input data and then uses the learned feature \nrepresentation to s"
+        },
+        {
+          "block_id": "tb_132",
+          "page": 52,
+          "role": "BODY",
+          "overlap_score": 0.3636,
+          "text_preview": "\u2022 The exceptional performance of deep models can be mainly attributed to their \nflexibility in representing a rich set of highly nonlinear functions as well as "
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.93,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-043-ee3067d5"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_1_Q2",
+      "subpart_id": "module_1_Q2(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO1",
+      "question_text": "Explain how an agent in reinforcement learning learns an optimal policy through interaction with an environment using rewards.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_21",
+          "page": 10,
+          "role": "BODY",
+          "overlap_score": 0.5714,
+          "text_preview": "\u2022 Reinforcement learning (RL) is a type of machine learning where an \nagent learns to make decisions by interacting with an environment to \nmaximize a reward.\n\u2022"
+        },
+        {
+          "block_id": "tb_19",
+          "page": 9,
+          "role": "BODY",
+          "overlap_score": 0.2857,
+          "text_preview": "\u2022 Semi-supervised learning first uses unlabeled data to learn a feature \nrepresentation of the input data and then uses the learned feature \nrepresentation to s"
+        },
+        {
+          "block_id": "tb_76",
+          "page": 25,
+          "role": "BODY",
+          "overlap_score": 0.2143,
+          "text_preview": "\u2022 Error functions (that measure how incorrect our models are) can be \nthought of as functions of bias, variance, and irreducible error.\n\u2022 Mathematically put, th"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-044-9da78057"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "With reference to the given diagram, explain how high variance in a model leads to overfitting of training data.",
+      "figure_ref": "Figure: Diagram from page 17",
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_49",
+          "page": 17,
+          "role": "BODY",
+          "overlap_score": 0.6429,
+          "text_preview": "\u2022 The variability of model prediction for a given \ndata point which tells us the spread of our data is \ncalled the variance of the model. \n\u2022 The model with high"
+        },
+        {
+          "block_id": "tb_73",
+          "page": 24,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "Overfitting \n\u2022 Overfitting is the result of the model trying too hard to fit into the training set, \nresulting in a lower bias but a much higher variance. \n\u2022 Mo"
+        },
+        {
+          "block_id": "tb_80",
+          "page": 27,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "\u2022 To combat overfitting in practice, we should always use cross-validation (splitting \nup datasets iteratively and retraining models and averaging metrics) to g"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-045-3b004860"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q3",
+      "subpart_id": "module_2_Q3(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Explain how increasing model complexity influences bias and variance, and describe the resulting effect on the expected prediction error.",
+      "figure_ref": null,
+      "contracted_bloom": "L2",
+      "verified_bloom": "L2",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_80",
+          "page": 27,
+          "role": "BODY",
+          "overlap_score": 0.5625,
+          "text_preview": "\u2022 To combat overfitting in practice, we should always use cross-validation (splitting \nup datasets iteratively and retraining models and averaging metrics) to g"
+        },
+        {
+          "block_id": "tb_63",
+          "page": 20,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "Error due to bias\n\u2022 Error due to Bias, is the difference between the expected prediction of our model \nand the actual (correct) value, which we are trying to pr"
+        },
+        {
+          "block_id": "tb_43",
+          "page": 15,
+          "role": "BODY",
+          "overlap_score": 0.4375,
+          "text_preview": "\u2022 The bias\u2013variance tradeoff is a fundamental concept in machine \nlearning that explains the balance between model simplicity and \nmodel complexity, and how thi"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-046-bd14a922"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO2",
+      "question_text": "Calculate the bias and variance of a regression model for a single data point whose true target value is 79, given that the model produced predictions of 29, 35 and 42 in three independent training runs. Show all steps and state the numerical bias and variance values.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_80",
+          "page": 27,
+          "role": "BODY",
+          "overlap_score": 0.4138,
+          "text_preview": "\u2022 To combat overfitting in practice, we should always use cross-validation (splitting \nup datasets iteratively and retraining models and averaging metrics) to g"
+        },
+        {
+          "block_id": "tb_45",
+          "page": 16,
+          "role": "BODY",
+          "overlap_score": 0.3448,
+          "text_preview": "\u2022 The bias is known as the difference \nbetween the prediction of the values by \nthe Machine Learning model and the \ncorrect value. \n\u2022 Being high in biasing give"
+        },
+        {
+          "block_id": "tb_27",
+          "page": 13,
+          "role": "BODY",
+          "overlap_score": 0.3103,
+          "text_preview": "\u2022 Too little \u2192 miss concepts \u2192 bias\n\u2022 Too much \u2192 confusion \u2192 variance\n\u2022 Machine learning has the same problem.\n\u2022 It is important to understand prediction errors"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-047-8c9f5bc8"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_2_Q4",
+      "subpart_id": "module_2_Q4(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO2",
+      "question_text": "Compute the K-fold cross-validation estimate of mean squared error for a regression model trained on a dataset of 12 samples using K = 3 folds, where the squared errors on the three test folds are 18, 27, and 45 respectively.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_86",
+          "page": 29,
+          "role": "BODY",
+          "overlap_score": 0.4583,
+          "text_preview": "Some features of K-fold cross-validation include the following: \n\u2022 It is a more accurate estimate of the OOS (Out of sample) prediction \nerror than a single tra"
+        },
+        {
+          "block_id": "tb_87",
+          "page": 30,
+          "role": "BODY",
+          "overlap_score": 0.4167,
+          "text_preview": "\u2022 Whenever we wish to test a model on a set of data, whether we just \ncompleted tuning some parameters or feature engineering, a k-fold \ncross-validation is an "
+        },
+        {
+          "block_id": "tb_160",
+          "page": 66,
+          "role": "BODY",
+          "overlap_score": 0.4167,
+          "text_preview": "\u2022 Optimization algorithms used for training of deep models differ from \ntraditional optimization algorithms in several ways. Machine learning \nusually acts indi"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.99,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-048-9d5a85ca"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "With reference to the given diagram, calculate the total number of trainable parameters in a shallow feedforward neural network with an input layer of 784 neurons, one hidden layer of 128 neurons using ReLU activation, and an output layer of 10 neurons using softmax activation, including all bias terms.",
+      "figure_ref": "Figure: Diagram from page 38",
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D1",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "LOW",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_102",
+          "page": 39,
+          "role": "BODY",
+          "overlap_score": 0.2903,
+          "text_preview": "\u2022 Given an image, the pixel intensity values are fed as inputs to the deep \nlearning system. \n\u2022 A number of hidden layers then extract features from the input i"
+        },
+        {
+          "block_id": "tb_136",
+          "page": 54,
+          "role": "BODY",
+          "overlap_score": 0.2581,
+          "text_preview": "\u2022 Deep networks map input to target via a sequence of layered \ntransformations, and that these layered transformations are learned by \nexposure to the training "
+        },
+        {
+          "block_id": "tb_148",
+          "page": 60,
+          "role": "BODY",
+          "overlap_score": 0.2581,
+          "text_preview": "\u2022 Training deep learning architectures for general use was impractically slow. \n\u2022 With limited computational power, deep learning networks were already \novertak"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-049-65a2a651"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q5",
+      "subpart_id": "module_3_Q5(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Compute the total number of trainable parameters in a CNN that processes a 64\u00d764\u00d73 RGB image and consists of: (i) Conv layer with 16 filters of size 3\u00d73, stride 1, same padding; (ii) 2\u00d72 max\u0000pool; (iii) Conv layer with 32 filters of size 3\u00d73, stride 1, same padding; (iv) flatten and a fully\u0000connected layer with 128 neurons; (v) output softmax layer with 10 classes. Bias terms are used for every filter and neuron.",
+      "figure_ref": null,
+      "contracted_bloom": "L3",
+      "verified_bloom": "L3",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (OVER_BUDGET)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_102",
+          "page": 39,
+          "role": "BODY",
+          "overlap_score": 0.2,
+          "text_preview": "\u2022 Given an image, the pixel intensity values are fed as inputs to the deep \nlearning system. \n\u2022 A number of hidden layers then extract features from the input i"
+        },
+        {
+          "block_id": "tb_132",
+          "page": 52,
+          "role": "BODY",
+          "overlap_score": 0.2,
+          "text_preview": "\u2022 The exceptional performance of deep models can be mainly attributed to their \nflexibility in representing a rich set of highly nonlinear functions as well as "
+        },
+        {
+          "block_id": "tb_140",
+          "page": 56,
+          "role": "BODY",
+          "overlap_score": 0.2,
+          "text_preview": "\u2022 Backpropagation algorithm involves assigning random values to the \nweight vectors initially, so that the network just implements a series of \nrandom transform"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [
+        "WORKLOAD_EXCESS:5 nested sub-stages in a 4-mark subpart"
+      ],
+      "excessive_requirement": "5 nested sub-stages in a 4-mark subpart",
+      "excessive_reason": "Packs 5 sequential stages into 4 marks (~7.2 min nominal budget).",
+      "confidence": 0.95,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-050-2b4120b6"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO3",
+      "question_text": "Analyze the impact of using sigmoid activation versus ReLU activation on the training dynamics of a deep feed\u0000forward neural network with at least five hidden layers, focusing on gradient propagation, computational cost, and representational sparsity.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_148",
+          "page": 60,
+          "role": "BODY",
+          "overlap_score": 0.3571,
+          "text_preview": "\u2022 Training deep learning architectures for general use was impractically slow. \n\u2022 With limited computational power, deep learning networks were already \novertak"
+        },
+        {
+          "block_id": "tb_112",
+          "page": 43,
+          "role": "BODY",
+          "overlap_score": 0.2857,
+          "text_preview": "\u2022 In deep learning, the successive layers of representations may be learnt \nvia sub models, which are structured in the form of layers stacked on the \ntop of ea"
+        },
+        {
+          "block_id": "tb_102",
+          "page": 39,
+          "role": "BODY",
+          "overlap_score": 0.25,
+          "text_preview": "\u2022 Given an image, the pixel intensity values are fed as inputs to the deep \nlearning system. \n\u2022 A number of hidden layers then extract features from the input i"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-051-c85e0971"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_3_Q6",
+      "subpart_id": "module_3_Q6(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO3",
+      "question_text": "Analyze the structural relationship between shallow learning architectures and deep learning architectures with respect to the number of hidden layers and the level of abstraction in feature learning.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_91",
+          "page": 33,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "\u2022 Machine learning systems, with shallow (one or two hidden layers) or \ndeep (Large number of hidden layers) architectures, have ability to \nlearn and improve w"
+        },
+        {
+          "block_id": "tb_95",
+          "page": 35,
+          "role": "BODY",
+          "overlap_score": 0.5556,
+          "text_preview": "\u2022 Deep learning refers to the architectures which contain multiple \nhidden layers (deep networks) to learn different features with multiple \nlevels of abstracti"
+        },
+        {
+          "block_id": "tb_93",
+          "page": 34,
+          "role": "BODY",
+          "overlap_score": 0.5,
+          "text_preview": "\u2022 Shallow Learning involves architectures with one or two hidden layers\n\u2022 Shallow architectures are well understood and perform good on many \ncommon machine lea"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-052-f3b8fee2"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "Compare dropout and batch normalization as regularization techniques in deep neural networks, focusing on (i) how each method addresses overfitting, (ii) impact on training convergence speed, and (iii) additional computational cost during inference.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_142",
+          "page": 57,
+          "role": "BODY",
+          "overlap_score": 0.3462,
+          "text_preview": "\u2022 Data Requirement: \n\u2022 Deep learning models require large amounts of labeled data to perform well.\n\u2022 Computational cost:\n\u2022 Training deep networks is resource-in"
+        },
+        {
+          "block_id": "tb_143",
+          "page": 58,
+          "role": "BODY",
+          "overlap_score": 0.3077,
+          "text_preview": "\u2022 Vanishing and Exploding Gradients\n\u2022 In very deep networks, gradients can become too small (vanish) or too large \n(explode) during backpropagation.\n\u2022 This make"
+        },
+        {
+          "block_id": "tb_152",
+          "page": 62,
+          "role": "BODY",
+          "overlap_score": 0.3077,
+          "text_preview": "\u2022 Of all of the many optimization problems involved in deep learning, \nthe most difficult is neural network training. \n\u2022 Because this problem is so important an"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-053-01ae4c82"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q7",
+      "subpart_id": "module_4_Q7(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Compare the training stability of batch normalization and layer normalization in deep convolutional networks, focusing on their effect on gradient propagation and computational cost.",
+      "figure_ref": null,
+      "contracted_bloom": "L4",
+      "verified_bloom": "L4",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_136",
+          "page": 54,
+          "role": "BODY",
+          "overlap_score": 0.3889,
+          "text_preview": "\u2022 Deep networks map input to target via a sequence of layered \ntransformations, and that these layered transformations are learned by \nexposure to the training "
+        },
+        {
+          "block_id": "tb_143",
+          "page": 58,
+          "role": "BODY",
+          "overlap_score": 0.3889,
+          "text_preview": "\u2022 Vanishing and Exploding Gradients\n\u2022 In very deep networks, gradients can become too small (vanish) or too large \n(explode) during backpropagation.\n\u2022 This make"
+        },
+        {
+          "block_id": "tb_132",
+          "page": 52,
+          "role": "BODY",
+          "overlap_score": 0.3333,
+          "text_preview": "\u2022 The exceptional performance of deep models can be mainly attributed to their \nflexibility in representing a rich set of highly nonlinear functions as well as "
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-054-b66366bd"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of Adam optimization for training deep neural networks against the criteria of convergence speed, robustness to noisy gradients, and computational overhead per parameter update.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_ADVANCED",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_212",
+          "page": 82,
+          "role": "BODY",
+          "overlap_score": 0.3913,
+          "text_preview": "\u2022 Computational Constraints\n\u2022 Training on massive datasets requires approximate methods; full batch \noptimization becomes computationally infeasible, promoting "
+        },
+        {
+          "block_id": "tb_148",
+          "page": 60,
+          "role": "BODY",
+          "overlap_score": 0.3478,
+          "text_preview": "\u2022 Training deep learning architectures for general use was impractically slow. \n\u2022 With limited computational power, deep learning networks were already \novertak"
+        },
+        {
+          "block_id": "tb_208",
+          "page": 80,
+          "role": "BODY",
+          "overlap_score": 0.3478,
+          "text_preview": "\u2022 Local Minima and Saddle Points\n\u2022 Contrary to early fears, most local minima in high-dimensional spaces are \nlikely to have low cost (i.e., are not catastrophi"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.97,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-055-15b9f8d2"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_4_Q8",
+      "subpart_id": "module_4_Q8(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO4",
+      "question_text": "Evaluate the suitability of treating deep learning training as pure empirical risk minimization on the training set, considering generalization to unseen data and the role of inductive bias.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_154",
+          "page": 63,
+          "role": "BODY",
+          "overlap_score": 0.55,
+          "text_preview": "\u2022 Indirect vs. Direct Optimization\n\u2022 In machine learning, learning is generally indirect: we aim to optimize a performance \nmeasure (such as generalization erro"
+        },
+        {
+          "block_id": "tb_132",
+          "page": 52,
+          "role": "BODY",
+          "overlap_score": 0.4,
+          "text_preview": "\u2022 The exceptional performance of deep models can be mainly attributed to their \nflexibility in representing a rich set of highly nonlinear functions as well as "
+        },
+        {
+          "block_id": "tb_164",
+          "page": 68,
+          "role": "BODY",
+          "overlap_score": 0.4,
+          "text_preview": "\u2022 Empirical Risk Minimization:\n\u2022 The goal of a machine learning algorithm is to reduce the expected \ngeneralization error given by equation 8.2. This quantity i"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-056-035e7022"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "With reference to the given diagram, evaluate the suitability of minibatch stochastic gradient descent over batch gradient descent for minimizing the average cost function over the training set, considering per-iteration computational cost, gradient noise, and convergence behavior.",
+      "figure_ref": "Figure: Diagram from page 67",
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_160",
+          "page": 66,
+          "role": "BODY",
+          "overlap_score": 0.3214,
+          "text_preview": "\u2022 Optimization algorithms used for training of deep models differ from \ntraditional optimization algorithms in several ways. Machine learning \nusually acts indi"
+        },
+        {
+          "block_id": "tb_167",
+          "page": 70,
+          "role": "BODY",
+          "overlap_score": 0.3214,
+          "text_preview": "How Learning Differs from Pure Optimization\n\u2022 Surrogate Loss Functions and Early Stopping:\n\u2022 Sometimes, direct minimization of desired metrics (like classificat"
+        },
+        {
+          "block_id": "tb_171",
+          "page": 72,
+          "role": "BODY",
+          "overlap_score": 0.3214,
+          "text_preview": "\u2022 Batch and Minibatch Algorithms\n\u2022 One aspect of machine learning algorithms that separates them from general \noptimization algorithms is that the objective fun"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_1",
+      "trace_id": "adj-057-339d2a3b"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q9",
+      "subpart_id": "module_5_Q9(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Evaluate the suitability of using a minibatch size of 32 instead of 128 for training a convolutional neural network on a dataset of 1 million images, with respect to convergence speed, memory consumption, and gradient variance.",
+      "figure_ref": null,
+      "contracted_bloom": "L5",
+      "verified_bloom": "L5",
+      "difficulty": "D2",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_148",
+          "page": 60,
+          "role": "BODY",
+          "overlap_score": 0.28,
+          "text_preview": "\u2022 Training deep learning architectures for general use was impractically slow. \n\u2022 With limited computational power, deep learning networks were already \novertak"
+        },
+        {
+          "block_id": "tb_168",
+          "page": 71,
+          "role": "BODY",
+          "overlap_score": 0.28,
+          "text_preview": "\u2022 Surrogate Loss Functions and Early Stopping:\n\u2022 A very important difference between optimization in general and optimization \nas we use it for training algorit"
+        },
+        {
+          "block_id": "tb_175",
+          "page": 74,
+          "role": "BODY",
+          "overlap_score": 0.28,
+          "text_preview": "\u2022 Optimization algorithms that use only a single example at a time are sometimes \ncalled stochastic or sometimes online methods. The term online is usually \nres"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.9,
+      "provider": "nvidia_nim",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "nvidia_nim_2",
+      "trace_id": "adj-058-bf803379"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(a)",
+      "label": "a",
+      "marks": 6,
+      "nominal_minutes": 10.8,
+      "co": "CO5",
+      "question_text": "Design a minibatch sizing policy for training a deep convolutional neural network on a dataset of 500,000 images, satisfying a GPU memory limit of 8 GB and achieving a convergence time of \u22645 epochs, while explicitly accounting for variance reduction, computational efficiency, and generalisation stability as driving factors of minibatch size.",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L6",
+      "difficulty": "D4",
+      "dimensions": {
+        "bloom_alignment": "ALIGNED",
+        "cognitive_complexity": "HIGH",
+        "technical_depth": "UNDERGRAD_ADVANCED",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~10.8 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_112",
+          "page": 43,
+          "role": "BODY",
+          "overlap_score": 0.2,
+          "text_preview": "\u2022 In deep learning, the successive layers of representations may be learnt \nvia sub models, which are structured in the form of layers stacked on the \ntop of ea"
+        },
+        {
+          "block_id": "tb_175",
+          "page": 74,
+          "role": "BODY",
+          "overlap_score": 0.2,
+          "text_preview": "\u2022 Optimization algorithms that use only a single example at a time are sometimes \ncalled stochastic or sometimes online methods. The term online is usually \nres"
+        },
+        {
+          "block_id": "tb_86",
+          "page": 29,
+          "role": "BODY",
+          "overlap_score": 0.1714,
+          "text_preview": "Some features of K-fold cross-validation include the following: \n\u2022 It is a more accurate estimate of the OOS (Out of sample) prediction \nerror than a single tra"
+        }
+      ],
+      "normalization_required": false,
+      "decision": "ACCEPT_UNCHANGED",
+      "issues": [],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.96,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_1",
+      "trace_id": "adj-059-d9ea788c"
+    },
+    {
+      "paper": "BAD601",
+      "slot_id": "module_5_Q10",
+      "subpart_id": "module_5_Q10(b)",
+      "label": "b",
+      "marks": 4,
+      "nominal_minutes": 7.2,
+      "co": "CO5",
+      "question_text": "Design a minibatch stochastic gradient descent training procedure for a deep neural network with 10 million parameters on a fixed dataset of 500,000 examples, satisfying a GPU memory constraint of 16 examples per minibatch and meeting a requirement of exactly 50 complete passes over the dataset.",
+      "figure_ref": null,
+      "contracted_bloom": "L6",
+      "verified_bloom": "L5",
+      "difficulty": "D3",
+      "dimensions": {
+        "bloom_alignment": "MISMATCH(L5!=contracted:L6)",
+        "cognitive_complexity": "MODERATE",
+        "technical_depth": "UNDERGRAD_CORE",
+        "syllabus_relevance": "GROUNDED",
+        "expected_solving_time": "~7.2 min nominal (PROPORTIONATE)",
+        "question_clarity": "CLEAR",
+        "marks_proportionality": "PROPORTIONATE"
+      },
+      "syllabus_relevance": "GROUNDED",
+      "evidence_snippets": [
+        {
+          "block_id": "tb_175",
+          "page": 74,
+          "role": "BODY",
+          "overlap_score": 0.3438,
+          "text_preview": "\u2022 Optimization algorithms that use only a single example at a time are sometimes \ncalled stochastic or sometimes online methods. The term online is usually \nres"
+        },
+        {
+          "block_id": "tb_112",
+          "page": 43,
+          "role": "BODY",
+          "overlap_score": 0.25,
+          "text_preview": "\u2022 In deep learning, the successive layers of representations may be learnt \nvia sub models, which are structured in the form of layers stacked on the \ntop of ea"
+        },
+        {
+          "block_id": "tb_148",
+          "page": 60,
+          "role": "BODY",
+          "overlap_score": 0.25,
+          "text_preview": "\u2022 Training deep learning architectures for general use was impractically slow. \n\u2022 With limited computational power, deep learning networks were already \novertak"
+        }
+      ],
+      "normalization_required": true,
+      "decision": "NORMALIZATION_REQUIRED",
+      "issues": [
+        "Model solution evidence appears incomplete and unrelated to the task"
+      ],
+      "excessive_requirement": null,
+      "excessive_reason": null,
+      "confidence": 0.92,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "groq_2",
+      "trace_id": "adj-060-dfdf274e"
+    }
+  ]
+}

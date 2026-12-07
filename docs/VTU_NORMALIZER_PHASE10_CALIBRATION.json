@@ -1,0 +1,18 @@
+{
+  "status": "NEEDS_MORE_HUMAN_LABELS",
+  "total_records": 42,
+  "human_reviewed_records": 0,
+  "pending_records": 42,
+  "model_only_records": 42,
+  "insufficient_evidence_records": 6,
+  "provider_disagreement_records": 3,
+  "bloom_level_agreement": null,
+  "difficulty_level_agreement": null,
+  "false_positive_normalization_rate": null,
+  "false_negative_normalization_rate": null,
+  "agreement_by_provider": {},
+  "agreement_by_course": {},
+  "bloom_confusion_matrix": {},
+  "difficulty_confusion_matrix": {},
+  "note": "No human-reviewed labels supplied yet. PENDING rows are excluded from all accuracy/agreement metrics."
+}
